@@ -6,15 +6,13 @@ import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
 
 const contactSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  company: z.string().optional().default(''),
-  budget: z.string().optional().default(''),
-  timeline: z.string().optional().default(''),
-  message: z.string().min(10),
+  name: z.string().trim().min(2).max(120),
+  email: z.string().trim().email().max(254),
+  company: z.string().trim().max(120).optional().default(''),
+  budget: z.string().trim().max(80).optional().default(''),
+  timeline: z.string().trim().max(80).optional().default(''),
+  message: z.string().trim().min(10).max(5000),
 });
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 // Upstash Redis Ratelimit (optional, enabled when env exists)
 const redis = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
@@ -32,6 +30,19 @@ const ratelimit = redis
     })
   : null;
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeHeaderText(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
 export async function POST(req: Request) {
   try {
     // Rate limit per IP (if Upstash configured)
@@ -48,7 +59,12 @@ export async function POST(req: Request) {
       }
     }
 
-    const json = await req.json();
+    let json: unknown;
+    try {
+      json = await req.json();
+    } catch {
+      return NextResponse.json({ ok: false, error: 'Invalid JSON payload' }, { status: 400 });
+    }
     const parsed = contactSchema.safeParse(json);
     if (!parsed.success) {
       return NextResponse.json({ ok: false, error: 'Invalid payload', issues: parsed.error.flatten() }, { status: 400 });
@@ -57,24 +73,34 @@ export async function POST(req: Request) {
     const { name, email, company, budget, timeline, message } = parsed.data;
 
     // Basic required env validation
+    const apiKey = process.env.RESEND_API_KEY;
     const FROM = process.env.EMAIL_FROM;
     const TO = process.env.EMAIL_TO;
-    if (!process.env.RESEND_API_KEY || !FROM || !TO) {
+    if (!apiKey || !FROM || !TO) {
       return NextResponse.json({ ok: false, error: 'Email service is not configured properly.' }, { status: 500 });
     }
 
+    const resend = new Resend(apiKey);
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeCompany = escapeHtml(company);
+    const safeBudget = escapeHtml(budget);
+    const safeTimeline = escapeHtml(timeline);
+    const safeMessage = escapeHtml(message);
+
     // Build a minimal but readable HTML email
-    const subject = `[Portfolio] New message from ${name}`;
+    const subject = sanitizeHeaderText(`[Portfolio] New message from ${name}`);
     const html = `
       <div style="font-family: Inter,Segoe UI,Roboto,Arial,sans-serif; line-height:1.6; color:#111">
         <h2 style="margin:0 0 12px 0;">New Contact Message</h2>
-        <p style="margin:0 0 8px 0;"><strong>Name:</strong> ${name}</p>
-        <p style="margin:0 0 8px 0;"><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-        ${company ? `<p style=\"margin:0 0 8px 0;\"><strong>Company:</strong> ${company}</p>` : ''}
-        ${budget ? `<p style=\"margin:0 0 8px 0;\"><strong>Budget:</strong> ${budget}</p>` : ''}
-        ${timeline ? `<p style=\"margin:0 0 8px 0;\"><strong>Timeline:</strong> ${timeline}</p>` : ''}
+        <p style="margin:0 0 8px 0;"><strong>Name:</strong> ${safeName}</p>
+        <p style="margin:0 0 8px 0;"><strong>Email:</strong> <a href="mailto:${encodeURIComponent(email)}">${safeEmail}</a></p>
+        ${safeCompany ? `<p style="margin:0 0 8px 0;"><strong>Company:</strong> ${safeCompany}</p>` : ''}
+        ${safeBudget ? `<p style="margin:0 0 8px 0;"><strong>Budget:</strong> ${safeBudget}</p>` : ''}
+        ${safeTimeline ? `<p style="margin:0 0 8px 0;"><strong>Timeline:</strong> ${safeTimeline}</p>` : ''}
         <p style="margin:16px 0 8px 0;"><strong>Message:</strong></p>
-        <div style="white-space:pre-wrap; border:1px solid #eee; padding:12px; border-radius:8px; background:#fafafa;">${message}</div>
+        <div style="white-space:pre-wrap; border:1px solid #eee; padding:12px; border-radius:8px; background:#fafafa;">${safeMessage}</div>
       </div>
     `;
 

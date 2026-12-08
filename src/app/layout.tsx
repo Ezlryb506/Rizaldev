@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { cookies } from "next/headers";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
-import { cookies } from "next/headers";
 import type { SupportedLanguage } from "@/contexts/LanguageContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AccentColorProvider } from "@/contexts/AccentColorContext";
@@ -11,159 +11,179 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-display",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// Self-host Inter to avoid render-blocking from Google Fonts CSS
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
 
-const baseMetadata: Metadata = {
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+
+export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Arizal Winangun - Fullstack Developer",
+    default: "Arizal Winangun — Full-Stack Developer & Systems Engineer",
     template: "%s | Arizal Winangun",
   },
   description:
-    "Portfolio of Arizal Winangun, a fullstack/frontend developer delivering fast, SEO-friendly websites built with Next.js, React, and TypeScript. Available for company profile, landing page, ecommerce, and custom web app projects.",
+    "Portfolio of Arizal Winangun, Full-Stack Developer & Systems Engineer (Universitas Bani Saleh, GPA 3.76/4.00; PT Denso Manufacturing Indonesia internship). Delivering web systems with Next.js, TypeScript, PHP/CodeIgniter 3, Computer Vision (YOLO), IoT, and Antigravity AI coding automation.",
   keywords: [
     "Arizal Winangun",
-    "Fullstack Developer",
-    "Frontend Developer",
-    "Jasa pembuatan website",
-    "Web developer Indonesia",
+    "Full-Stack Developer",
+    "Systems Engineer",
+    "PT Denso Manufacturing Indonesia",
+    "Universitas Bani Saleh",
     "Next.js",
-    "React",
     "TypeScript",
-    "Portfolio",
+    "CodeIgniter 3",
+    "Java",
+    "Python",
+    "C++",
+    "YOLO",
+    "IoT",
+    "Antigravity",
+    "Web Developer Indonesia",
   ],
   alternates: {
     canonical: "/",
     languages: {
-      en: "/en",
-      id: "/id",
+      en: "/?lang=en",
+      id: "/?lang=id",
     },
   },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Arizal Winangun",
-    title: "Arizal Winangun - Fullstack Developer",
+    title: "Arizal Winangun — Full-Stack Developer & Systems Engineer",
     description:
-      "Fullstack/Frontend Developer. Jasa pembuatan website cepat, SEO-friendly dengan Next.js + React.",
+      "Full-Stack Developer & Systems Engineer integrating Next.js, PHP/CodeIgniter 3, Computer Vision, IoT, and Antigravity AI coding automation.",
     locale: "en_US",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Arizal Winangun - Fullstack Developer",
+        alt: "Arizal Winangun — Full-Stack Developer & Systems Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arizal Winangun - Fullstack Developer",
+    title: "Arizal Winangun — Full-Stack Developer & Systems Engineer",
     description:
-      "Fullstack/Frontend Developer. Jasa pembuatan website cepat, SEO-friendly.",
-    images: ["/og-image.jpg"],
+      "Enterprise web platforms, Computer Vision & IoT systems, and Antigravity AI coding automation.",
+    images: ["/opengraph-image"],
   },
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  return baseMetadata;
-}
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F7F7F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0E11" },
+  ],
+};
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Read language cookie on the server to align SSR and CSR
   const cookieStore = await cookies();
   const cookieLang = cookieStore.get("lang")?.value as SupportedLanguage | undefined;
   const initialLanguage: SupportedLanguage =
     cookieLang === "id" || cookieLang === "en" ? cookieLang : "en";
+
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Arizal Winangun",
+    jobTitle: "Full-Stack Developer & Systems Engineer",
+    url: SITE_URL,
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Universitas Bani Saleh",
+    },
+    knowsLanguage: ["id", "en"],
+    sameAs: [
+      "https://github.com/Ezlryb506",
+      "https://www.linkedin.com/in/arizal-winangun-319a67386/",
+    ],
+    knowsAbout: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "PHP",
+      "CodeIgniter 3",
+      "Java",
+      "Python",
+      "C++",
+      "PostgreSQL",
+      "MySQL",
+      "YOLO",
+      "Computer Vision",
+      "IoT",
+      "Networking",
+      "Antigravity",
+    ],
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Arizal Winangun Portfolio",
+    url: SITE_URL,
+  };
+
   return (
     <html lang={initialLanguage} suppressHydrationWarning>
-      <head>
-        <meta
-          name="description"
-          content="Portfolio of Arizal Winangun, a fullstack/frontend developer delivering fast, SEO-friendly websites built with Next.js, React, and TypeScript. Available for company profile, landing page, ecommerce, and custom web app projects."
-        />
-        <meta
-          name="keywords"
-          content="Arizal Winangun,Fullstack Developer,Frontend Developer,Jasa pembuatan website,Web developer Indonesia,Next.js,React,TypeScript,Portfolio"
-        />
-        <link rel="canonical" href={SITE_URL} />
-        <link rel="alternate" href={`${SITE_URL}/en`} hrefLang="en" />
-        <link rel="alternate" href={`${SITE_URL}/id`} hrefLang="id" />
-      </head>
-      <body className={`${inter.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var apply=function(){document.documentElement.classList.add('font-inter-loaded');};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(apply,apply);setTimeout(apply,3000);}else{apply();}}catch(e){}})();`,
-          }}
-        />
-        {/* JSON-LD: Person & WebSite */}
+      <body
+        className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
+      >
+        <a href="#main-content" className="visually-hidden skip-link">
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Arizal Winangun",
-              jobTitle: "Fullstack Developer",
-              url: SITE_URL,
-              sameAs: [
-                "https://github.com/Ezlryb506",
-                "https://www.linkedin.com/in/arizal-winangun-319a67386/"
-              ],
-              knowsAbout: [
-                "Next.js",
-                "React",
-                "TypeScript",
-                "Frontend Development",
-                "Fullstack Development",
-                "SEO"
-              ],
-            }),
+            __html: JSON.stringify(personJsonLd),
           }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "Arizal Winangun Portfolio",
-              url: SITE_URL,
-              potentialAction: {
-                "@type": "SearchAction",
-                target: `${SITE_URL}/?q={search_term_string}`,
-                "query-input": "required name=search_term_string",
-              },
-            }),
+            __html: JSON.stringify(websiteJsonLd),
           }}
         />
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
           <AccentColorProvider>
             <LanguageProvider initialLanguage={initialLanguage}>
               <Header />
-              {children}
+              <main id="main-content" tabIndex={-1} className="page-with-sticky-header min-h-screen">
+                {children}
+              </main>
               <Footer />
               <Toaster />
             </LanguageProvider>
@@ -173,11 +193,3 @@ export default async function RootLayout({
     </html>
   );
 }
-
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#111113" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
-};

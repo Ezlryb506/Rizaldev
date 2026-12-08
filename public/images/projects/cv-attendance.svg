@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="cv-title cv-desc">
+  <title id="cv-title">Computer Vision Automatic Attendance Technical Schematic</title>
+  <desc id="cv-desc">Technical schematic showing camera capture, YOLO face bounding box detection, web API validation, and relational database attendance logging.</desc>
+  <defs>
+    <pattern id="cv-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1A2028" stroke-width="1"/>
+    </pattern>
+    <marker id="cv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="cv-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="675" fill="#0B0E11"/>
+  <rect width="1200" height="675" fill="url(#cv-grid)"/>
+
+  <!-- Outer Frame -->
+  <rect x="32" y="32" width="1136" height="611" rx="8" fill="none" stroke="#2B333E" stroke-width="1.5"/>
+
+  <!-- Top Telemetry Header Bar -->
+  <rect x="32" y="32" width="1136" height="52" rx="8" fill="#12161B"/>
+  <line x1="32" y1="84" x2="1168" y2="84" stroke="#2B333E" stroke-width="1.5"/>
+  <circle cx="62" cy="58" r="5" fill="#34D399"/>
+  <text x="80" y="63" fill="#F3F5F7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="600" letter-spacing="0.06em">SYS // CV-ATTENDANCE · YOLO PIPELINE</text>
+  <text x="1140" y="63" text-anchor="end" fill="#94A0AD" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13">CAM-01 · 1280×720 · REAL-TIME</text>
+
+  <!-- Left Panel: Camera Viewport & YOLO Detection -->
+  <rect x="64" y="116" width="600" height="495" rx="6" fill="#12161B" stroke="#2B333E" stroke-width="1.5"/>
+  <rect x="84" y="136" width="560" height="38" rx="4" fill="#1A2028"/>
+  <text x="100" y="160" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="0.05em">FRAME_BUFFER :: LIVE CAMERA INPUT</text>
+  <text x="628" y="160" text-anchor="end" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">MODEL: YOLO</text>
+
+  <!-- Viewport Area -->
+  <rect x="84" y="190" width="560" height="360" rx="4" fill="#0B0E11" stroke="#2B333E" stroke-width="1"/>
+  <!-- Crosshair Axis -->
+  <line x1="364" y1="205" x2="364" y2="535" stroke="#1A2028" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="100" y1="370" x2="628" y2="370" stroke="#1A2028" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Geometric Face Silhouette / Wireframe -->
+  <path d="M 274 510 C 274 448 312 426 364 426 C 416 426 454 448 454 510" fill="none" stroke="#2B333E" stroke-width="2"/>
+  <ellipse cx="364" cy="340" rx="58" ry="72" fill="#12161B" stroke="#60A5FA" stroke-width="1.75"/>
+  <!-- Facial Alignment Landmarks -->
+  <line x1="334" y1="324" x2="394" y2="324" stroke="#2B333E" stroke-width="1"/>
+  <line x1="364" y1="296" x2="364" y2="386" stroke="#2B333E" stroke-width="1"/>
+  <circle cx="342" cy="324" r="4" fill="#60A5FA"/>
+  <circle cx="386" cy="324" r="4" fill="#60A5FA"/>
+  <circle cx="364" cy="348" r="3.5" fill="#34D399"/>
+  <path d="M 346 374 Q 364 384 382 374" fill="none" stroke="#60A5FA" stroke-width="1.75"/>
+
+  <!-- YOLO Bounding Box -->
+  <rect x="284" y="252" width="160" height="178" fill="none" stroke="#34D399" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <!-- Corner Brackets -->
+  <path d="M 284 272 L 284 252 L 304 252" fill="none" stroke="#34D399" stroke-width="3"/>
+  <path d="M 424 252 L 444 252 L 444 272" fill="none" stroke="#34D399" stroke-width="3"/>
+  <path d="M 284 410 L 284 430 L 304 430" fill="none" stroke="#34D399" stroke-width="3"/>
+  <path d="M 424 430 L 444 430 L 444 410" fill="none" stroke="#34D399" stroke-width="3"/>
+
+  <!-- Bounding Box Label -->
+  <rect x="284" y="226" width="176" height="24" rx="3" fill="#0B6E4F"/>
+  <text x="294" y="242" fill="#FFFFFF" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">FACE_DETECT · CONF 0.96</text>
+
+  <!-- Coordinate Annotations -->
+  <text x="104" y="534" fill="#94A0AD" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">ROI [x:284 y:252 w:160 h:178]</text>
+  <text x="624" y="534" text-anchor="end" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">MATCH: VERIFIED</text>
+
+  <!-- Viewport Footer Status Chips -->
+  <rect x="84" y="564" width="176" height="30" rx="4" fill="#1A2028" stroke="#2B333E" stroke-width="1"/>
+  <text x="98" y="583" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">01. PYTHON + YOLO</text>
+  <rect x="276" y="564" width="176" height="30" rx="4" fill="#1A2028" stroke="#2B333E" stroke-width="1"/>
+  <text x="290" y="583" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">02. DEDUP GUARD</text>
+  <rect x="468" y="564" width="176" height="30" rx="4" fill="#1A2028" stroke="#2B333E" stroke-width="1"/>
+  <text x="482" y="583" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">03. RECORD COMMIT</text>
+
+  <!-- Connector Arrows from Left Panel to Right Pipeline -->
+  <line x1="664" y1="205" x2="716" y2="205" stroke="#34D399" stroke-width="2" marker-end="url(#cv-arrow)"/>
+  <line x1="664" y1="360" x2="716" y2="360" stroke="#60A5FA" stroke-width="2" marker-end="url(#cv-arrow-blue)"/>
+
+  <!-- Right Panel Top: Integration Pipeline -->
+  <rect x="724" y="116" width="412" height="178" rx="6" fill="#12161B" stroke="#2B333E" stroke-width="1.5"/>
+  <text x="748" y="146" fill="#94A0AD" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="0.06em">STAGE 02 // WEB API &amp; VALIDATION</text>
+  <rect x="748" y="164" width="364" height="44" rx="4" fill="#1A2028" stroke="#2B333E" stroke-width="1"/>
+  <text x="764" y="191" fill="#F3F5F7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13">POST /api/attendance/check-in</text>
+  <rect x="748" y="220" width="174" height="52" rx="4" fill="#0B0E11" stroke="#2B333E" stroke-width="1"/>
+  <text x="764" y="242" fill="#94A0AD" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">COOLDOWN CHECK</text>
+  <text x="764" y="260" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600">PASS · NO DUP</text>
+  <rect x="938" y="220" width="174" height="52" rx="4" fill="#0B0E11" stroke="#2B333E" stroke-width="1"/>
+  <text x="954" y="242" fill="#94A0AD" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">TIMESTAMP SYNC</text>
+  <text x="954" y="260" fill="#60A5FA" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600">UTC+07:00</text>
+
+  <!-- Vertical Connector -->
+  <line x1="930" y1="294" x2="930" y2="320" stroke="#34D399" stroke-width="2" marker-end="url(#cv-arrow)"/>
+
+  <!-- Right Panel Bottom: Relational Database & Attendance Table -->
+  <rect x="724" y="328" width="412" height="283" rx="6" fill="#12161B" stroke="#2B333E" stroke-width="1.5"/>
+  <text x="748" y="358" fill="#94A0AD" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="0.06em">STAGE 03 // ATTENDANCE DATABASE LOG</text>
+
+  <!-- Table Header -->
+  <rect x="748" y="376" width="364" height="32" rx="4" fill="#1A2028"/>
+  <text x="762" y="396" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">ID</text>
+  <text x="836" y="396" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">TIME</text>
+  <text x="934" y="396" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">CONF</text>
+  <text x="1024" y="396" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">STATUS</text>
+
+  <!-- Row 1 -->
+  <rect x="748" y="416" width="364" height="36" rx="4" fill="#0B0E11" stroke="#2B333E" stroke-width="1"/>
+  <text x="762" y="438" fill="#F3F5F7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">#042</text>
+  <text x="836" y="438" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">08:01:14</text>
+  <text x="934" y="438" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">0.96</text>
+  <text x="1024" y="438" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">RECORDED</text>
+
+  <!-- Row 2 -->
+  <rect x="748" y="460" width="364" height="36" rx="4" fill="#0B0E11" stroke="#2B333E" stroke-width="1"/>
+  <text x="762" y="482" fill="#F3F5F7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">#041</text>
+  <text x="836" y="482" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">07:58:42</text>
+  <text x="934" y="482" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">0.94</text>
+  <text x="1024" y="482" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">RECORDED</text>
+
+  <!-- Row 3 -->
+  <rect x="748" y="504" width="364" height="36" rx="4" fill="#0B0E11" stroke="#2B333E" stroke-width="1"/>
+  <text x="762" y="526" fill="#F3F5F7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">#040</text>
+  <text x="836" y="526" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">07:55:09</text>
+  <text x="934" y="526" fill="#C6CDD5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">0.95</text>
+  <text x="1024" y="526" fill="#34D399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">RECORDED</text>
+
+  <!-- Footer Summary -->
+  <rect x="748" y="554" width="364" height="36" rx="4" fill="#1A2028"/>
+  <text x="762" y="576" fill="#94A0AD" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">SCHEMA: users -&gt; attendance_logs · INDEXED</text>
+</svg>

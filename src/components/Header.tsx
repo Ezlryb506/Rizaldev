@@ -1,149 +1,180 @@
 'use client';
 
 import React from 'react';
-import { Moon, Sun, Palette, Languages, Menu, X } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Moon, Sun, Languages, Menu, X } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { usePathname, useRouter } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAccentColor } from '@/contexts/AccentColorContext';
-import { Button } from '@/components/ui/button';
 import { coreTranslations } from '@/data/translations/core';
+import type { NavTranslations } from '@/data/translations/types';
+
+interface NavItemConfig {
+  key: keyof NavTranslations;
+  sectionId: string;
+  href: string;
+}
+
+const NAV_ITEMS: readonly NavItemConfig[] = [
+  { key: 'about', sectionId: 'hero', href: '/#hero' },
+  { key: 'experience', sectionId: 'experience', href: '/#experience' },
+  { key: 'projects', sectionId: 'projects', href: '/#projects' },
+  { key: 'stack', sectionId: 'stack', href: '/#stack' },
+  { key: 'credentials', sectionId: 'credentials', href: '/#credentials' },
+  { key: 'services', sectionId: 'services', href: '/#services' },
+  { key: 'contact', sectionId: 'contact', href: '/#contact' },
+];
 
 const Header = () => {
   const { theme, setTheme, resolvedTheme } = useTheme();
   const { language, toggleLanguage } = useLanguage();
-  const { toggleAccentColor } = useAccentColor();
-  const router = useRouter();
+  const { accentColor, toggleAccentColor } = useAccentColor();
   const pathname = usePathname();
   const t = coreTranslations[language] || coreTranslations.en;
 
   const [mounted, setMounted] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [currentSection, setCurrentSection] = React.useState<string | null>(null);
+  const [activeSection, setActiveSection] = React.useState<string | null>(
+    pathname === '/' ? 'hero' : null
+  );
+
+  const headerRef = React.useRef<HTMLElement | null>(null);
+  const mobileToggleRef = React.useRef<HTMLButtonElement | null>(null);
+
   React.useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Observe sections to highlight active nav item
+  // Close mobile drawer when route changes
   React.useEffect(() => {
-    if (typeof window === 'undefined') return;
+    setMobileOpen(false);
+    if (pathname !== '/') {
+      setActiveSection(null);
+    } else {
+      setActiveSection('hero');
+    }
+  }, [pathname]);
 
-    const sectionIds = ['hero', 'stack', 'services', 'projects', 'contact'];
-    const headerOffset = 70; // header height
-    const thresholds = Array.from({ length: 21 }, (_, index) => index / 20);
+  // Escape key & outside-click dismissal for mobile drawer
+  React.useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        mobileToggleRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as Node | null;
+      if (target && headerRef.current && !headerRef.current.contains(target)) {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+    };
+  }, [mobileOpen]);
+
+  // IntersectionObserver scrollspy on `/`
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || pathname !== '/') return;
+
+    const sectionIds = NAV_ITEMS.map((item) => item.sectionId);
+    const headerOffset = 80;
     const observedElements = new Map<string, HTMLElement>();
     const ratios = new Map<string, number>();
 
-    const resolveNavId = (sectionId: string | null) =>
-      sectionId === 'hero' ? 'about' : sectionId;
-
-    const updateCurrentSectionFromState = () => {
-      if (observedElements.size === 0) {
-        setCurrentSection((prev) => (prev === null ? prev : null));
-        return;
-      }
+    const updateActive = () => {
+      if (observedElements.size === 0) return;
 
       let nextSection: string | null = null;
       let bestRatio = 0;
 
-      sectionIds.forEach((id) => {
+      for (const id of sectionIds) {
         const ratio = ratios.get(id);
-        if (ratio === undefined) return;
-        if (ratio > bestRatio) {
+        if (ratio !== undefined && ratio > bestRatio) {
           bestRatio = ratio;
           nextSection = id;
         }
-      });
-
-      if (!nextSection) {
-        observedElements.forEach((element, id) => {
-          if (nextSection) return;
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= headerOffset && rect.bottom >= headerOffset) {
-            nextSection = id;
-          }
-        });
       }
 
       if (!nextSection) {
-        let smallestPositive = Number.POSITIVE_INFINITY;
-        observedElements.forEach((element, id) => {
+        for (const [id, element] of observedElements) {
           const rect = element.getBoundingClientRect();
-          if (rect.top > headerOffset && rect.top < smallestPositive) {
-            smallestPositive = rect.top;
+          if (rect.top <= headerOffset + 24 && rect.bottom >= headerOffset) {
             nextSection = id;
+            break;
           }
-        });
+        }
       }
 
       if (!nextSection) {
-        let largestNegative = -Number.POSITIVE_INFINITY;
-        observedElements.forEach((element, id) => {
+        let closestTop = Number.POSITIVE_INFINITY;
+        for (const [id, element] of observedElements) {
           const rect = element.getBoundingClientRect();
-          if (rect.bottom < headerOffset && rect.bottom > largestNegative) {
-            largestNegative = rect.bottom;
+          if (rect.top > headerOffset && rect.top < closestTop) {
+            closestTop = rect.top;
             nextSection = id;
           }
-        });
+        }
       }
 
-      const navId = resolveNavId(nextSection);
-      setCurrentSection((prev) => (prev === navId ? prev : navId));
+      if (nextSection) {
+        setActiveSection((prev) => (prev === nextSection ? prev : nextSection));
+      }
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
+        for (const entry of entries) {
           const id = (entry.target as HTMLElement).id;
-          if (!id) return;
-
+          if (!id) continue;
           if (entry.isIntersecting) {
             ratios.set(id, entry.intersectionRatio);
           } else {
             ratios.delete(id);
           }
-        });
-
-        updateCurrentSectionFromState();
+        }
+        updateActive();
       },
       {
         root: null,
-        threshold: thresholds,
-        rootMargin: `-${headerOffset}px 0px -40% 0px`,
+        threshold: [0, 0.15, 0.35, 0.6, 0.85],
+        rootMargin: `-${headerOffset}px 0px -45% 0px`,
       }
     );
 
-    const observeAvailableSections = () => {
-      sectionIds.forEach((id) => {
-        if (observedElements.has(id)) return;
-
+    const observeSections = () => {
+      for (const id of sectionIds) {
+        if (observedElements.has(id)) continue;
         const element = document.getElementById(id);
         if (element) {
           observedElements.set(id, element);
           observer.observe(element);
         }
-      });
-
-      updateCurrentSectionFromState();
+      }
+      updateActive();
     };
 
-    observeAvailableSections();
+    observeSections();
 
     const mutationObserver = new MutationObserver(() => {
-      observeAvailableSections();
-
-      const allObserved = sectionIds.every((id) => observedElements.has(id));
-      if (allObserved) {
+      observeSections();
+      if (sectionIds.every((id) => observedElements.has(id))) {
         mutationObserver.disconnect();
       }
     });
 
-    const targetNode = document.body;
-    if (targetNode) {
-      mutationObserver.observe(targetNode, {
-        childList: true,
-        subtree: true,
-      });
+    if (document.body) {
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
     }
 
     return () => {
@@ -154,122 +185,194 @@ const Header = () => {
     };
   }, [pathname]);
 
-  const scrollToSection = (sectionId: string) => {
-    const normalized = sectionId === 'hero' ? 'about' : sectionId;
-    setCurrentSection(normalized);
-
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      router.push(`/#${sectionId}`);
-    }
-    setMobileOpen(false);
-  };
+  const isDark = mounted ? (resolvedTheme || theme) === 'dark' : false;
 
   const toggleTheme = () => {
-    const current = resolvedTheme || theme;
-    setTheme(current === 'dark' ? 'light' : 'dark');
-  }
+    setTheme(isDark ? 'light' : 'dark');
+  };
+
+  const handleNavClick = (sectionId: string) => {
+    setMobileOpen(false);
+    if (pathname === '/') {
+      setActiveSection(sectionId);
+    }
+  };
+
+  const accentLabel = accentColor === 'emerald' ? 'Emerald' : 'Cobalt';
+  const nextAccentLabel = accentColor === 'emerald' ? 'Cobalt' : 'Emerald';
 
   return (
-    <header className="header">
+    <header
+      ref={headerRef}
+      className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-md"
+    >
       <div className="container">
-        <div className="header-content">
-          <div className="logo">
-            <span className="logo-text">Arizal.dev</span>
-          </div>
-          
-          <nav className="navigation desktop-only">
-            <button 
-              onClick={() => scrollToSection('hero')}
-              className={`nav-link ${currentSection === 'about' ? 'active' : ''}`}
+        <div className="flex h-16 items-center justify-between gap-3">
+          {/* Brand Identity */}
+          <Link
+            href="/#hero"
+            onClick={() => handleNavClick('hero')}
+            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-md px-1 text-[var(--text-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--accent-border)] bg-[var(--accent-bg)] font-mono text-xs font-bold tracking-tight text-[var(--accent-primary)]"
             >
-              {t.nav.about}
-            </button>
-            <button 
-              onClick={() => scrollToSection('stack')}
-              className={`nav-link ${currentSection === 'stack' ? 'active' : ''}`}
-            >
-              {t.nav.stack}
-            </button>
-            <button 
-              onClick={() => scrollToSection('services')}
-              className={`nav-link ${currentSection === 'services' ? 'active' : ''}`}
-            >
-              {t.nav.services}
-            </button>
-            <button 
-              onClick={() => scrollToSection('projects')}
-              className={`nav-link ${currentSection === 'projects' ? 'active' : ''}`}
-            >
-              {t.nav.projects}
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')}
-              className={`nav-link ${currentSection === 'contact' ? 'active' : ''}`}
-            >
-              {t.nav.contact}
-            </button>
+              AW
+            </span>
+            <span className="font-display text-base font-bold tracking-tight whitespace-nowrap sm:text-lg">
+              Arizal Winangun
+            </span>
+          </Link>
+
+          {/* Desktop Primary Navigation (>= 1024px) */}
+          <nav
+            aria-label="Primary"
+            className="primary-nav hidden items-center gap-1 lg:flex"
+          >
+            {NAV_ITEMS.map((item) => {
+              const label = t.nav[item.key];
+              const isActive = pathname === '/' && activeSection === item.sectionId;
+              return (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => handleNavClick(item.sectionId)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`primary-nav-link inline-flex min-h-[36px] items-center rounded-md px-2.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline ${
+                    isActive ? 'is-active' : ''
+                  }`}
+                >
+                  {label}
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="header-controls">
-            <Button
-              variant="ghost"
-              size="sm"
+          {/* Utility Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Language Switcher */}
+            <button
+              type="button"
               onClick={toggleLanguage}
-              className="control-btn control-btn--lang"
-              title="Toggle language"
+              aria-label={
+                language === 'en'
+                  ? 'Language: EN. Switch to Indonesian'
+                  : 'Bahasa: ID. Ganti ke Bahasa Inggris'
+              }
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-md border border-[var(--border-primary)] bg-[var(--bg-secondary)] px-2.5 text-xs font-mono font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] lg:min-h-[36px]"
             >
-              <Languages className="h-4 w-4" />
-              <span className="text-xs ml-1">{language.toUpperCase()}</span>
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
+              <Languages className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{language.toUpperCase()}</span>
+            </button>
+
+            {/* Accent Color Switcher */}
+            <button
+              type="button"
               onClick={toggleAccentColor}
-              className="control-btn"
-              title="Toggle accent color"
+              aria-label={
+                language === 'id'
+                  ? `Warna aksen: ${accentLabel}. Ganti ke ${nextAccentLabel}`
+                  : `Accent color: ${accentLabel}. Switch to ${nextAccentLabel}`
+              }
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-md border border-[var(--border-primary)] bg-[var(--bg-secondary)] px-2.5 text-xs font-mono font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] lg:min-h-[36px]"
             >
-              <Palette className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
+              <span
+                aria-hidden="true"
+                className="h-3 w-3 shrink-0 rounded-full border border-[var(--border-primary)] bg-[var(--accent-primary)]"
+              />
+              <span className="hidden xl:inline">{accentLabel}</span>
+            </button>
+
+            {/* Theme Switcher */}
+            <button
+              type="button"
               onClick={toggleTheme}
-              className="control-btn"
-              title="Toggle theme"
+              aria-label={
+                mounted
+                  ? isDark
+                    ? language === 'id'
+                      ? 'Mode gelap aktif. Ganti ke mode terang'
+                      : 'Dark mode active. Switch to light mode'
+                    : language === 'id'
+                      ? 'Mode terang aktif. Ganti ke mode gelap'
+                      : 'Light mode active. Switch to dark mode'
+                  : 'Toggle color theme'
+              }
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[var(--border-primary)] bg-[var(--bg-secondary)] px-2 text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] lg:min-h-[36px] lg:min-w-[36px]"
             >
               {mounted ? (
-                (resolvedTheme || theme) === 'dark' ? (
-                  <Sun className="h-4 w-4" />
+                isDark ? (
+                  <Sun className="h-4 w-4" aria-hidden="true" />
                 ) : (
-                  <Moon className="h-4 w-4" />
+                  <Moon className="h-4 w-4" aria-hidden="true" />
                 )
               ) : (
-                <span className="inline-block h-4 w-4" />
+                <span className="inline-block h-4 w-4" aria-hidden="true" />
               )}
-            </Button>
-            {/* Mobile hamburger toggle */}
-            <Button
-              aria-label="Toggle menu"
-              variant="ghost"
-              size="sm"
-              className="control-btn mobile-toggle"
+            </button>
+
+            {/* Mobile Drawer Trigger (<= 1023px) */}
+            <button
+              ref={mobileToggleRef}
+              type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              title="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={
+                mobileOpen
+                  ? language === 'id'
+                    ? 'Tutup menu navigasi'
+                    : 'Close navigation menu'
+                  : language === 'id'
+                    ? 'Buka menu navigasi'
+                    : 'Open navigation menu'
+              }
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[var(--border-primary)] bg-[var(--bg-secondary)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] lg:hidden"
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </Button>
+              {mobileOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
-        {/* Mobile dropdown menu */}
-        <nav className={`mobile-menu ${mobileOpen ? 'open' : ''}`} aria-hidden={!mobileOpen}>
-          <button className={`mobile-link ${currentSection === 'about' ? 'active' : ''}`} onClick={() => scrollToSection('hero')}>{t.nav.about}</button>
-          <button className={`mobile-link ${currentSection === 'stack' ? 'active' : ''}`} onClick={() => scrollToSection('stack')}>{t.nav.stack}</button>
-          <button className={`mobile-link ${currentSection === 'services' ? 'active' : ''}`} onClick={() => scrollToSection('services')}>{t.nav.services}</button>
-          <button className={`mobile-link ${currentSection === 'projects' ? 'active' : ''}`} onClick={() => scrollToSection('projects')}>{t.nav.projects}</button>
-          <button className={`mobile-link ${currentSection === 'contact' ? 'active' : ''}`} onClick={() => scrollToSection('contact')}>{t.nav.contact}</button>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      <div
+        id="mobile-nav-drawer"
+        className={`mobile-drawer border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] lg:hidden ${
+          mobileOpen ? 'is-open' : ''
+        }`}
+      >
+        <nav aria-label="Mobile" className="container flex flex-col gap-1.5 py-4">
+          {NAV_ITEMS.map((item) => {
+            const label = t.nav[item.key];
+            const isActive = pathname === '/' && activeSection === item.sectionId;
+            return (
+              <Link
+                key={item.key}
+                href={item.href}
+                onClick={() => handleNavClick(item.sectionId)}
+                aria-current={isActive ? 'true' : undefined}
+                className={`flex min-h-[44px] items-center justify-between rounded-md border px-3.5 py-2.5 text-sm font-medium no-underline transition-colors ${
+                  isActive
+                    ? 'border-[var(--accent-primary)] bg-[var(--accent-bg)] font-semibold text-[var(--accent-primary)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--border-primary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <span>{label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-[var(--accent-primary)]"
+                  />
+                )}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>
@@ -277,4 +380,3 @@ const Header = () => {
 };
 
 export default Header;
-

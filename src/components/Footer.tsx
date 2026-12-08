@@ -1,136 +1,215 @@
 'use client';
 
 import React from 'react';
-import { Github, Linkedin, Mail, MessageCircle, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
+import { Github, Linkedin, Mail, MessageCircle, MapPin, ArrowUp } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { coreTranslations } from '@/data/translations/core';
+import { contactTranslations } from '@/data/translations/contact';
+import type { NavTranslations } from '@/data/translations/types';
+
+const SECTION_HREF_MAP: Record<keyof NavTranslations, string> = {
+  about: '/#hero',
+  experience: '/#experience',
+  projects: '/#projects',
+  stack: '/#stack',
+  credentials: '/#credentials',
+  services: '/#services',
+  contact: '/#contact',
+};
 
 const Footer = () => {
   const { language } = useLanguage();
   const t = coreTranslations[language] || coreTranslations.en;
+  const contactDetails = (contactTranslations[language] || contactTranslations.en).details;
   const currentYear = new Date().getFullYear();
 
-  // Helper function to format WhatsApp number
-  const formatWhatsAppNumber = (phoneNumber: string) => {
-    return phoneNumber.replace(/\D/g, '');
-  };
-
-  // Build mailto link with subject/body preset per language
-  const emailAddress = t.contact?.details?.email || 'arijalwinangun@gmail.com';
-  const mailSubject = language === 'id'
-    ? 'Permintaan Konsultasi dari Portfolio'
-    : 'Consultation Request from Portfolio';
-  const mailBody = language === 'id'
-    ? `Halo Arizal,%0D%0A%0D%0ASaya tertarik untuk mendiskusikan proyek pengembangan web. Berikut ringkasannya:%0D%0A- Nama:%0D%0A- Perusahaan:%0D%0A- Anggaran Perkiraan:%0D%0A- Timeline:%0D%0A- Deskripsi singkat kebutuhan:%0D%0A%0D%0ATerima kasih.`
-    : `Hi Arizal,%0D%0A%0D%0AI'm interested in discussing a web development project. Here is a brief summary:%0D%0A- Name:%0D%0A- Company:%0D%0A- Estimated Budget:%0D%0A- Timeline:%0D%0A- Short description of needs:%0D%0A%0D%0AThank you.`;
-  // Keep classic mailto if needed later; currently not used
-  // const mailtoHref = `mailto:${emailAddress}?subject=${encodeURIComponent(mailSubject)}&body=${mailBody}`;
-  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}&su=${encodeURIComponent(mailSubject)}&body=${mailBody}`;
+  const emailAddress = contactDetails.email || 'arijalwinangun@gmail.com';
+  const phoneDisplay = contactDetails.phone || '+62 888 0963 5936';
+  const waHref = `https://wa.me/${phoneDisplay.replace(/\D/g, '')}`;
 
   const socialLinks = [
-    { name: 'GitHub', icon: <Github className="h-5 w-5" />, url: 'https://github.com/Ezlryb506', description: 'View my code repositories' },
-    { name: 'LinkedIn', icon: <Linkedin className="h-5 w-5" />, url: 'https://www.linkedin.com/in/arizal-winangun-319a67386', description: 'Connect with me professionally' },
-    { name: 'Email', icon: <Mail className="h-5 w-5" />, url: gmailHref, description: 'Compose email in Gmail' },
-    { name: 'WhatsApp', icon: <MessageCircle className="h-5 w-5" />, url: `https://wa.me/${formatWhatsAppNumber(t.contact?.details?.phone || '+62 888 0963 5936')}` , description: 'Quick consultation via WhatsApp' }
+    {
+      name: 'GitHub',
+      href: 'https://github.com/Ezlryb506',
+      label: 'GitHub profile (Ezlryb506)',
+      icon: <Github className="h-4 w-4" aria-hidden="true" />,
+      external: true,
+    },
+    {
+      name: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/arizal-winangun-319a67386/',
+      label: 'LinkedIn profile (Arizal Winangun)',
+      icon: <Linkedin className="h-4 w-4" aria-hidden="true" />,
+      external: true,
+    },
+    {
+      name: 'Email',
+      href: `mailto:${emailAddress}`,
+      label: `Send email to ${emailAddress}`,
+      icon: <Mail className="h-4 w-4" aria-hidden="true" />,
+      external: false,
+    },
+    {
+      name: 'WhatsApp',
+      href: waHref,
+      label: 'Contact via WhatsApp',
+      icon: <MessageCircle className="h-4 w-4" aria-hidden="true" />,
+      external: true,
+    },
   ];
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
   };
 
   return (
-    <footer className="footer">
+    <footer className="mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-14">
       <div className="container">
-        <div className="footer-content">
-          <div className="footer-main">
-            <div className="footer-brand">
-              <div className="brand-info">
-                <h3 className="brand-name">Arizal Winangun</h3>
-                <p className="brand-tagline">{t.footer.brand.tagline}</p>
-                <p className="brand-description">{t.footer.brand.description}</p>
-              </div>
-              <div className="social-links">
-                {socialLinks.map((link, index) => {
-                  const isHttp = /^https?:\/\//.test(link.url);
-                  const target = isHttp ? "_blank" : undefined;
-                  const rel = isHttp ? "noopener noreferrer" : undefined;
-                  return (
-                    <a
-                      key={index}
-                      href={link.url}
-                      className="social-link"
-                      target={target}
-                      rel={rel}
-                      title={link.description}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1fr_1.2fr]">
+          {/* Column 1: Brand Summary & Socials */}
+          <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-1">
+            <div>
+              <Link
+                href="/#hero"
+                className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-[var(--text-primary)] no-underline hover:text-[var(--accent-primary)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--accent-border)] bg-[var(--accent-bg)] font-mono text-xs font-bold text-[var(--accent-primary)]"
+                >
+                  AW
+                </span>
+                <span>Arizal Winangun</span>
+              </Link>
+              <p className="mt-2 font-mono text-xs font-medium text-[var(--accent-primary)]">
+                {t.footer.brand.tagline}
+              </p>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t.footer.brand.description}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  aria-label={item.label}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[var(--border-primary)] bg-[var(--bg-tertiary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-primary)] sm:min-h-[40px] sm:min-w-[40px]"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 2: Quick Navigation */}
+          <div className="flex flex-col gap-3">
+            <h2 className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase">
+              {t.footer.links.quickLinks}
+            </h2>
+            <ul className="flex flex-col gap-1.5">
+              {(Object.entries(t.nav) as Array<[keyof NavTranslations, string]>).map(
+                ([key, label]) => (
+                  <li key={key}>
+                    <Link
+                      href={SECTION_HREF_MAP[key]}
+                      className="inline-flex min-h-[32px] items-center text-sm text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
                     >
-                      {link.icon}
-                    </a>
-                  );
-                })}
+                      {label}
+                    </Link>
+                  </li>
+                )
+              )}
+            </ul>
+          </div>
+
+          {/* Column 3: Capabilities */}
+          <div className="flex flex-col gap-3">
+            <h2 className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase">
+              {t.footer.links.services}
+            </h2>
+            <ul className="flex flex-col gap-2">
+              {t.footer.servicesList.map((service) => (
+                <li
+                  key={service}
+                  className="flex items-start gap-2 text-sm text-[var(--text-secondary)]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-primary)]"
+                  />
+                  <span>{service}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Direct Contact */}
+          <div className="flex flex-col gap-3">
+            <h2 className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase">
+              {t.footer.links.contact}
+            </h2>
+            <div className="flex flex-col gap-2.5 text-sm">
+              <a
+                href={`mailto:${emailAddress}`}
+                className="inline-flex min-h-[32px] items-center gap-2 text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+                <span className="break-all">{emailAddress}</span>
+              </a>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[32px] items-center gap-2 text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+              >
+                <MessageCircle
+                  className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                  aria-hidden="true"
+                />
+                <span>{phoneDisplay}</span>
+              </a>
+              <div className="inline-flex min-h-[32px] items-center gap-2 text-[var(--text-secondary)]">
+                <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+                <span>Indonesia</span>
               </div>
-            </div>
-            <div className="footer-links">
-              <div className="link-group">
-                <h4 className="link-title">{t.footer.links.quickLinks}</h4>
-                <ul className="link-list">
-                  {Object.entries(t.nav).map(([key, value]) => (
-                    <li key={key}>
-                      <a
-                        href={`/#${key}`}
-                        className="footer-link"
-                        aria-label={`Go to ${value}`}
-                      >
-                        {value}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="link-group">
-                <h4 className="link-title">{t.footer.links.services}</h4>
-                <ul className="link-list">
-                  {t.footer.servicesList.map((service, index) => (
-                    <li key={index}><span className="service-item">{service}</span></li>
-                  ))}
-                </ul>
-              </div>
-              <div className="link-group contact-group hidden sm:block">
-                <h4 className="link-title">{t.footer.links.contact}</h4>
-                <div className="contact-info">
-                  <div className="contact-item">
-                    <Mail className="h-4 w-4" />
-                    <a href={`mailto:${t.contact.details.email}`} className="contact-link">{t.contact.details.email}</a>
-                  </div>
-                  <div className="contact-item">
-                    <Mail className="h-4 w-4" />
-                    <a href={gmailHref} target="_blank" rel="noopener noreferrer" className="contact-link" aria-label="Compose email in Gmail with preset subject and body">
-                      {(language === 'id' ? 'Kirim via Gmail' : 'Send via Gmail')}
-                    </a>
-                  </div>
-                  <div className="contact-item">
-                    <MessageCircle className="h-4 w-4" />
-                    <a href={`https://wa.me/${formatWhatsAppNumber(t.contact.details.phone)}`} className="contact-link">{t.contact.details.phone}</a>
-                  </div>
-                  <div className="availability">
-                    <div className="status-indicator"></div>
-                    <span>{t.footer.availability}</span>
-                  </div>
-                </div>
+              <div className="mt-1 inline-flex w-fit items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-1 text-xs font-medium text-[var(--accent-primary)]">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-[var(--accent-primary)]"
+                />
+                <span>{t.footer.availability}</span>
               </div>
             </div>
           </div>
-          <div className="footer-bottom">
-            <div className="footer-bottom-content">
-              <div className="copyright">
-                <p>&copy; {currentYear} Arizal Winangun. {t.footer.copyright}</p>
-                <p className="built-with">{t.footer.builtWith}</p>
-              </div>
-              <button onClick={scrollToTop} className="back-to-top">
-                {t.footer.backToTop}
-                <ExternalLink className="h-4 w-4" />
-              </button>
-            </div>
+        </div>
+
+        {/* Footer Bottom Bar */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1">
+            <p className="text-sm text-[var(--text-secondary)]">
+              &copy; {currentYear} Arizal Winangun. {t.footer.copyright}
+            </p>
+            <p className="font-mono text-xs text-[var(--text-muted)]">
+              {t.footer.builtWith}
+            </p>
           </div>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-primary)]"
+          >
+            <span>{t.footer.backToTop}</span>
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </footer>

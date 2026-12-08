@@ -3,304 +3,267 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ExternalLink, Github, ArrowRight, Images } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { useLanguage, type SupportedLanguage } from '@/contexts/LanguageContext';
+import {
+  ArrowRight,
+  Check,
+  ExternalLink,
+  FolderGit2,
+  Github,
+  Images,
+  Lock,
+} from 'lucide-react';
+import { Reveal } from '@/components/Reveal';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { projectsTranslations } from '@/data/translations/projects';
+import type {
+  ProjectBaseItem,
+  ProjectLocalizedEntry,
+} from '@/data/translations/types';
 
-// Types
-type LanguageKeys = keyof typeof projectsTranslations; // 'en' | 'id'
-
-type ProjectKey = 'quicktix' | 'abadiJaya' | (string & {})
-
-type ProjectBase = {
-  key: ProjectKey
-  image: string
-  liveUrl: string
-  githubUrl: string
-  category: string
-  technologies: readonly string[]
-  photosUrl?: string
-}
-
-type ProjectLocalized = {
-  title?: string
-  status?: string
-  description?: string
-  features?: readonly string[]
-}
-
-type ProjectsTranslations = {
-  title: string
-  description: string
-  status: { live: string; completed: string }
-  features: string
-  controls: { showMore: string; showLess: string }
-  actions: { viewLive: string; code: string; viewPhotos: string }
-  cta: { title: string; description: string; button: string }
-  list?: Partial<Record<ProjectKey, ProjectLocalized>>
-  all?: readonly ProjectBase[]
-  tooltips?: { notDeployed: string; photosUnavailable: string }
-}
-
-// Helper: validate http(s) URL for live deployment
-const isValidHttpUrl = (url: string | undefined) =>
+const isValidHttpUrl = (url: string | null | undefined): url is string =>
   typeof url === 'string' && /^https?:\/\//.test(url);
-
-// Project data is sourced from translations to comply with i18n and single source of truth
-// We will read t.projects.all and merge localized fields from t.projects.list
 
 const ProjectsSection = () => {
   const { language } = useLanguage();
-  const lang: SupportedLanguage = language;
-  const t = projectsTranslations[lang as LanguageKeys];
-  const pt: ProjectsTranslations = t.projects;
-  // No expand/collapse state; always render all features
+  const pt = projectsTranslations[language] || projectsTranslations.en;
 
-  // Merge base data from translations with localized fields safely
-  const baseData: ProjectBase[] = Array.isArray(pt.all) ? (pt.all as ProjectBase[]) : [];
-  const projects: Array<ProjectBase & ProjectLocalized> = baseData.map((p) => {
-    const localizedMap = (pt.list as Record<string, ProjectLocalized> | undefined) || undefined;
-    const localized: ProjectLocalized = localizedMap?.[p.key as string] ?? {};
-    return { ...p, ...localized };
-  });
-  // Determine the maximum features count across projects to normalize list height
-  const maxFeaturesAcross = React.useMemo(() => {
-    return projects.reduce((max, p) => {
-      const count = Array.isArray(p.features) ? p.features.length : 0;
-      return Math.max(max, count);
-    }, 0);
-  }, [projects]);
+  const featuredProjects: Array<ProjectBaseItem & ProjectLocalizedEntry> =
+    pt.all
+      .filter((project) => project.featured)
+      .map((project) => {
+        const localized = pt.list[project.key] ?? {
+          title: project.key,
+          status: 'completed',
+          description: '',
+          features: [],
+        };
+        return { ...project, ...localized };
+      });
 
   return (
-    <section className="projects-section" id="projects">
+    <section
+      id="projects"
+      className="below-fold-section border-t border-[var(--border-subtle)] py-16 md:py-24"
+    >
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">{pt.title}</h2>
-          <p className="section-description">{pt.description}</p>
-        </div>
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="section-eyebrow">{pt.eyebrow}</span>
+            <h2 className="section-title mt-4">{pt.title}</h2>
+            <p className="section-description">{pt.description}</p>
+          </div>
+        </Reveal>
 
-        <div className="projects-grid !grid grid-cols-1 md:[grid-template-columns:repeat(auto-fit,minmax(500px,1fr))] gap-6 auto-rows-fr items-stretch">
-          {projects.map((project) => {
-            const statusKeyRaw = (project.status ?? '').toLowerCase();
-            let localizedStatus = project.status ?? '';
-            if (statusKeyRaw && (pt.status as Record<string, string>)[statusKeyRaw]) {
-              localizedStatus = (pt.status as Record<string, string>)[statusKeyRaw];
-            }
-            const features = Array.isArray(project.features) ? project.features : [];
-            const visibleFeatures = features; // show all
-            const paddedTarget = maxFeaturesAcross;
-            const placeholdersCount = Math.max(0, paddedTarget - visibleFeatures.length);
-            const featuresListId = `features-${project.key}`;
-            const isLive = isValidHttpUrl(project.liveUrl);
+        <div className="mt-12 grid items-stretch gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))]">
+          {featuredProjects.map((project, index) => {
+            const statusKey =
+              project.status as keyof typeof pt.status;
+            const localizedStatus =
+              pt.status[statusKey] ?? project.status;
+            const categoryLabel =
+              pt.categories[project.categoryKey] ?? project.categoryKey;
+
+            const hasLive = isValidHttpUrl(project.liveUrl);
+            const hasGithub = isValidHttpUrl(project.githubUrl);
             const hasPhotos = isValidHttpUrl(project.photosUrl);
-            // Split title into two lines: before and after dash/en dash
-            const rawTitle = project.title ?? project.key;
-            const splitByDash = rawTitle.split(/[-–—]/);
-            const titleLine1 = splitByDash[0]?.trim() || rawTitle;
-            const titleLine2 =
-              splitByDash.length > 1 ? splitByDash.slice(1).join(" ").trim() : "";
+            const hasAnyPublicLink = hasLive || hasGithub || hasPhotos;
 
             return (
-              <Card key={project.key} className="project-card h-full self-stretch min-h-[520px] !grid grid-rows-[auto,1fr]">
-                <div className="project-image shrink-0 row-start-1 row-end-2 relative">
-                  <div className="project-image-placeholder w-full aspect-[16/9] relative">
+              <Reveal key={project.key} delayMs={index * 50} className="h-full">
+                <article className="editorial-card flex h-full flex-col overflow-hidden">
+                  {/* 16:9 Media Frame */}
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-tertiary)]">
                     <Image
                       src={project.image}
-                      alt={`${project.title ?? project.key} - ${project.category}`}
+                      alt={`${project.title} — ${categoryLabel}`}
                       fill
-                      sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      loading="lazy"
+                      unoptimized={project.image.endsWith('.svg')}
                       className="object-cover"
-                      priority={false}
                     />
-                    {/* Category badge on top-left of the image */}
-                    {project.category && (
-                      <div className="absolute top-3 right-3">
-                        <span className="project-category">{project.category}</span>
-                      </div>
-                    )}
+                    <span className="absolute top-3 left-3 inline-flex items-center rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)]/95 px-2.5 py-1 font-mono text-xs font-medium text-[var(--text-primary)] backdrop-blur-sm">
+                      {categoryLabel}
+                    </span>
                   </div>
-                </div>
-                
-                <CardContent className="project-content min-h-0 row-start-2 row-end-3 grid grid-rows-[auto,1fr,auto] gap-6 !pt-6 !pb-6 md:!pt-8 md:!pb-8">
-                  <div className={"content-top row-start-1 row-end-2 grid grid-rows-[auto,auto,1fr] gap-4 relative"}>
-                    <div className="project-header grid grid-cols-[1fr,auto] grid-rows-2 items-start gap-x-3 gap-y-1" style={{ marginBottom: 0 }}>
-                      <h3 className="project-title leading-tight tracking-tight m-0 col-start-1 col-end-2 row-start-1 row-end-3">
-                        <span className="block">{titleLine1}</span>
-                        {titleLine2 && (
-                          <span className="block text-base md:text-lg text-muted-foreground">{titleLine2}</span>
-                        )}
-                      </h3>
-                      {localizedStatus && (
-                        <span className="project-status col-start-2 col-end-3 row-span-2 justify-self-end self-center whitespace-nowrap">{localizedStatus}</span>
-                      )}
-                    </div>
 
-                    <p
-                      className="project-description leading-relaxed m-0 min-h-[72px] md:min-h-[96px]"
-                      style={{
-                        marginBottom: 0,
-                        display: '-webkit-box',
-                        WebkitLineClamp: 3,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                      }}
-                    >
-                      {project.description ?? ''}
+                  {/* Card Body */}
+                  <div className="flex flex-1 flex-col p-6">
+                    <header className="flex flex-wrap items-start justify-between gap-3">
+                      <h3 className="font-display text-xl font-bold leading-snug text-[var(--text-primary)]">
+                        {project.title}
+                      </h3>
+                      <span className="status-pill shrink-0">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]"
+                        />
+                        {localizedStatus}
+                      </span>
+                    </header>
+
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {project.description}
                     </p>
 
-                    <div className="project-features row-start-3 row-end-4 flex flex-col pb-3 md:pb-4" style={{ marginBottom: 0 }}>
-                      <h4 className="features-title mb-2 m-0">{pt.features}</h4>
-                      <ul id={featuresListId} className="features-list list-none pl-0 space-y-2 m-0">
-                        {visibleFeatures.map((feature: string, featureIndex: number) => (
-                          <li key={`feat-${featureIndex}`} className="feature-item flex items-start gap-2 overflow-hidden" style={{ marginBottom: 0 }}>
-                            <ArrowRight className="h-3 w-3 shrink-0" />
-                            <span className="truncate">{feature}</span>
+                    <div className="mt-5">
+                      <h4 className="font-mono text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+                        {pt.features}
+                      </h4>
+                      <ul className="mt-2.5 space-y-2">
+                        {project.features.map((feature, featureIndex) => (
+                          <li
+                            key={featureIndex}
+                            className="flex items-start gap-2.5 text-sm leading-snug text-[var(--text-secondary)]"
+                          >
+                            <Check
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                              aria-hidden="true"
+                            />
+                            <span>{feature}</span>
                           </li>
                         ))}
-                        {placeholdersCount > 0 &&
-                          Array.from({ length: placeholdersCount }).map((_, idx) => (
-                            <li
-                              key={`placeholder-${idx}`}
-                              className="feature-item flex items-start gap-2 overflow-hidden"
-                              aria-hidden="true"
-                              style={{ marginBottom: 0 }}
-                            >
-                              <ArrowRight className="h-3 w-3 shrink-0 opacity-40" />
-                              <span className="truncate text-transparent select-none">placeholder</span>
-                            </li>
-                          ))}
                       </ul>
                     </div>
-                    {/* No overlay for mobile: Show More button sits under the list */}
-                  </div>
 
-                  {/* Middle row: badges area, anchored to bottom of row via self-end */}
-                  <div className="project-tech row-start-2 row-end-3 self-end mt-3 md:mt-4" style={{ marginBottom: 0 }}>
-                    <div className="tech-stack flex flex-wrap gap-2">
-                      {project.technologies.map((tech: string, techIndex: number) => (
-                        <Badge key={techIndex} variant="secondary" className="tech-badge">
+                    <ul
+                      aria-label="Technologies"
+                      className="mt-5 mb-6 flex flex-wrap gap-1.5"
+                    >
+                      {project.technologies.map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
+                        >
                           {tech}
-                        </Badge>
+                        </li>
                       ))}
-                    </div>
-                  </div>
+                    </ul>
 
-                  {/* Bottom row: actions, always at the very bottom */}
-                  <div className="project-actions row-start-3 row-end-4 flex items-center gap-3 flex-wrap">
-                    {isLive ? (
-                      <Button asChild className="project-btn primary">
+                    {/* Footer Actions */}
+                    <footer className="mt-auto flex flex-wrap items-center gap-2.5 border-t border-[var(--border-subtle)] pt-5">
+                      {hasLive && (
                         <a
-                          href={project.liveUrl}
+                          href={project.liveUrl!}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`View Live: ${project.title ?? project.key}`}
+                          aria-label={`${pt.actions.viewLive}: ${project.title}`}
+                          className="project-btn primary min-h-[44px] px-4 py-2 text-sm no-underline"
                         >
-                          <ExternalLink className="h-4 w-4" />
-                          {pt.actions.viewLive}
+                          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>{pt.actions.viewLive}</span>
                         </a>
-                      </Button>
-                    ) : (
-                      <Button
-                        className="project-btn primary opacity-70 cursor-not-allowed"
-                        disabled
-                        aria-disabled
-                        title={pt.tooltips?.notDeployed}
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        {pt.actions.viewLive}
-                      </Button>
-                    )}
-                    {hasPhotos ? (
-                      <Button asChild variant="outline" className="project-btn secondary">
+                      )}
+
+                      {hasGithub && (
                         <a
-                          href={project.photosUrl}
+                          href={project.githubUrl!}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`View Photos: ${project.title ?? project.key}`}
+                          aria-label={`${pt.actions.code}: ${project.title}`}
+                          className="project-btn secondary min-h-[44px] px-4 py-2 text-sm no-underline"
                         >
-                          <Images className="h-4 w-4" />
-                          {pt.actions.viewPhotos}
+                          <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>{pt.actions.code}</span>
                         </a>
-                      </Button>
-                    ) : (
-                      <Button
-                        variant="outline"
-                        className="project-btn secondary opacity-70 cursor-not-allowed"
-                        disabled
-                        aria-disabled
-                        title={pt.tooltips?.photosUnavailable}
-                      >
-                        <Images className="h-4 w-4" />
-                        {pt.actions.viewPhotos}
-                      </Button>
-                    )}
-                    <Button asChild variant="outline" className="project-btn secondary">
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View Code on GitHub: ${project.title ?? project.key}`}
-                      >
-                        <Github className="h-4 w-4" />
-                        {pt.actions.code}
-                      </a>
-                    </Button>
+                      )}
+
+                      {hasPhotos && (
+                        <a
+                          href={project.photosUrl!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${pt.actions.viewPhotos}: ${project.title}`}
+                          className="project-btn secondary min-h-[44px] px-4 py-2 text-sm no-underline"
+                        >
+                          <Images className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>{pt.actions.viewPhotos}</span>
+                        </a>
+                      )}
+
+                      {!hasAnyPublicLink && (
+                        <span className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3.5 py-2 font-mono text-xs text-[var(--text-muted)]">
+                          <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>{pt.tooltips.privateOrOffline}</span>
+                        </span>
+                      )}
+
+                      {hasAnyPublicLink && !hasLive && (
+                        <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3 py-2 font-mono text-xs text-[var(--text-muted)]">
+                          <span>{pt.tooltips.notDeployed}</span>
+                        </span>
+                      )}
+                    </footer>
                   </div>
-                </CardContent>
-              </Card>
+                </article>
+              </Reveal>
             );
           })}
         </div>
 
-        <div className="projects-cta">
-          <div className="cta-content">
-            <h3>{pt.cta.title}</h3>
-            <p>{pt.cta.description}</p>
-            <Button asChild className="cta-button">
-              <Link href="/projects">
-                <ExternalLink className="h-4 w-4" />
-                {pt.cta.button}
-              </Link>
-            </Button>
+        {/* Archive CTA Banner */}
+        <Reveal delayMs={80}>
+          <div className="editorial-card mt-10 flex flex-col items-start justify-between gap-5 p-6 md:flex-row md:items-center md:p-8">
+            <div className="flex items-start gap-4">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent-primary)]"
+              >
+                <FolderGit2 className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="font-display text-lg font-bold text-[var(--text-primary)] md:text-xl">
+                  {pt.cta.title}
+                </h3>
+                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {pt.cta.description}
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/projects"
+              className="project-btn primary min-h-[44px] shrink-0 px-5 py-2.5 text-sm no-underline"
+            >
+              <span>{pt.cta.button}</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
+
       {/* Structured Data: Featured Projects */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            projects.map((project) => ({
-              "@context": "https://schema.org",
-              "@type": project.githubUrl ? "SoftwareSourceCode" : "CreativeWork",
-              name: project.title ?? project.key,
-              description: project.description ?? '',
-              url: isValidHttpUrl(project.liveUrl) ? project.liveUrl : project.githubUrl,
-              image: project.image || undefined,
-              sameAs: [
-                ...(project.githubUrl ? [project.githubUrl] : []),
-                ...(isValidHttpUrl(project.photosUrl) ? [project.photosUrl as string] : []),
-              ].length
-                ? [
-                    ...(project.githubUrl ? [project.githubUrl] : []),
-                    ...(isValidHttpUrl(project.photosUrl) ? [project.photosUrl as string] : []),
-                  ]
-                : undefined,
-              keywords: Array.isArray(project.technologies)
-                ? project.technologies.join(", ")
-                : undefined,
-              inLanguage: (lang as string) || 'en',
-              genre: project.category,
-              author: { "@type": "Person", name: "Arizal" },
-              codeRepository: project.githubUrl || undefined,
-              programmingLanguage: Array.isArray(project.technologies)
-                ? project.technologies.join(", ")
-                : undefined,
-            }))
+            featuredProjects.map((project) => {
+              const sameAs = [
+                ...(isValidHttpUrl(project.githubUrl) ? [project.githubUrl] : []),
+                ...(isValidHttpUrl(project.photosUrl) ? [project.photosUrl] : []),
+              ];
+              return {
+                '@context': 'https://schema.org',
+                '@type': project.githubUrl ? 'SoftwareSourceCode' : 'CreativeWork',
+                name: project.title,
+                description: project.description,
+                url: isValidHttpUrl(project.liveUrl)
+                  ? project.liveUrl
+                  : isValidHttpUrl(project.githubUrl)
+                    ? project.githubUrl
+                    : undefined,
+                image: project.image,
+                sameAs: sameAs.length > 0 ? sameAs : undefined,
+                keywords: project.technologies.join(', '),
+                inLanguage: language || 'en',
+                genre: pt.categories[project.categoryKey],
+                author: { '@type': 'Person', name: 'Arizal Winangun' },
+                codeRepository: isValidHttpUrl(project.githubUrl)
+                  ? project.githubUrl
+                  : undefined,
+                programmingLanguage: project.technologies.join(', '),
+              };
+            })
           ),
         }}
       />

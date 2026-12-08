@@ -1,150 +1,268 @@
-export const techStackTranslations = {
+import type { SupportedLanguage, TechStackTranslations } from './types';
+
+export type TechCategoryKey =
+  keyof TechStackTranslations['techStack']['categories'];
+
+export const techStackSkills: Record<
+  SupportedLanguage,
+  Record<TechCategoryKey, readonly string[]>
+> = {
   en: {
+    frontend: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Tailwind CSS',
+      'Bootstrap',
+    ],
+    backend: [
+      'PHP',
+      'CodeIgniter 3',
+      'Next.js App Router APIs',
+      'RESTful APIs',
+      'System Integration',
+    ],
+    languages: ['TypeScript', 'JavaScript', 'PHP', 'Java', 'Python', 'C++', 'SQL'],
+    database: [
+      'PostgreSQL',
+      'Supabase',
+      'MySQL',
+      'Database Design',
+      'Administration & Maintenance',
+      'Query Optimization',
+    ],
+    ai: [
+      'Antigravity',
+      'Spec-to-Implementation Orchestration',
+      'LLM Workflows',
+      'GitHub Copilot',
+      'Cursor',
+      'Windsurf',
+      'Prompt Engineering',
+    ],
+    engineering: [
+      'Full-Stack Web Development',
+      'PRD Authoring',
+      'Technical Documentation',
+      'Testing & UAT',
+      'Bug Fixing',
+      'Git & CI/CD (Vercel)',
+    ],
+    infrastructure: [
+      'Switching, Routing & Wireless Networking',
+      'IoT & Microcontrollers',
+      'Computer Vision (YOLO)',
+      'Microsoft Office Apps',
+    ],
+  },
+  id: {
+    frontend: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Tailwind CSS',
+      'Bootstrap',
+    ],
+    backend: [
+      'PHP',
+      'CodeIgniter 3',
+      'Next.js App Router API',
+      'RESTful APIs',
+      'Integrasi Sistem',
+    ],
+    languages: ['TypeScript', 'JavaScript', 'PHP', 'Java', 'Python', 'C++', 'SQL'],
+    database: [
+      'PostgreSQL',
+      'Supabase',
+      'MySQL',
+      'Desain Basis Data',
+      'Administrasi & Pemeliharaan',
+      'Optimasi Query',
+    ],
+    ai: [
+      'Antigravity',
+      'Orkestrasi Spec-to-Implementation',
+      'Alur Kerja LLM',
+      'GitHub Copilot',
+      'Cursor',
+      'Windsurf',
+      'Prompt Engineering',
+    ],
+    engineering: [
+      'Full-Stack Web Development',
+      'Penyusunan PRD',
+      'Dokumentasi Teknis',
+      'Pengujian & UAT',
+      'Perbaikan Bug',
+      'Git & CI/CD (Vercel)',
+    ],
+    infrastructure: [
+      'Jaringan (Switching, Routing & Wireless)',
+      'IoT & Mikrokontroler',
+      'Computer Vision (YOLO)',
+      'Microsoft Office Apps',
+    ],
+  },
+};
+
+export const techStackTranslations: Record<
+  SupportedLanguage,
+  TechStackTranslations
+> = {
+  en: {
+    eyebrow: 'TECHNICAL STACK & AI WORKFLOW',
     workflow: {
-      title: "AI-Powered Development Workflow",
+      title: '6-Stage AI-Assisted Engineering Workflow',
       description:
-        "A clear and efficient 6-step process from planning to launch, leveraging AI for speed and quality.",
+        'A structured spec-to-production workflow combining PRD clarity, human architectural oversight, and Antigravity agentic coding automation.',
       list: [
         {
-          key: "strategy",
-          icon: "Target",
-          title: "Strategy & Planning",
+          key: 'specification',
+          icon: 'Target',
+          title: '1. Requirements & PRD Specification',
           description:
-            "Define goals, KPIs, scope, gather requirements, research market & business flows. AI as Junior Analyst for summaries, risk hints, and user story drafts.",
+            'Translate business and operational goals into explicit PRDs, acceptance criteria, edge cases, and data contracts before writing code.',
         },
         {
-          key: "design",
-          icon: "Layout",
-          title: "Design & Prototyping",
+          key: 'architecture',
+          icon: 'Layout',
+          title: '2. System & Database Architecture',
           description:
-            "Create IA, wireframes, and high-fidelity UI/UX. AI as Design Assistant for variations, mood boards, and UX best practices.",
+            'Design relational schemas, API boundaries, role permissions, and accessible UI structure aligned with maintainability and performance.',
         },
         {
-          key: "development",
-          icon: "Code2",
-          title: "Core Development",
+          key: 'implementation',
+          icon: 'Code2',
+          title: '3. Antigravity & Agentic Implementation',
           description:
-            "Project setup, scaffolding, core components, API integrations, and data wiring. AI as Pair Programmer for boilerplate and schema suggestions.",
+            'Use Antigravity, Cursor, Windsurf, and Copilot to scaffold typed modules, migrations, and UI components strictly against the specification.',
         },
         {
-          key: "iteration",
-          icon: "Wrench",
-          title: "Iteration & Refinement",
+          key: 'review',
+          icon: 'Wrench',
+          title: '4. Human Review & Refactoring',
           description:
-            "Bug fixes, responsiveness, accessibility, and refactoring. AI as Code Reviewer and Problem Solver.",
+            'Audit every generated diff for security, SQL query efficiency, edge-case handling, accessibility semantics, and clean repository conventions.',
         },
         {
-          key: "testing",
-          icon: "SearchCheck",
-          title: "Testing & Optimization",
+          key: 'verification',
+          icon: 'SearchCheck',
+          title: '5. Automated Checks, QA & UAT',
           description:
-            "QA, UAT, CWV performance, SEO (meta, structured data). AI as Quality & Performance Engineer.",
+            'Validate TypeScript strictness, linting, production builds, Core Web Vitals, and stakeholder UAT test scripts prior to release.',
         },
         {
-          key: "launch",
-          icon: "BookOpen",
-          title: "Launch & Handover",
+          key: 'handover',
+          icon: 'BookOpen',
+          title: '6. Deployment & Documentation Handover',
           description:
-            "Production deploy, monitoring, docs, operational guide, and training. AI as Technical Writer.",
+            'Ship to production with CI/CD, operational runbooks, technical documentation, and clear handover notes for ongoing team maintenance.',
         },
       ],
     },
     techStack: {
-      title: "Tech Stack & Experience",
+      title: 'Skills, Stack & AI Automation',
       description:
-        "Leveraging modern technologies and AI-powered tools to build exceptional web applications",
+        'Full-stack web frameworks, core programming languages, relational databases, enterprise engineering practices, networking, and AI coding automation.',
       actions: {
-        viewWorkflow: "View Workflow",
-        viewTechStack: "View Tech Stack",
+        viewWorkflow: 'AI Workflow (6 Stages)',
+        viewTechStack: 'Technical Stack',
       },
       categories: {
-        frontend: "Frontend",
-        backend: "Backend",
-        database: "Database",
-        ai: "AI & Tools",
-        devops: "DevOps",
-        other: "Other",
+        frontend: 'Frontend & Web UI',
+        backend: 'Backend & Integration',
+        languages: 'Programming Languages',
+        database: 'Databases & Optimization',
+        ai: 'AI Coding Automation',
+        engineering: 'Engineering & Delivery',
+        infrastructure: 'Networking, Hardware & Office',
       },
       highlight: {
-        title: "AI-Powered Development Advantage",
+        title: 'Spec-Driven AI Coding Automation with Antigravity',
         description:
-          "By integrating AI tools like LLMs, Cursor IDE, Code Agentic, and advanced prompt engineering, I deliver projects 40% faster while maintaining exceptional code quality and best practices.",
+          'I pair structured PRD specifications, relational database design, and thorough UAT with modern agentic coding tools—including Antigravity, Cursor, Windsurf, and LLM workflows—so complex features move from requirement to verified, maintainable code without cutting engineering corners.',
       },
     },
   },
   id: {
+    eyebrow: 'TEKNOLOGI & ALUR KERJA AI',
     workflow: {
-      title: "Alur Kerja Pengembangan Berbantuan AI",
+      title: 'Alur Kerja Rekayasa Berbantuan AI (6 Tahap)',
       description:
-        "Proses 6 langkah yang jelas dan efisien dari perencanaan hingga peluncuran, memanfaatkan AI untuk kecepatan dan kualitas.",
+        'Proses terstruktur dari spesifikasi hingga produksi yang memadukan kejelasan PRD, pengawasan arsitektur manusia, dan otomasi coding agentic Antigravity.',
       list: [
         {
-          key: "strategy",
-          icon: "Target",
-          title: "Strategi & Perencanaan",
+          key: 'specification',
+          icon: 'Target',
+          title: '1. Analisis Kebutuhan & Spesifikasi PRD',
           description:
-            "Menentukan tujuan, KPI, lingkup, mengumpulkan kebutuhan, riset pasar & alur bisnis. AI sebagai Analis Junior untuk ringkasan, risiko, dan draft user story.",
+            'Menerjemahkan kebutuhan operasional menjadi PRD yang jelas, kriteria penerimaan, skenario batas, dan kontrak data sebelum menulis kode.',
         },
         {
-          key: "design",
-          icon: "Layout",
-          title: "Desain & Prototyping",
+          key: 'architecture',
+          icon: 'Layout',
+          title: '2. Arsitektur Sistem & Basis Data',
           description:
-            "Membuat IA, wireframe, dan UI/UX high fidelity. AI sebagai Asisten Desain untuk variasi, mood board, dan praktik UX terbaik.",
+            'Merancang skema relasional, batas API, izin akses berbasis peran, serta struktur UI aksesibel yang mudah dipelihara.',
         },
         {
-          key: "development",
-          icon: "Code2",
-          title: "Core Development",
+          key: 'implementation',
+          icon: 'Code2',
+          title: '3. Implementasi Agentic dengan Antigravity',
           description:
-            "Setup project, scaffolding, komponen inti, integrasi API, dan wiring data. AI sebagai Pair Programmer untuk boilerplate dan saran skema.",
+            'Memanfaatkan Antigravity, Cursor, Windsurf, dan Copilot untuk membangun modul bertipe kuat, migrasi data, dan komponen UI sesuai spesifikasi.',
         },
         {
-          key: "iteration",
-          icon: "Wrench",
-          title: "Iterasi & Penyempurnaan",
+          key: 'review',
+          icon: 'Wrench',
+          title: '4. Tinjauan Kode & Refactoring Manusia',
           description:
-            "Perbaikan bug, responsivitas, aksesibilitas, dan refactor. AI sebagai Code Reviewer dan Problem Solver.",
+            'Mengaudit setiap perubahan untuk keamanan, efisiensi query SQL, penanganan kasus tepi, semantik aksesibilitas, dan kerapian struktur kode.',
         },
         {
-          key: "testing",
-          icon: "SearchCheck",
-          title: "Testing & Optimasi",
+          key: 'verification',
+          icon: 'SearchCheck',
+          title: '5. Verifikasi Otomatis, QA & UAT',
           description:
-            "QA, UAT, performa CWV, SEO (meta, structured data). AI sebagai Quality & Performance Engineer.",
+            'Memastikan TypeScript strict, linting, build produksi, performa web, serta skenario UAT pengguna berjalan tuntas sebelum rilis.',
         },
         {
-          key: "launch",
-          icon: "BookOpen",
-          title: "Launch & Handover",
+          key: 'handover',
+          icon: 'BookOpen',
+          title: '6. Deployment & Serah Terima Dokumentasi',
           description:
-            "Deploy produksi, monitoring, dokumentasi, panduan operasional, dan pelatihan. AI sebagai Technical Writer.",
+            'Meluncurkan aplikasi ke produksi melalui CI/CD bersama dokumentasi teknis dan panduan operasional agar mudah dirawat tim.',
         },
       ],
     },
     techStack: {
-      title: "Tech Stack & Pengalaman",
+      title: 'Keahlian, Stack & Otomasi AI',
       description:
-        "Memanfaatkan teknologi modern dan tools berbasis AI untuk membangun aplikasi web yang luar biasa",
+        'Kerangka kerja web full-stack, bahasa pemrograman inti, basis data relasional, praktik rekayasa enterprise, jaringan, serta otomasi coding AI.',
       actions: {
-        viewWorkflow: "Lihat Alur Kerja",
-        viewTechStack: "Lihat Tech Stack",
+        viewWorkflow: 'Alur Kerja AI (6 Tahap)',
+        viewTechStack: 'Stack Teknis',
       },
       categories: {
-        frontend: "Frontend",
-        backend: "Backend",
-        database: "Database",
-        ai: "AI & Tools",
-        devops: "DevOps",
-        other: "Lainnya",
+        frontend: 'Frontend & Antarmuka Web',
+        backend: 'Backend & Integrasi',
+        languages: 'Bahasa Pemrograman',
+        database: 'Basis Data & Optimasi',
+        ai: 'Otomasi Coding AI',
+        engineering: 'Rekayasa & Pengiriman',
+        infrastructure: 'Jaringan, Perangkat Keras & Office',
       },
       highlight: {
-        title: "Keunggulan Pengembangan Berbantuan AI",
+        title: 'Otomasi Coding AI Berbasis Spesifikasi dengan Antigravity',
         description:
-          "Dengan mengintegrasikan tools AI seperti LLM, Cursor IDE, Code Agentic, dan prompt engineering lanjutan, saya mengirimkan proyek 40% lebih cepat sambil menjaga kualitas kode dan praktik terbaik.",
+          'Saya memadukan penyusunan PRD terstruktur, desain basis data relasional, dan pengujian UAT menyeluruh bersama alat coding agentic modern—termasuk Antigravity, Cursor, Windsurf, dan alur kerja LLM—agar fitur kompleks tersampaikan dengan rapi, terverifikasi, dan mudah dipelihara.',
       },
     },
   },
-} as const;
-
-export type TechStackTranslations = typeof techStackTranslations;
+};

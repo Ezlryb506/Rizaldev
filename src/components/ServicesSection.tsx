@@ -1,106 +1,225 @@
 'use client';
 
 import React from 'react';
-import { Globe, Zap, Puzzle, Brain, Clock, Shield, Lightbulb, Rocket, Gauge, LayoutGrid, ShieldCheck, BadgeDollarSign } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  Bot,
+  Check,
+  Clock,
+  FileCode2,
+  Gauge,
+  Globe,
+  Layers,
+  LayoutGrid,
+  Lock,
+  Plug,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+  Zap,
+} from 'lucide-react';
+import { Reveal } from '@/components/Reveal';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { servicesTranslations } from '@/data/translations/services';
+import type { ServicesTranslations } from '@/data/translations/types';
 
-// Derive strong types for keys from the English translation shape (keys are consistent across locales)
-type ServiceKey = keyof typeof servicesTranslations.en.services.list;
-type AdvantageKey = keyof typeof servicesTranslations.en.services.advantages.list;
+type ServiceKey = keyof ServicesTranslations['list'];
+type AdvantageKey = keyof ServicesTranslations['advantages']['list'];
 
-const serviceIcons: Record<ServiceKey, React.ReactNode> = {
-  webDev: <Globe className="h-8 w-8" />,
-  frontend: <Zap className="h-8 w-8" />,
-  integration: <Puzzle className="h-8 w-8" />,
-  consultation: <Brain className="h-8 w-8" />,
-  optimization: <Gauge className="h-8 w-8" />,
-  designSystem: <LayoutGrid className="h-8 w-8" />,
+const SERVICE_ORDER: readonly ServiceKey[] = [
+  'webDev',
+  'frontend',
+  'integration',
+  'consultation',
+  'optimization',
+  'designSystem',
+];
+
+const ADVANTAGE_ORDER: readonly AdvantageKey[] = [
+  'specDriven',
+  'quality',
+  'fullstack',
+  'automation',
+  'security',
+  'maintainability',
+];
+
+const SERVICE_ICONS: Record<
+  ServiceKey,
+  React.ComponentType<{ className?: string }>
+> = {
+  webDev: Globe,
+  frontend: Zap,
+  integration: Plug,
+  consultation: Bot,
+  optimization: Gauge,
+  designSystem: LayoutGrid,
 };
 
-const advantageIcons: Record<AdvantageKey, React.ReactNode> = {
-  speed: <Clock className="h-6 w-6" />,
-  quality: <Shield className="h-6 w-6" />,
-  innovation: <Lightbulb className="h-6 w-6" />,
-  growth: <Rocket className="h-6 w-6" />,
-  security: <ShieldCheck className="h-6 w-6" />,
-  cost: <BadgeDollarSign className="h-6 w-6" />,
+const ADVANTAGE_ICONS: Record<
+  AdvantageKey,
+  React.ComponentType<{ className?: string }>
+> = {
+  specDriven: FileCode2,
+  quality: ShieldCheck,
+  fullstack: Layers,
+  automation: Sparkles,
+  security: Lock,
+  maintainability: Wrench,
 };
 
 const ServicesSection = () => {
   const { language } = useLanguage();
   const t = servicesTranslations[language] || servicesTranslations.en;
 
-  // Use typed keys to avoid string index errors
-  const serviceKeys = Object.keys(t.services.list) as ServiceKey[];
-  const services = serviceKeys.map((key) => ({
-    ...t.services.list[key],
-    key,
-    icon: serviceIcons[key],
-  }));
-
-  const advantageKeys = Object.keys(t.services.advantages.list) as AdvantageKey[];
-  const advantages = advantageKeys.map((key) => ({
-    ...t.services.advantages.list[key],
-    key,
-    icon: advantageIcons[key],
-  }));
+  const detailsLinkLabel =
+    language === 'id'
+      ? 'Lihat Detail Layanan & FAQ'
+      : 'View Service Details & FAQ';
+  const contactCtaLabel =
+    language === 'id' ? 'Diskusikan Proyek' : 'Discuss a Project';
 
   return (
-    <section className="services-section" id="services">
+    <section
+      id="services"
+      className="below-fold-section border-t border-[var(--border-subtle)] py-16 md:py-24"
+    >
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">{t.services.title}</h2>
-          <p className="section-description">{t.services.description}</p>
-        </div>
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="section-eyebrow">{t.eyebrow}</span>
+            <h2 className="section-title mt-4">{t.title}</h2>
+            <p className="section-description">{t.description}</p>
+          </div>
+        </Reveal>
 
-        <div className="services-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-          {services.map((service) => (
-            <Card key={service.key} className="service-card">
-              <CardContent className="service-content">
-                <div className="service-header">
-                  <div className="service-icon">{service.icon}</div>
-                  <div className="service-meta">
-                    <h3 className="service-title">{service.title}</h3>
-                    <div className="service-info">
-                      <span className="service-pricing">{service.pricing}</span>
-                      <span className="service-timeline">{service.timeline}</span>
-                    </div>
+        {/* Services Grid */}
+        <div className="mt-12 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {SERVICE_ORDER.map((key, index) => {
+            const service = t.list[key];
+            const Icon = SERVICE_ICONS[key];
+
+            return (
+              <Reveal key={key} delayMs={index * 40} className="h-full">
+                <article className="editorial-card flex h-full flex-col p-6">
+                  <div className="flex items-start gap-3.5">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent-primary)]"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-lg font-bold leading-snug text-[var(--text-primary)]">
+                      {service.title}
+                    </h3>
                   </div>
-                </div>
 
-                <p className="service-description">{service.description}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {service.description}
+                  </p>
 
-                <div className="service-features">
-                  <ul className="features-list">
+                  <ul className="mt-5 mb-6 space-y-2">
                     {service.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="feature-item">
-                        <div className="feature-dot"></div>
-                        {feature}
+                      <li
+                        key={featureIndex}
+                        className="flex items-start gap-2.5 text-sm leading-snug text-[var(--text-secondary)]"
+                      >
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                          aria-hidden="true"
+                        />
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+
+                  <footer className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
+                    <span className="font-mono text-xs font-medium text-[var(--text-muted)]">
+                      {service.scopeLabel}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--text-primary)]">
+                      <Clock
+                        className="h-3.5 w-3.5 text-[var(--accent-primary)]"
+                        aria-hidden="true"
+                      />
+                      {service.timeline}
+                    </span>
+                  </footer>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
-        <div className="advantages-section">
-          <h3 className="advantages-title">{t.services.advantages.title}</h3>
-          <div className="advantages-grid">
-            {advantages.map((advantage) => (
-              <div key={advantage.key} className="advantage-item">
-                <div className="advantage-icon">{advantage.icon}</div>
-                <div className="advantage-content">
-                  <h4 className="advantage-title">{advantage.title}</h4>
-                  <p className="advantage-description">{advantage.description}</p>
-                </div>
-              </div>
-            ))}
+        {/* Engineering Principles / Advantages */}
+        <Reveal delayMs={60}>
+          <div className="mt-14">
+            <h3 className="text-center font-display text-xl font-bold text-[var(--text-primary)] md:text-2xl">
+              {t.advantages.title}
+            </h3>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {ADVANTAGE_ORDER.map((key) => {
+                const advantage = t.advantages.list[key];
+                const Icon = ADVANTAGE_ICONS[key];
+
+                return (
+                  <article
+                    key={key}
+                    className="editorial-card flex items-start gap-4 p-5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent-primary)]"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h4 className="font-display text-base font-bold leading-snug text-[var(--text-primary)]">
+                        {advantage.title}
+                      </h4>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {advantage.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </Reveal>
+
+        {/* Action Links to /services and #contact */}
+        <Reveal delayMs={80}>
+          <div className="editorial-card mt-10 flex flex-col items-start justify-between gap-5 p-6 md:flex-row md:items-center md:p-8">
+            <div>
+              <h3 className="font-display text-lg font-bold text-[var(--text-primary)] md:text-xl">
+                {t.ctaBlock.title}
+              </h3>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t.ctaBlock.description}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/services"
+                className="project-btn secondary min-h-[44px] px-4 py-2.5 text-sm no-underline"
+              >
+                <span>{detailsLinkLabel}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/#contact"
+                className="project-btn primary min-h-[44px] px-5 py-2.5 text-sm no-underline"
+              >
+                <span>{contactCtaLabel}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

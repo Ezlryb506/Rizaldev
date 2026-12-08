@@ -1,28 +1,21 @@
-import HeroSection from "@/components/HeroSection";
-import dynamic from "next/dynamic";
-
-// Defer hydration of below-the-fold sections to reduce main-thread work for LCP
-const TechStackSection = dynamic(() => import("@/components/TechStackSection"), {
-  loading: () => null,
-});
-const ServicesSection = dynamic(() => import("@/components/ServicesSection"), {
-  loading: () => null,
-});
-const ProjectsSection = dynamic(() => import("@/components/ProjectsSection"), {
-  loading: () => null,
-});
-const ContactSection = dynamic(() => import("@/components/ContactSection"), {
-  loading: () => null,
-});
+import HeroSection from '@/components/HeroSection';
+import ExperienceSection from '@/components/ExperienceSection';
+import ProjectsSection from '@/components/ProjectsSection';
+import TechStackSection from '@/components/TechStackSection';
+import CredentialsSection from '@/components/CredentialsSection';
+import ServicesSection from '@/components/ServicesSection';
+import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
   return (
-    <main className="page-with-sticky-header">
+    <div className="portfolio-container">
       <HeroSection />
-      <TechStackSection />
-      <ServicesSection />
+      <ExperienceSection />
       <ProjectsSection />
+      <TechStackSection />
+      <CredentialsSection />
+      <ServicesSection />
       <ContactSection />
-    </main>
+    </div>
   );
 }

@@ -1,120 +1,178 @@
-export const coreTranslations = {
+import type { CoreTranslations, SupportedLanguage } from './types';
+
+export const coreTranslations: Record<SupportedLanguage, CoreTranslations> = {
   en: {
     nav: {
-      about: "About",
-      stack: "Tech Stack",
-      projects: "Projects",
-      services: "Services",
-      contact: "Contact",
+      about: 'Overview',
+      experience: 'Experience',
+      projects: 'Projects',
+      stack: 'Stack',
+      credentials: 'Credentials',
+      services: 'Services',
+      contact: 'Contact',
     },
     hero: {
+      availabilityBadge: 'Open for Full-Stack Roles & Consulting',
       greeting: "Hello, I'm",
-      name: "Arizal",
-      role: "Fullstack Developer",
-      specialization: "Specializing in",
-      aiWorkflows: "AI-Assisted Workflows",
+      name: 'Arizal Winangun',
+      role: 'Full-Stack Developer & Systems Engineer',
+      specialization: 'Integrating enterprise web systems with',
+      aiWorkflows: 'AI Coding Automation (Antigravity)',
       description:
-        "Leveraging AI-assisted workflows to architect, build, and deploy high-performance web applications with superior speed and quality. I combine cutting-edge technology with proven development practices to deliver exceptional digital solutions.",
-      stats: {
-        experience: "Years Experience",
-        projects: "Projects Completed",
-        satisfaction: "Client Satisfaction",
+        'Informatics Engineering graduate from Universitas Bani Saleh (GPA 3.76/4.00) with hands-on System Development experience at PT Denso Manufacturing Indonesia. I build reliable internal web platforms, Computer Vision and IoT prototypes, and accelerate spec-driven delivery with Antigravity and modern LLM engineering workflows.',
+      dossier: {
+        label: 'ENGINEERING DOSSIER · 2026',
+        status: 'Available for Hire & Projects',
+        domainsLabel: 'Core Domains',
+        domains: [
+          'Enterprise Web Systems',
+          'Full-Stack & Databases',
+          'Computer Vision & IoT',
+          'AI Coding Automation',
+        ],
+        stackLabel: 'Primary Stack',
+        stack: [
+          'Next.js',
+          'TypeScript',
+          'PHP / CI3',
+          'PostgreSQL',
+          'MySQL',
+          'Python / YOLO',
+          'Antigravity',
+        ],
+        locationLabel: 'Location',
+        locationValue: 'Indonesia · Remote Worldwide',
       },
+      highlights: [
+        {
+          value: '3.76 / 4.00',
+          label: 'GPA · S1 Teknik Informatika',
+        },
+        {
+          value: '7',
+          label: 'Enterprise Systems at PT Denso',
+        },
+        {
+          value: '6',
+          label: 'Oracle, Cisco & VSGA Certifications',
+        },
+      ],
       cta: {
-        consultation: "Schedule Free Consultation",
-        download: "Download CV",
-        link: "https://docs.google.com/document/d/1OomTs1wdttBdxpr6T-j5KmB94IoEvow6/edit?usp=drive_link&ouid=116978898334304098138&rtpof=true&sd=true",
-      },
-    },
-    contact: {
-      details: {
-        location: "Based in Indonesia, Available Worldwide",
-        phone: "+62 888 0963 5936",
-        email: "arijalwinangun@gmail.com",
+        primary: 'Discuss a Project or Role',
+        secondary: 'View Experience',
+        waMessage:
+          "Hi Arizal, I'd like to discuss a software engineering opportunity or web development project.",
       },
     },
     footer: {
       brand: {
         tagline:
-          "Fullstack Developer specializing in AI-Assisted Workflows",
+          'Full-Stack Developer & Systems Engineer · AI Coding Automation',
         description:
-          "Building high-impact web applications with cutting-edge technology and proven development practices. Available for freelance projects and technical consulting worldwide.",
+          'Building maintainable web systems, database-backed enterprise workflows, and practical Computer Vision and IoT solutions. Available for engineering teams and client projects worldwide.',
       },
       links: {
-        quickLinks: "Quick Links",
-        services: "Services",
-        contact: "Contact",
+        quickLinks: 'Navigation',
+        services: 'Capabilities',
+        contact: 'Direct Contact',
       },
       servicesList: [
-        "Custom Web Development",
-        "Frontend & Landing Page",
-        "API Integrations",
-        "AI Consulting",
+        'Custom Web Applications',
+        'Internal & Enterprise Forms',
+        'Database Design & Optimization',
+        'AI-Assisted Spec Delivery',
       ],
-      availability: "Open for new projects",
-      copyright: "All rights reserved.",
-      builtWith: "Built with React, AI assistance, and plenty of coffee",
-      backToTop: "Back to top",
+      availability: 'Open for full-time roles & freelance work',
+      copyright: 'All rights reserved.',
+      builtWith: 'Built with Next.js, TypeScript & Antigravity workflows',
+      backToTop: 'Back to top',
     },
   },
   id: {
     nav: {
-      about: "Tentang",
-      stack: "Teknologi",
-      projects: "Proyek",
-      services: "Layanan",
-      contact: "Kontak",
+      about: 'Ringkasan',
+      experience: 'Pengalaman',
+      projects: 'Proyek',
+      stack: 'Teknologi',
+      credentials: 'Sertifikasi',
+      services: 'Layanan',
+      contact: 'Kontak',
     },
     hero: {
-      greeting: "Halo, saya",
-      name: "Arizal",
-      role: "Fullstack Developer",
-      specialization: "Spesialis di bidang",
-      aiWorkflows: "Alur Kerja Berbantuan AI",
+      availabilityBadge: 'Terbuka untuk Peran Full-Stack & Konsultasi',
+      greeting: 'Halo, saya',
+      name: 'Arizal Winangun',
+      role: 'Full-Stack Developer & Systems Engineer',
+      specialization: 'Memadukan sistem web enterprise dengan',
+      aiWorkflows: 'Otomasi Coding AI (Antigravity)',
       description:
-        "Menggunakan alur kerja berbantuan AI untuk merancang, membangun, dan menerapkan aplikasi web berkinerja tinggi dengan kecepatan dan kualitas unggul. Saya memadukan teknologi terbaru dengan praktik pengembangan teruji untuk menghadirkan solusi digital yang luar biasa.",
-      stats: {
-        experience: "Tahun Pengalaman",
-        projects: "Proyek Selesai",
-        satisfaction: "Kepuasan Klien",
+        'Lulusan S1 Teknik Informatika Universitas Bani Saleh (IPK 3,76/4,00) dengan pengalaman System Development di PT Denso Manufacturing Indonesia. Saya membangun aplikasi web internal yang andal, prototipe Computer Vision & IoT, serta mempercepat pengembangan berbasis spesifikasi menggunakan Antigravity dan alur kerja rekayasa LLM modern.',
+      dossier: {
+        label: 'PROFIL REKAYASA · 2026',
+        status: 'Siap Bergabung & Proyek',
+        domainsLabel: 'Fokus Utama',
+        domains: [
+          'Sistem Web Enterprise',
+          'Full-Stack & Basis Data',
+          'Computer Vision & IoT',
+          'Otomasi Coding AI',
+        ],
+        stackLabel: 'Teknologi Inti',
+        stack: [
+          'Next.js',
+          'TypeScript',
+          'PHP / CI3',
+          'PostgreSQL',
+          'MySQL',
+          'Python / YOLO',
+          'Antigravity',
+        ],
+        locationLabel: 'Lokasi',
+        locationValue: 'Indonesia · Tersedia Global',
       },
+      highlights: [
+        {
+          value: '3.76 / 4.00',
+          label: 'IPK · S1 Teknik Informatika',
+        },
+        {
+          value: '7',
+          label: 'Sistem Enterprise di PT Denso',
+        },
+        {
+          value: '6',
+          label: 'Sertifikasi Oracle, Cisco & VSGA',
+        },
+      ],
       cta: {
-        consultation: "Jadwalkan Konsultasi Gratis",
-        download: "Unduh CV",
-        link: "https://docs.google.com/document/d/1OomTs1wdttBdxpr6T-j5KmB94IoEvow6/edit?usp=drive_link&ouid=116978898334304098138&rtpof=true&sd=true",
-      },
-    },
-    contact: {
-      details: {
-        location: "Berbasis di Indonesia, Tersedia di Seluruh Dunia",
-        phone: "+62 888 0963 5936",
-        email: "arijalwinangun@gmail.com",
+        primary: 'Diskusi Proyek atau Karier',
+        secondary: 'Lihat Pengalaman',
+        waMessage:
+          'Halo Arizal, saya ingin mendiskusikan peluang kerja atau proyek pengembangan perangkat lunak.',
       },
     },
     footer: {
       brand: {
         tagline:
-          "Fullstack Developer yang berspesialisasi dalam Alur Kerja Berbantuan AI",
+          'Full-Stack Developer & Systems Engineer · Otomasi Coding AI',
         description:
-          "Membangun aplikasi web yang luar biasa dengan teknologi mutakhir dan praktik pengembangan terbukti. Tersedia untuk proyek freelance dan konsultasi teknis di seluruh dunia.",
+          'Membangun sistem web yang mudah dipelihara, alur kerja enterprise berbasis database, serta solusi praktis Computer Vision dan IoT. Tersedia untuk tim rekayasa dan proyek klien di seluruh dunia.',
       },
       links: {
-        quickLinks: "Tautan Cepat",
-        services: "Layanan",
-        contact: "Hubungi Saya",
+        quickLinks: 'Navigasi',
+        services: 'Kapabilitas',
+        contact: 'Kontak Langsung',
       },
       servicesList: [
-        "Pengembangan Web Kustom",
-        "Frontend & Landing Page",
-        "Integrasi API",
-        "Konsultasi AI",
+        'Aplikasi Web Kustom',
+        'Sistem & Form Internal Enterprise',
+        'Desain & Optimasi Basis Data',
+        'Pengembangan Berbasis Spesifikasi AI',
       ],
-      availability: "Tersedia untuk proyek baru",
-      copyright: "Semua hak dilindungi.",
-      builtWith: "Dibangun dengan React, bantuan AI, dan banyak kopi",
-      backToTop: "Kembali ke atas",
+      availability: 'Terbuka untuk peran full-time & proyek freelance',
+      copyright: 'Semua hak dilindungi.',
+      builtWith: 'Dibangun dengan Next.js, TypeScript & alur kerja Antigravity',
+      backToTop: 'Kembali ke atas',
     },
   },
-} as const;
-
-export type CoreTranslations = typeof coreTranslations;
+};
