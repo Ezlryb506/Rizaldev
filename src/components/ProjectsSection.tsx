@@ -164,8 +164,8 @@ const ProjectsSection = () => {
         </Reveal>
 
         {/* Filter Pills + Horizontal Carousel Controls */}
-        <Reveal delayMs={35} variant="subtle">
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <Reveal delayMs={70} variant="subtle">
+          <div className="mt-10 mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div
               role="tablist"
               aria-label={language === 'id' ? 'Filter kategori studi kasus' : 'Filter case studies'}
@@ -235,17 +235,18 @@ const ProjectsSection = () => {
         </Reveal>
 
         {/* Horizontal Scroll-Snap Carousel */}
-        <ViewTransition update="vt-panel-swap" default="none">
-          <div
-            ref={trackRef}
-            onScroll={handleTrackScroll}
-            onKeyDown={handleCarouselKeyDown}
-            tabIndex={0}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label={pt.title}
-            className="carousel-track mt-6 focus-visible:rounded-xl"
-          >
+        <Reveal delayMs={130} variant="up">
+          <ViewTransition update="vt-panel-swap" default="none">
+            <div
+              ref={trackRef}
+              onScroll={handleTrackScroll}
+              onKeyDown={handleCarouselKeyDown}
+              tabIndex={0}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label={pt.title}
+              className="carousel-track mt-2 focus-visible:rounded-xl"
+            >
             {visibleProjects.map((project) => {
               const statusKey = project.status as keyof typeof pt.status;
               const localizedStatus = pt.status[statusKey] ?? project.status;
@@ -388,8 +389,9 @@ const ProjectsSection = () => {
                 </article>
               );
             })}
-          </div>
-        </ViewTransition>
+            </div>
+          </ViewTransition>
+        </Reveal>
 
         {/* Scroll Progress Rail */}
         <div className="mt-4 flex items-center gap-4">
@@ -410,7 +412,7 @@ const ProjectsSection = () => {
         </div>
 
         {/* Archive CTA Banner */}
-        <Reveal delayMs={80} variant="subtle">
+        <Reveal delayMs={110} variant="up">
           <div className="editorial-card mt-10 flex flex-col items-start justify-between gap-5 p-6 sm:flex-row sm:items-center sm:p-7">
             <div className="flex items-start gap-4">
               <span

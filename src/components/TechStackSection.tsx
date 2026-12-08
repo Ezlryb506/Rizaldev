@@ -7,7 +7,6 @@ import {
   Code2,
   Cpu,
   Database,
-  FileCode2,
   Layers,
   Layout,
   SearchCheck,
@@ -29,7 +28,6 @@ type StackTabKey = 'stack' | 'workflow';
 const CATEGORY_ORDER: readonly TechCategoryKey[] = [
   'frontend',
   'backend',
-  'languages',
   'database',
   'ai',
   'engineering',
@@ -42,11 +40,10 @@ const CATEGORY_META: Record<
 > = {
   frontend: { code: '01', icon: Layers },
   backend: { code: '02', icon: Terminal },
-  languages: { code: '03', icon: FileCode2 },
-  database: { code: '04', icon: Database },
-  ai: { code: '05', icon: Bot },
-  engineering: { code: '06', icon: Wrench },
-  infrastructure: { code: '07', icon: Cpu },
+  database: { code: '03', icon: Database },
+  ai: { code: '04', icon: Bot },
+  engineering: { code: '05', icon: Wrench },
+  infrastructure: { code: '06', icon: Cpu },
 };
 
 const WORKFLOW_ICONS: Record<
@@ -211,22 +208,27 @@ const TechStackSection = () => {
               aria-labelledby="tab-stack"
               hidden={activeTab !== 'stack'}
             >
-              <div className="bento-focus-grid mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {CATEGORY_ORDER.map((categoryKey) => {
+              <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {CATEGORY_ORDER.map((categoryKey, index) => {
                   const meta = CATEGORY_META[categoryKey];
                   const Icon = meta.icon;
                   const categoryTitle = t.techStack.categories[categoryKey];
                   const items = skillsByCategory[categoryKey];
 
                   return (
-                    <article
+                    <Reveal
                       key={categoryKey}
-                      className={`bento-focus-item editorial-card-interactive group flex h-full flex-col p-6 ${
-                        categoryKey === 'ai'
-                          ? 'ring-1 ring-[var(--accent-border)]'
-                          : ''
-                      }`}
+                      delayMs={index * 75}
+                      variant="up"
+                      className="h-full"
                     >
+                      <article
+                        className={`editorial-card-interactive group flex h-full flex-col p-6 ${
+                          categoryKey === 'ai'
+                            ? 'ring-1 ring-[var(--accent-border)]'
+                            : ''
+                        }`}
+                      >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
                           <span
@@ -261,7 +263,8 @@ const TechStackSection = () => {
                           );
                         })}
                       </ul>
-                    </article>
+                      </article>
+                    </Reveal>
                   );
                 })}
               </div>
@@ -304,7 +307,7 @@ const TechStackSection = () => {
                 </div>
               </div>
 
-              <ol className="bento-focus-grid mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <ol className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {t.workflow.list.map((step, index) => {
                   const Icon = WORKFLOW_ICONS[step.icon] || Code2;
                   const stageNumber = String(index + 1).padStart(2, '0');
@@ -315,7 +318,7 @@ const TechStackSection = () => {
                       key={step.key}
                       onMouseEnter={() => setActiveStage(index)}
                       onClick={() => setActiveStage(index)}
-                      className={`bento-focus-item editorial-card-interactive group flex h-full cursor-pointer flex-col p-6 ${
+                      className={`editorial-card-interactive group flex h-full cursor-pointer flex-col p-6 ${
                         isActive ? 'ring-1 ring-[var(--accent-border)]' : ''
                       }`}
                     >

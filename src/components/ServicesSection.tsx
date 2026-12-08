@@ -69,8 +69,6 @@ const ADVANTAGE_ICONS: Record<
   maintainability: Wrench,
 };
 
-const SERVICE_STAGGER_MS = [0, 40, 75, 100, 120, 135] as const;
-
 const ServicesSection = () => {
   const { language } = useLanguage();
   const t = servicesTranslations[language] || servicesTranslations.en;
@@ -105,8 +103,8 @@ const ServicesSection = () => {
             return (
               <Reveal
                 key={key}
-                delayMs={SERVICE_STAGGER_MS[index] ?? 135}
-                variant="subtle"
+                delayMs={index * 85}
+                variant="up"
                 className="h-full"
               >
                 <article className="editorial-card-interactive group flex h-full flex-col p-6">
@@ -160,22 +158,21 @@ const ServicesSection = () => {
         </div>
 
         {/* Engineering Principles / Advantages */}
-        <Reveal delayMs={50} variant="subtle">
-          <div className="mt-14">
+        <div className="mt-14">
+          <Reveal delayMs={60} variant="subtle">
             <h3 className="text-center font-display text-xl font-bold text-[var(--text-primary)] md:text-2xl">
               {t.advantages.title}
             </h3>
+          </Reveal>
 
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {ADVANTAGE_ORDER.map((key) => {
-                const advantage = t.advantages.list[key];
-                const Icon = ADVANTAGE_ICONS[key];
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {ADVANTAGE_ORDER.map((key, index) => {
+              const advantage = t.advantages.list[key];
+              const Icon = ADVANTAGE_ICONS[key];
 
-                return (
-                  <article
-                    key={key}
-                    className="editorial-card-interactive group flex items-start gap-4 p-5"
-                  >
+              return (
+                <Reveal key={key} delayMs={index * 85} variant="up" className="h-full">
+                  <article className="editorial-card-interactive group flex h-full items-start gap-4 p-5">
                     <span
                       aria-hidden="true"
                       className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent-primary)] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-[var(--accent-primary)]"
@@ -191,14 +188,14 @@ const ServicesSection = () => {
                       </p>
                     </div>
                   </article>
-                );
-              })}
-            </div>
+                </Reveal>
+              );
+            })}
           </div>
-        </Reveal>
+        </div>
 
         {/* Action Links to /services and #contact */}
-        <Reveal delayMs={70} variant="subtle">
+        <Reveal delayMs={110} variant="up">
           <div className="editorial-card mt-10 flex flex-col items-start justify-between gap-5 p-6 md:flex-row md:items-center md:p-8">
             <div>
               <h3 className="font-display text-lg font-bold text-[var(--text-primary)] md:text-xl">

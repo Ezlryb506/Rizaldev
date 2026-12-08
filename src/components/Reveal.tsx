@@ -13,7 +13,7 @@ export interface RevealProps {
   as?: RevealElement;
 }
 
-const MAX_REVEAL_DELAY_MS = 220;
+const MAX_REVEAL_DELAY_MS = 520;
 
 export function Reveal({
   children,
@@ -78,8 +78,8 @@ export function Reveal({
         }
       },
       {
-        threshold: 0.01,
-        rootMargin: '0px 0px -24px 0px',
+        threshold: 0.06,
+        rootMargin: '0px 0px -64px 0px',
       }
     );
 

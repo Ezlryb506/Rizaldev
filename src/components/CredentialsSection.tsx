@@ -100,12 +100,18 @@ export function CredentialsSection() {
               {t.certificationsTitle}
             </h3>
 
-            <ul className="bento-focus-grid mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleCerts.map((cert) => {
+            <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleCerts.map((cert, index) => {
                 const { label, Icon } = DOMAIN_META[cert.domain];
                 return (
-                  <li key={cert.id} className="min-w-0">
-                    <article className="bento-focus-item credential-foil-card editorial-card-interactive group flex h-full flex-col p-5">
+                  <Reveal
+                    as="li"
+                    key={cert.id}
+                    delayMs={index * 75}
+                    variant="up"
+                    className="min-w-0"
+                  >
+                    <article className="credential-foil-card editorial-card-interactive group flex h-full flex-col p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-bg)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--accent-primary)] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-[var(--accent-primary)]">
                           <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -128,7 +134,7 @@ export function CredentialsSection() {
                         <span>{cert.issuer}</span>
                       </div>
                     </article>
-                  </li>
+                  </Reveal>
                 );
               })}
             </ul>
@@ -136,7 +142,7 @@ export function CredentialsSection() {
         </ViewTransition>
 
         {/* Horizontal 2-Column Spoken Languages Strip */}
-        <Reveal delayMs={80} variant="subtle" className="mt-8">
+        <Reveal delayMs={110} variant="up" className="mt-8">
           <div className="editorial-card p-6">
             <div className="flex items-center gap-2.5 border-b border-[var(--border-subtle)] pb-4">
               <Languages

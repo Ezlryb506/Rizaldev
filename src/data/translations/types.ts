@@ -205,7 +205,6 @@ export interface TechStackTranslations {
     categories: {
       frontend: string;
       backend: string;
-      languages: string;
       database: string;
       ai: string;
       engineering: string;

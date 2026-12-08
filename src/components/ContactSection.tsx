@@ -177,7 +177,7 @@ const ContactSection = () => {
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.3fr] lg:items-start">
           {/* Left Column: Direct Channels & Location */}
-          <Reveal delayMs={45} variant="subtle">
+          <Reveal delayMs={80} variant="up">
             <div className="flex flex-col gap-5">
               {/* WhatsApp Card */}
               <article className="editorial-card-interactive ring-1 ring-[var(--accent-border)] p-6">
@@ -278,7 +278,7 @@ const ContactSection = () => {
           </Reveal>
 
           {/* Right Column: Accessible Inquiry Form */}
-          <Reveal delayMs={90} variant="subtle">
+          <Reveal delayMs={180} variant="up">
             <div className="editorial-card p-6 md:p-8">
               <div>
                 <h3

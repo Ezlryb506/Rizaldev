@@ -60,6 +60,20 @@ const Header = () => {
   const navPillInitializedRef = React.useRef(false);
   const navLinkRefs = React.useRef<Record<string, HTMLAnchorElement | null>>({});
 
+  // Passive scroll elevation toggle on sticky header (zero re-renders)
+  React.useEffect(() => {
+    const headerEl = headerRef.current;
+    if (!headerEl || typeof window === 'undefined') return;
+
+    const updateScrolled = () => {
+      headerEl.dataset.scrolled = window.scrollY > 16 ? 'true' : 'false';
+    };
+
+    updateScrolled();
+    window.addEventListener('scroll', updateScrolled, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrolled);
+  }, []);
+
   // Compositor-only sliding pill indicator for desktop nav (clip-path, zero CLS, zero setState)
   React.useEffect(() => {
     const navEl = desktopNavRef.current;
@@ -298,7 +312,8 @@ const Header = () => {
   return (
     <header
       ref={headerRef}
-      className="vt-site-header fixed inset-x-0 top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-md"
+      data-scrolled="false"
+      className="vt-site-header fixed inset-x-0 top-0 z-50 border-b border-[var(--border-subtle)] backdrop-blur-md"
     >
       <div className="container">
         <div className="flex h-16 items-center justify-between gap-3">

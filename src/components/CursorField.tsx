@@ -5,9 +5,6 @@ import { useEffect, useRef } from 'react';
 const INTERACTIVE_SELECTOR =
   'a, button, [role="tab"], [role="button"], select, summary, label[for]';
 const TEXT_INPUT_SELECTOR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea';
-const CARD_GLOW_SELECTOR = '.editorial-card-interactive, .editorial-card-elevated';
-const CARD_SURFACE_SELECTOR =
-  '.editorial-card, .editorial-card-interactive, .editorial-card-elevated, .services-hero';
 
 export function CursorField() {
   const spotlightRef = useRef<HTMLDivElement | null>(null);
@@ -34,14 +31,6 @@ export function CursorField() {
     let currentY = -999;
     let visible = false;
     let rafId = 0;
-    let activeCard: HTMLElement | null = null;
-
-    const clearActiveCard = () => {
-      if (activeCard) {
-        activeCard.removeAttribute('data-pointer-glow');
-        activeCard = null;
-      }
-    };
 
     const setVisible = (next: boolean) => {
       if (visible === next) return;
@@ -113,21 +102,6 @@ export function CursorField() {
       dot.dataset.interactive = isInteractive ? 'true' : 'false';
       dot.dataset.textInput = isTextInput ? 'true' : 'false';
 
-      const isOverCard = Boolean(el?.closest(CARD_SURFACE_SELECTOR));
-      spotlight.dataset.overCard = isOverCard ? 'true' : 'false';
-
-      const nextCard = el?.closest<HTMLElement>(CARD_GLOW_SELECTOR) ?? null;
-      if (nextCard !== activeCard) {
-        clearActiveCard();
-        activeCard = nextCard;
-      }
-      if (activeCard) {
-        const rect = activeCard.getBoundingClientRect();
-        activeCard.style.setProperty('--card-x', `${event.clientX - rect.left}px`);
-        activeCard.style.setProperty('--card-y', `${event.clientY - rect.top}px`);
-        activeCard.dataset.pointerGlow = 'true';
-      }
-
       scheduleTick();
     };
 
@@ -143,14 +117,12 @@ export function CursorField() {
 
     const handleLeave = () => {
       setVisible(false);
-      spotlight.dataset.overCard = 'false';
       reticle.dataset.interactive = 'false';
       reticle.dataset.textInput = 'false';
       reticle.dataset.pressed = 'false';
       dot.dataset.interactive = 'false';
       dot.dataset.textInput = 'false';
       dot.dataset.pressed = 'false';
-      clearActiveCard();
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
@@ -162,7 +134,6 @@ export function CursorField() {
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       document.documentElement.classList.remove('has-custom-cursor');
-      clearActiveCard();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('pointerup', handlePointerUp);
@@ -178,7 +149,6 @@ export function CursorField() {
         aria-hidden="true"
         className="cursor-spotlight-layer"
         data-visible="false"
-        data-over-card="false"
       />
       <div
         ref={dotRef}
