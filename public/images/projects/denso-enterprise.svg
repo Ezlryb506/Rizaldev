@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0F141A"/>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(243,245,247,0.06)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F141A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <rect x="64" y="64" width="672" height="322" rx="16" fill="#141A22" stroke="#2D3642" stroke-width="1.5"/>
+  <rect x="64" y="64" width="672" height="44" rx="16" fill="#1A222C"/>
+  <circle cx="92" cy="86" r="5" fill="#34D399"/>
+  <circle cx="110" cy="86" r="5" fill="#2D3642"/>
+  <circle cx="128" cy="86" r="5" fill="#2D3642"/>
+  <text x="152" y="91" fill="#94A0AD" font-family="ui-monospace, monospace" font-size="13" letter-spacing="1.2">ENTERPRISE SYSTEM · PT DENSO MANUFACTURING INDONESIA</text>
+  <rect x="96" y="136" width="188" height="96" rx="10" fill="#0D1116" stroke="#26303C"/>
+  <text x="114" y="164" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">WORKFLOW</text>
+  <rect x="114" y="180" width="124" height="10" rx="5" fill="#2D3642"/>
+  <rect x="114" y="200" width="90" height="8" rx="4" fill="#1F2935"/>
+  <rect x="306" y="136" width="188" height="96" rx="10" fill="#0D1116" stroke="#26303C"/>
+  <text x="324" y="164" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">DATABASE &amp; SQL</text>
+  <rect x="324" y="180" width="136" height="10" rx="5" fill="#2D3642"/>
+  <rect x="324" y="200" width="102" height="8" rx="4" fill="#1F2935"/>
+  <rect x="516" y="136" width="188" height="96" rx="10" fill="#0D1116" stroke="#26303C"/>
+  <text x="534" y="164" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">QA &amp; UAT</text>
+  <rect x="534" y="180" width="118" height="10" rx="5" fill="#2D3642"/>
+  <rect x="534" y="200" width="84" height="8" rx="4" fill="#1F2935"/>
+  <rect x="96" y="256" width="608" height="98" rx="10" fill="#0D1116" stroke="rgba(52,211,153,0.32)"/>
+  <text x="120" y="294" fill="#F3F5F7" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Internal Manufacturing Web Platform</text>
+  <text x="120" y="324" fill="#94A0AD" font-family="ui-monospace, monospace" font-size="13">Production Delivery · Approval Flows · Audit Trail · SQL Optimization</text>
+</svg>

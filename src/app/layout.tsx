@@ -1,7 +1,9 @@
+import React, { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import type { SupportedLanguage } from "@/contexts/LanguageContext";
@@ -9,6 +11,8 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AccentColorProvider } from "@/contexts/AccentColorContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CursorField from "@/components/CursorField";
+import GridPulses from "@/components/GridPulses";
 import { Toaster } from "@/components/ui/sonner";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -32,8 +36,6 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -41,10 +43,11 @@ export const metadata: Metadata = {
     template: "%s | Arizal Winangun",
   },
   description:
-    "Portfolio of Arizal Winangun, Full-Stack Developer & Systems Engineer (Universitas Bani Saleh, GPA 3.76/4.00; PT Denso Manufacturing Indonesia internship). Delivering web systems with Next.js, TypeScript, PHP/CodeIgniter 3, Computer Vision (YOLO), IoT, and Antigravity AI coding automation.",
+    "Portofolio Arizal Winangun, Full-Stack Developer (Next.js, TypeScript, PHP/CI3, YOLO, IoT) & AI Coding Automation dengan pengalaman sistem di PT Denso.",
   keywords: [
     "Arizal Winangun",
-    "Full-Stack Developer",
+    "Full-Stack Developer Indonesia",
+    "Jasa Pembuatan Website Next.js",
     "Systems Engineer",
     "PT Denso Manufacturing Indonesia",
     "Universitas Bani Saleh",
@@ -64,6 +67,7 @@ export const metadata: Metadata = {
     languages: {
       en: "/?lang=en",
       id: "/?lang=id",
+      "x-default": "/",
     },
   },
   openGraph: {
@@ -72,8 +76,9 @@ export const metadata: Metadata = {
     siteName: "Arizal Winangun",
     title: "Arizal Winangun — Full-Stack Developer & Systems Engineer",
     description:
-      "Full-Stack Developer & Systems Engineer integrating Next.js, PHP/CodeIgniter 3, Computer Vision, IoT, and Antigravity AI coding automation.",
-    locale: "en_US",
+      "Full-Stack Developer & Systems Engineer: Next.js, TypeScript, PHP/CodeIgniter 3, Computer Vision (YOLO), IoT, dan AI coding automation (Antigravity).",
+    locale: "id_ID",
+    alternateLocale: ["en_US"],
     images: [
       {
         url: "/opengraph-image",
@@ -87,7 +92,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Arizal Winangun — Full-Stack Developer & Systems Engineer",
     description:
-      "Enterprise web platforms, Computer Vision & IoT systems, and Antigravity AI coding automation.",
+      "Sistem web enterprise, Computer Vision & IoT, serta otomasi coding AI berbasis Antigravity.",
     images: ["/opengraph-image"],
   },
 };
@@ -105,10 +110,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headerStore = await headers();
+  const headerLang = headerStore.get("x-lang") as SupportedLanguage | undefined;
   const cookieStore = await cookies();
   const cookieLang = cookieStore.get("lang")?.value as SupportedLanguage | undefined;
+  const resolved = headerLang || cookieLang;
   const initialLanguage: SupportedLanguage =
-    cookieLang === "id" || cookieLang === "en" ? cookieLang : "en";
+    resolved === "id" || resolved === "en" ? resolved : "en";
 
   const personJsonLd = {
     "@context": "https://schema.org",
@@ -180,11 +188,25 @@ export default async function RootLayout({
         >
           <AccentColorProvider>
             <LanguageProvider initialLanguage={initialLanguage}>
+              <GridPulses />
               <Header />
-              <main id="main-content" tabIndex={-1} className="page-with-sticky-header min-h-screen">
-                {children}
-              </main>
-              <Footer />
+              <ViewTransition
+                default="none"
+                update={{
+                  "nav-forward": "vt-nav-forward",
+                  "nav-back": "vt-nav-back",
+                  "nav-route": "vt-page-fade",
+                  default: "none",
+                }}
+              >
+                <main id="main-content" tabIndex={-1} className="page-with-sticky-header relative z-10 min-h-screen">
+                  {children}
+                </main>
+              </ViewTransition>
+              <div className="relative z-10">
+                <Footer />
+              </div>
+              <CursorField />
               <Toaster />
             </LanguageProvider>
           </AccentColorProvider>

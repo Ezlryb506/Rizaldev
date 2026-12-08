@@ -165,111 +165,111 @@ export const servicesTranslations: Record<
     },
   },
   id: {
-    eyebrow: 'LAYANAN & KAPABILITAS',
-    title: 'Pengembangan Web & Konsultasi Teknis',
+    eyebrow: 'LAYANAN & KONSULTASI',
+    title: 'Jasa Pembuatan Website & Sistem Web',
     description:
-      'Pengembangan aplikasi web terstruktur, digitalisasi sistem operasional internal, optimasi basis data, dan alur kerja rekayasa berbantuan AI sesuai kebutuhan nyata.',
+      'Membantu bisnis dan tim operasional membangun aplikasi web kustom, sistem internal perusahaan, optimasi database, hingga penerapan workflow AI coding yang terukur.',
     pageSubtitle:
-      'Aplikasi web kustom berbasis Next.js/React, sistem internal perusahaan, integrasi API & basis data, serta alur kerja pengembangan AI berbasis spesifikasi.',
+      'Aplikasi web Next.js/React, sistem internal PHP/CodeIgniter 3, integrasi API & database SQL, serta workflow AI coding berbasis spesifikasi.',
     keywordChips: [
-      'Pembuatan Website Kustom',
+      'Jasa Pembuatan Website',
       'Full-Stack Next.js',
       'PHP / CodeIgniter 3',
       'Desain Database & SQL',
-      'Dokumentasi Teknis & UAT',
-      'SEO & Performa Web',
-      'Otomasi Coding AI',
-      'Alur Kerja Antigravity',
+      'Dokumentasi PRD & UAT',
+      'SEO Teknis & Performa',
+      'AI Coding Automation',
+      'Workflow Antigravity',
     ],
-    faqTitle: 'Pertanyaan Umum',
+    faqTitle: 'Pertanyaan yang Sering Diajukan',
     faqDescription:
-      'Jawaban ringkas seputar cakupan proyek, estimasi waktu, teknologi yang digunakan, optimasi SEO, dan penerapan alur kerja AI.',
+      'Jawaban singkat seputar cakupan layanan, estimasi pengerjaan, teknologi, SEO teknis, dan cara kerja AI.',
     faqs: [
       {
-        q: 'Berapa lama estimasi pengerjaan proyek web?',
-        a: 'Landing page atau company profile terfokus umumnya memakan waktu 1–2 minggu. Aplikasi web full-stack kustom dan sistem alur kerja internal berkisar 2–6 minggu tergantung modul, peran pengguna, dan kompleksitas basis data.',
+        q: 'Berapa lama waktu pengerjaan proyek website?',
+        a: 'Landing page atau company profile biasanya selesai dalam 1–2 minggu. Untuk aplikasi web full-stack atau sistem internal perusahaan, estimasinya 2–6 minggu tergantung jumlah modul, hak akses, dan kompleksitas database.',
       },
       {
-        q: 'Apakah optimasi SEO dan aksesibilitas sudah termasuk?',
-        a: 'Ya. Setiap website publik dibangun dengan struktur HTML semantik, metadata lengkap, konfigurasi sitemap/robots, schema JSON-LD bila relevan, kontrol ramah keyboard, serta optimasi Core Web Vitals.',
+        q: 'Apakah SEO teknis dan kecepatan website sudah termasuk?',
+        a: 'Ya. Setiap website publik dibangun dengan HTML semantik, metadata lengkap, sitemap/robots.txt, schema JSON-LD, aksesibilitas keyboard, serta optimasi Core Web Vitals agar cepat dan mudah terindeks Google.',
       },
       {
-        q: 'Bagaimana alat AI seperti Antigravity digunakan secara bertanggung jawab?',
-        a: 'Proses selalu dimulai dari spesifikasi tertulis dan skema basis data. Antigravity dan alat LLM modern digunakan untuk mempercepat implementasi dan pengujian, lalu setiap perubahan diaudit langsung untuk keamanan dan kerapian kode.',
+        q: 'Bagaimana peran AI seperti Antigravity dalam pengerjaan proyek?',
+        a: 'Pengerjaan selalu dimulai dari spesifikasi tertulis dan desain database. Antigravity dan alat AI modern membantu mempercepat implementasi serta pengujian, lalu setiap baris kode tetap saya review manual demi keamanan dan kestabilan.',
       },
       {
-        q: 'Teknologi apa yang paling sering digunakan?',
-        a: 'Utamanya Next.js, React, TypeScript, dan Tailwind CSS dengan PostgreSQL/Supabase untuk aplikasi web modern, serta PHP (CodeIgniter 3) dan MySQL untuk pengembangan maupun pemeliharaan sistem enterprise yang sudah berjalan.',
+        q: 'Teknologi apa yang paling sering dipakai?',
+        a: 'Next.js, React, TypeScript, dan Tailwind CSS dengan PostgreSQL/Supabase untuk aplikasi web modern, serta PHP (CodeIgniter 3) dan MySQL untuk pengembangan atau maintenance sistem internal yang sudah berjalan.',
       },
     ],
     ctaBlock: {
-      title: 'Butuh developer untuk proyek atau sistem berikutnya?',
+      title: 'Punya rencana proyek web atau butuh developer di tim Anda?',
       description:
-        'Bagikan kebutuhan atau kendala alur kerja tim Anda. Saya siap membantu menyusun spesifikasi, arsitektur, dan rencana implementasi.',
-      button: 'Diskusi via WhatsApp',
+        'Ceritakan kebutuhan atau kendala sistem Anda. Kita bisa mulai dari diskusi santai untuk menyusun spesifikasi, arsitektur, dan estimasi pengerjaan.',
+      button: 'Konsultasi via WhatsApp',
     },
     list: {
       webDev: {
-        title: 'Aplikasi Web Kustom',
+        title: 'Aplikasi Web Kustom & Sistem Internal',
         description:
-          'Aplikasi web end-to-end dan sistem internal bisnis dengan dashboard berbasis peran, skema database relasional yang rapi, serta dokumentasi UAT.',
+          'Pembuatan aplikasi web end-to-end untuk kebutuhan operasional bisnis—lengkap dengan dashboard berbasis peran, database relasional rapi, dan pengujian UAT.',
         features: [
           'Next.js atau PHP (CodeIgniter 3)',
-          'Hak akses & alur persetujuan berbasis peran',
-          'Desain skema PostgreSQL / MySQL',
-          'Dokumentasi PRD & UAT',
+          'Hak akses & alur approval bertahap',
+          'Desain database PostgreSQL / MySQL',
+          'Dokumentasi PRD & pengujian UAT',
         ],
         scopeLabel: 'Cakupan: Full-Stack Delivery',
         timeline: '2–6 minggu',
       },
       frontend: {
-        title: 'Frontend & Company Profile',
+        title: 'Company Profile & Landing Page SEO',
         description:
-          'Landing page dan situs profil perusahaan yang cepat, responsif, menggunakan HTML semantik, komponen aksesibel, dan hierarki visual yang jelas.',
+          'Website profil bisnis yang cepat, responsif di semua layar, ramah mesin pencari Google, dan punya tampilan editorial yang meyakinkan.',
         features: [
-          'UI responsif desktop & mobile',
+          'Desain responsif desktop & mobile',
           'SEO teknis & metadata terstruktur',
-          'Dukungan dwibahasa (EN / ID)',
-          'Kontrol interaktif yang aksesibel',
+          'Dukungan dua bahasa (ID / EN)',
+          'Interaksi halus & ramah aksesibilitas',
         ],
         scopeLabel: 'Cakupan: UI & SEO Build',
         timeline: '1–3 minggu',
       },
       integration: {
-        title: 'Integrasi API, Database & Sistem',
+        title: 'Integrasi API, Database & Maintenance',
         description:
-          'Menghubungkan formulir web, basis data, dan layanan pihak ketiga menjadi alur operasional yang terintegrasi dengan validasi data yang kuat.',
+          'Menghubungkan form web, database, dan layanan eksternal jadi satu alur kerja otomatis dengan validasi data yang kuat dan query yang ringan.',
         features: [
           'Integrasi RESTful API',
-          'Optimasi query SQL',
+          'Optimasi query SQL yang lambat',
           'Migrasi & sinkronisasi data',
-          'Pemeliharaan sistem berjalan',
+          'Perawatan & perbaikan bug rutin',
         ],
         scopeLabel: 'Cakupan: Backend & Data',
         timeline: '1–4 minggu',
       },
       consultation: {
-        title: 'Otomasi Alur Kerja AI & Spesifikasi',
+        title: 'Setup Workflow AI Coding & PRD',
         description:
-          'Pendampingan menyusun PRD, alur prompt, dan setup alat coding agentic seperti Antigravity agar tim pengembangan menghasilkan kode yang konsisten dan terverifikasi.',
+          'Membantu tim menyusun PRD, aturan prompt, dan setup alat coding AI seperti Antigravity agar proses coding lebih cepat tanpa mengorbankan standar kode.',
         features: [
-          'Desain alur kerja spec-to-code',
+          'Alur kerja spec-to-code yang terukur',
           'Setup Antigravity & agen IDE',
-          'Daftar periksa verifikasi & review',
-          'Serah terima dokumentasi tim',
+          'Checklist review & verifikasi kualitas',
+          'Panduan pemakaian untuk tim',
         ],
         scopeLabel: 'Cakupan: Konsultasi & Setup',
         timeline: 'Fleksibel',
       },
       optimization: {
-        title: 'Audit Performa, QA & SEO',
+        title: 'Audit Performa, QA & SEO Teknis',
         description:
-          'Mengidentifikasi query SQL lambat, pergeseran tata letak (CLS), celah aksesibilitas, dan hambatan Core Web Vitals pada aplikasi web yang sudah ada.',
+          'Menemukan dan membereskan query SQL lambat, layout shift (CLS), celah aksesibilitas, serta kendala SEO teknis pada website yang sudah berjalan.',
         features: [
-          'Perbaikan Core Web Vitals & CLS',
-          'Tuning query basis data',
+          'Optimasi Core Web Vitals & CLS',
+          'Tuning performa query database',
           'Skenario uji QA & perbaikan bug',
-          'Audit structured data & metadata',
+          'Audit structured data & metadata SEO',
         ],
         scopeLabel: 'Cakupan: Audit & Perbaikan',
         timeline: '1–2 minggu',
@@ -277,49 +277,49 @@ export const servicesTranslations: Record<
       designSystem: {
         title: 'Komponen UI & Design System',
         description:
-          'Membangun sistem komponen Tailwind CSS dan TypeScript yang konsisten, aksesibel, mendukung tema terang/gelap, dan bebas kode CSS berlebihan.',
+          'Menyusun pustaka komponen Tailwind CSS dan TypeScript yang konsisten, mendukung tema terang/gelap, dan mudah dipakai ulang oleh tim frontend.',
         features: [
-          'Komponen antarmuka modular',
+          'Komponen UI modular siap pakai',
           'Token tema terang & gelap',
-          'Kepatuhan kontras WCAG',
-          'Dukungan prefers-reduced-motion',
+          'Kontras warna standar WCAG',
+          'Mendukung prefers-reduced-motion',
         ],
-        scopeLabel: 'Cakupan: Arsitektur Frontend',
+        scopeLabel: 'Cakupan: Frontend Architecture',
         timeline: '1–3 minggu',
       },
     },
     advantages: {
-      title: 'Prinsip Rekayasa',
+      title: 'Cara Saya Bekerja',
       list: {
         specDriven: {
-          title: 'Kejelasan Berbasis Spesifikasi',
+          title: 'Jelas Sejak Awal (Spec-Driven)',
           description:
-            'Setiap pengerjaan dimulai dari kebutuhan yang jelas, kontrak data, dan kriteria penerimaan agar hasil sesuai target.',
+            'Setiap proyek dimulai dari kebutuhan yang disepakati, struktur data, dan target selesai agar tidak melebar di tengah jalan.',
         },
         quality: {
-          title: 'Disiplin QA & UAT Produksi',
+          title: 'Terbiasa Standar QA & UAT',
           description:
-            'Pengalaman magang enterprise membiasakan penanganan kasus tepi, validasi ketat, dan uji penerimaan pengguna sebelum rilis.',
+            'Pengalaman membangun sistem internal manufaktur melatih ketelitian pada validasi input, edge case, dan uji UAT sebelum tayang.',
         },
         fullstack: {
-          title: 'Kepemilikan Full-Stack',
+          title: 'Eksekusi Full-Stack Menyeluruh',
           description:
-            'Mulai dari tata letak antarmuka dan API TypeScript hingga skema basis data relasional serta deployment tetap selaras.',
+            'Tampilan frontend, API TypeScript/PHP, desain database, sampai deployment dikerjakan selaras dalam satu kendali.',
         },
         automation: {
-          title: 'Otomasi AI yang Terukur',
+          title: 'AI Cepat, Kontrol Tetap di Engineer',
           description:
-            'Antigravity dan alur kerja LLM memangkas pekerjaan repetitif sementara tinjauan arsitektur tetap dipegang penuh oleh engineer.',
+            'Antigravity dan workflow LLM memangkas tugas repetitif, sementara keputusan arsitektur dan kualitas kode tetap diawasi penuh.',
         },
         security: {
-          title: 'Kebersihan Keamanan & Privasi',
+          title: 'Keamanan & Privasi Terjaga',
           description:
-            'Validasi input, sanitasi output HTML, pembatasan peran akses, dan perlindungan data sensitif diterapkan sejak awal.',
+            'Validasi input, sanitasi data, pembatasan hak akses, serta perlindungan data sensitif diterapkan sejak baris pertama.',
         },
         maintainability: {
-          title: 'Serah Terima yang Mudah Dirawat',
+          title: 'Rapi & Mudah Dilanjutkan Tim',
           description:
-            'Kode TypeScript modular yang bersih, struktur folder jelas, dan dokumentasi teknis agar mudah dikembangkan tim Anda.',
+            'Struktur kode TypeScript yang bersih, folder terorganisir, dan dokumentasi teknis lengkap agar mudah dikembangkan ke depan.',
         },
       },
     },

@@ -72,9 +72,9 @@ export const credentialsTranslations: Record<
   },
   id: {
     eyebrow: 'SERTIFIKASI & BAHASA',
-    title: 'Kredensial Terverifikasi & Bahasa',
+    title: 'Sertifikasi Resmi & Kemampuan Bahasa',
     description:
-      'Sertifikasi resmi di bidang rekayasa perangkat lunak Java, jaringan enterprise Cisco, dasar perangkat keras IT, serta kompetensi nasional administrasi jaringan.',
+      'Sertifikasi industri di pemrograman Java, jaringan Cisco, dasar hardware IT, serta kompetensi nasional administrasi jaringan.',
     certificationsTitle: 'Sertifikasi (6)',
     certifications: [
       {

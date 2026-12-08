@@ -1,18 +1,22 @@
 import type { Metadata } from 'next';
-
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Projects Archive',
+  title: 'Arsip Proyek & Studi Kasus',
   description:
-    'Selected engineering and web systems by Arizal Winangun: Computer Vision YOLO attendance, Next.js & TypeScript business platforms, PHP CodeIgniter 3 ticketing, and C++ ultrasonic IoT prototypes.',
+    'Kumpulan proyek web, Computer Vision (YOLO), dan IoT karya Arizal Winangun: Next.js, TypeScript, PHP/CodeIgniter 3, Python, dan C++.',
   alternates: {
     canonical: '/projects',
+    languages: {
+      en: '/projects?lang=en',
+      id: '/projects?lang=id',
+      'x-default': '/projects',
+    },
   },
   openGraph: {
-    title: 'Projects Archive | Arizal Winangun',
+    title: 'Arsip Proyek & Studi Kasus | Arizal Winangun',
     description:
-      'Filterable archive of full-stack web applications, Computer Vision (YOLO), and IoT hardware projects by Arizal Winangun.',
+      'Eksplorasi proyek aplikasi web full-stack, Computer Vision (YOLO), dan prototipe IoT oleh Arizal Winangun.',
     url: `${SITE_URL}/projects`,
     type: 'website',
     images: [
@@ -20,15 +24,15 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Projects Archive — Arizal Winangun',
+        alt: 'Arsip Proyek — Arizal Winangun',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Projects Archive | Arizal Winangun',
+    title: 'Arsip Proyek & Studi Kasus | Arizal Winangun',
     description:
-      'Full-stack Next.js, PHP/CodeIgniter 3, Computer Vision (YOLO), and IoT engineering projects.',
+      'Proyek web Next.js, PHP/CodeIgniter 3, Computer Vision (YOLO), dan IoT karya Arizal Winangun.',
     images: ['/opengraph-image'],
   },
 };
@@ -38,5 +42,38 @@ export default function ProjectsLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  const collectionLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Projects Archive — Arizal Winangun',
+    url: `${SITE_URL}/projects`,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Arizal Winangun Portfolio',
+      url: SITE_URL,
+    },
+  };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects` },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      {children}
+    </>
+  );
 }

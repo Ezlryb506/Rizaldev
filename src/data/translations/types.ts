@@ -1,6 +1,7 @@
 export type SupportedLanguage = 'en' | 'id';
 
 export type ProjectCategoryKey =
+  | 'enterprise'
   | 'computer-vision'
   | 'business-web'
   | 'web-app'
@@ -127,6 +128,7 @@ export interface ProjectBaseItem {
   categoryKey: ProjectCategoryKey;
   technologies: readonly string[];
   featured: boolean;
+  organization?: string;
 }
 
 export interface ProjectLocalizedEntry {
@@ -141,6 +143,7 @@ export interface ProjectsTranslations {
   title: string;
   description: string;
   status: {
+    enterprise: string;
     academic: string;
     live: string;
     completed: string;

@@ -90,7 +90,7 @@ export const coreTranslations: Record<SupportedLanguage, CoreTranslations> = {
   },
   id: {
     nav: {
-      about: 'Ringkasan',
+      about: 'Beranda',
       experience: 'Pengalaman',
       projects: 'Proyek',
       stack: 'Teknologi',
@@ -99,25 +99,25 @@ export const coreTranslations: Record<SupportedLanguage, CoreTranslations> = {
       contact: 'Kontak',
     },
     hero: {
-      availabilityBadge: 'Terbuka untuk Peran Full-Stack & Konsultasi',
+      availabilityBadge: 'Tersedia untuk Posisi Full-Stack & Proyek Web',
       greeting: 'Halo, saya',
       name: 'Arizal Winangun',
       role: 'Full-Stack Developer & Systems Engineer',
-      specialization: 'Memadukan sistem web enterprise dengan',
-      aiWorkflows: 'Otomasi Coding AI (Antigravity)',
+      specialization: 'Membangun aplikasi web bisnis yang cepat dan rapi dengan',
+      aiWorkflows: 'AI Coding Automation (Antigravity)',
       description:
-        'Lulusan S1 Teknik Informatika Universitas Bani Saleh (IPK 3,76/4,00) dengan pengalaman System Development di PT Denso Manufacturing Indonesia. Saya membangun aplikasi web internal yang andal, prototipe Computer Vision & IoT, serta mempercepat pengembangan berbasis spesifikasi menggunakan Antigravity dan alur kerja rekayasa LLM modern.',
+        'Lulusan S1 Teknik Informatika Universitas Bani Saleh (IPK 3,76/4,00) dengan pengalaman langsung membangun 7 sistem internal di PT Denso Manufacturing Indonesia. Saya terbiasa menangani aplikasi web full-stack, prototipe Computer Vision & IoT, hingga mempercepat pengerjaan produk lewat workflow Antigravity dan AI modern.',
       dossier: {
-        label: 'PROFIL REKAYASA · 2026',
-        status: 'Siap Bergabung & Proyek',
-        domainsLabel: 'Fokus Utama',
+        label: 'RINGKASAN PROFIL · 2026',
+        status: 'Siap Kerja Full-Time & Freelance',
+        domainsLabel: 'Bidang Keahlian',
         domains: [
-          'Sistem Web Enterprise',
-          'Full-Stack & Basis Data',
+          'Sistem Web Perusahaan',
+          'Full-Stack & Database',
           'Computer Vision & IoT',
-          'Otomasi Coding AI',
+          'AI Coding Automation',
         ],
-        stackLabel: 'Teknologi Inti',
+        stackLabel: 'Stack Utama',
         stack: [
           'Next.js',
           'TypeScript',
@@ -128,7 +128,7 @@ export const coreTranslations: Record<SupportedLanguage, CoreTranslations> = {
           'Antigravity',
         ],
         locationLabel: 'Lokasi',
-        locationValue: 'Indonesia · Tersedia Global',
+        locationValue: 'Indonesia · Remote Global',
       },
       highlights: [
         {
@@ -137,7 +137,7 @@ export const coreTranslations: Record<SupportedLanguage, CoreTranslations> = {
         },
         {
           value: '7',
-          label: 'Sistem Enterprise di PT Denso',
+          label: 'Sistem Internal di PT Denso',
         },
         {
           value: '6',
@@ -145,33 +145,33 @@ export const coreTranslations: Record<SupportedLanguage, CoreTranslations> = {
         },
       ],
       cta: {
-        primary: 'Diskusi Proyek atau Karier',
+        primary: 'Diskusi Proyek atau Rekrutmen',
         secondary: 'Lihat Pengalaman',
         waMessage:
-          'Halo Arizal, saya ingin mendiskusikan peluang kerja atau proyek pengembangan perangkat lunak.',
+          'Halo Arizal, saya ingin berdiskusi soal peluang kerja atau proyek pembuatan website/sistem.',
       },
     },
     footer: {
       brand: {
         tagline:
-          'Full-Stack Developer & Systems Engineer · Otomasi Coding AI',
+          'Full-Stack Developer & Systems Engineer · AI Coding Automation',
         description:
-          'Membangun sistem web yang mudah dipelihara, alur kerja enterprise berbasis database, serta solusi praktis Computer Vision dan IoT. Tersedia untuk tim rekayasa dan proyek klien di seluruh dunia.',
+          'Membantu bisnis dan tim teknologi membangun aplikasi web yang cepat, sistem internal berbasis database, serta solusi Computer Vision & IoT yang siap pakai.',
       },
       links: {
         quickLinks: 'Navigasi',
-        services: 'Kapabilitas',
+        services: 'Layanan',
         contact: 'Kontak Langsung',
       },
       servicesList: [
-        'Aplikasi Web Kustom',
-        'Sistem & Form Internal Enterprise',
-        'Desain & Optimasi Basis Data',
-        'Pengembangan Berbasis Spesifikasi AI',
+        'Aplikasi Web Kustom (Next.js / CI3)',
+        'Sistem & Form Internal Perusahaan',
+        'Desain & Optimasi Database SQL',
+        'Workflow AI Coding Berbasis Spesifikasi',
       ],
-      availability: 'Terbuka untuk peran full-time & proyek freelance',
-      copyright: 'Semua hak dilindungi.',
-      builtWith: 'Dibangun dengan Next.js, TypeScript & alur kerja Antigravity',
+      availability: 'Terbuka untuk kerja full-time & proyek freelance',
+      copyright: 'Hak cipta dilindungi.',
+      builtWith: 'Dibuat dengan Next.js, TypeScript & workflow Antigravity',
       backToTop: 'Kembali ke atas',
     },
   },

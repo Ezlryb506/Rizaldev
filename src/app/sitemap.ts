@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
-
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+import { SITE_URL } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: Array<{ path: string; priority: number; changeFrequency: 'weekly' | 'monthly' }> = [
@@ -11,10 +10,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const now = new Date();
 
-  return routes.map(({ path, priority, changeFrequency }) => ({
-    url: path ? `${SITE_URL}/${path}` : `${SITE_URL}/`,
-    lastModified: now,
-    changeFrequency,
-    priority,
-  }));
+  return routes.map(({ path, priority, changeFrequency }) => {
+    const base = path ? `${SITE_URL}/${path}` : `${SITE_URL}/`;
+    return {
+      url: base,
+      lastModified: now,
+      changeFrequency,
+      priority,
+      alternates: {
+        languages: {
+          en: `${base}?lang=en`,
+          id: `${base}?lang=id`,
+        },
+      },
+    };
+  });
 }

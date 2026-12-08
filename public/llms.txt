@@ -1,0 +1,30 @@
+# Arizal Winangun — Full-Stack Developer & Systems Engineer
+
+> Portfolio and technical services of Arizal Winangun, an Informatics Engineering graduate from Universitas Bani Saleh (GPA 3.76/4.00) with enterprise System Development experience at PT Denso Manufacturing Indonesia. Focused on Next.js, TypeScript, PHP/CodeIgniter 3, relational databases, Computer Vision (YOLO), IoT prototypes, and spec-driven AI coding automation (Antigravity).
+
+## Primary Pages
+- Home & Overview: /
+- Projects Archive: /projects
+- Services & Technical Consulting: /services
+
+## Core Experience & Credentials
+- **PT Denso Manufacturing Indonesia** — Full Stack Developer (System Development Internship, Dec 2025 – Sep 2026): Delivered 7 internal enterprise web applications across Machinery, System Development, HR, QC/QP, and Warehouse divisions (requirement analysis, PRD authoring, database design, SQL optimization, UAT, bug fixing).
+- **Universitas Bani Saleh** — S1 Teknik Informatika (GPA 3.76/4.00).
+- **Certifications**: 6 verified credentials across Oracle Academy (Java Foundations, Java Programming), Cisco Networking Academy (CCNA, Cybersecurity), and VSGA Digitalent.
+
+## Featured Engineering Projects
+- **YOLO Computer Vision Attendance System**: Automated face/presence detection pipeline using Python and YOLO.
+- **PT Abadi Jaya Business Web Platform**: Modern company profile and product catalog built with Next.js & TypeScript.
+- **QuickTix Event & Ticketing System**: Full-stack ticketing and transaction management built with PHP / CodeIgniter 3 & MySQL.
+- **Ultrasonic IoT Distance Detector**: Embedded C++ / microcontroller sensor prototype for real-time distance monitoring.
+
+## Technical Stack & AI Workflows
+- **Frontend**: Next.js, React, TypeScript, Tailwind CSS
+- **Backend & Databases**: PHP, CodeIgniter 3, Next.js App Router APIs, PostgreSQL, MySQL, Supabase
+- **AI & Automation**: Antigravity agentic coding workflows, spec-to-implementation orchestration, LLM-assisted QA & delivery
+- **Other Languages & Hardware**: Java, Python, C++, YOLO, IoT
+
+## Contact & Profiles
+- GitHub: https://github.com/Ezlryb506
+- LinkedIn: https://www.linkedin.com/in/arizal-winangun-319a67386/
+- Location: Indonesia (Available for Remote Worldwide & Indonesia-based roles/projects)

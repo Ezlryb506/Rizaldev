@@ -92,40 +92,40 @@ export const experienceTranslations: Record<
   },
   id: {
     eyebrow: 'PENGALAMAN & PENDIDIKAN',
-    title: 'Pengiriman Sistem Enterprise & Fondasi Akademik',
+    title: 'Pengalaman Sistem Enterprise & Latar Akademik',
     description:
-      'Pengalaman rekayasa perangkat lunak produksi untuk operasional manufaktur di PT Denso Manufacturing Indonesia, didukung fondasi kuat di bidang Teknik Informatika.',
+      'Terjun langsung membangun dan merawat aplikasi web internal skala manufaktur di PT Denso Manufacturing Indonesia, ditopang fondasi kuat Teknik Informatika.',
     internship: {
       role: 'Full Stack Developer (System Development)',
       company: 'PT Denso Manufacturing Indonesia',
       period: 'Desember 2025 – September 2026',
       location: 'Operasional Manufaktur · Indonesia',
       summary:
-        'Merancang, mengembangkan, memelihara, dan menguji aplikasi web internal untuk divisi Machinery, System Development, HR, QC & QP, serta Warehouse. Menangani alur kerja end-to-end mulai dari analisis kebutuhan, penyusunan PRD, perancangan database, optimasi query, hingga pengujian UAT dan perbaikan bug.',
-      deliverablesTitle: '7 Sistem Produksi & Kontribusi Rekayasa',
+        'Merancang, membangun, merawat, dan menguji aplikasi web internal untuk divisi Machinery, System Development, HR, QC & QP, hingga Warehouse. Terlibat penuh dari awal hingga rilis—mulai dari diskusi kebutuhan user, penulisan PRD, desain database, optimasi query SQL, sampai pengujian UAT dan perbaikan bug.',
+      deliverablesTitle: '7 Sistem Internal yang Dikerjakan',
       deliverables: [
         {
           id: 'workshop-work-order',
           name: 'Workshop Work Order Information System',
           section: 'Section Machinery',
           summary:
-            'Membangun sistem informasi work order workshop end-to-end untuk mengelola permintaan pengerjaan, penugasan, pemantauan progres, dan riwayat pemeliharaan.',
-          tags: ['Full-Stack Web', 'Desain Database', 'Pelacakan Alur Kerja'],
+            'Membangun sistem informasi work order workshop dari nol untuk mencatat permintaan perbaikan, pembagian tugas, pantauan progres, dan riwayat maintenance.',
+          tags: ['Full-Stack Web', 'Desain Database', 'Workflow Tracking'],
         },
         {
           id: 'machinery-quality-pass',
           name: 'Machinery Quality Pass',
           section: 'Section Machinery',
           summary:
-            'Mengembangkan modul verifikasi kelulusan kualitas mesin secara digital dengan persetujuan terstruktur dan catatan inspeksi yang dapat diaudit.',
-          tags: ['Alur Persetujuan', 'Log Inspeksi', 'UAT'],
+            'Membuat modul pengecekan dan persetujuan kualitas mesin secara digital agar proses sign-off lebih tertib dan riwayat inspeksi mudah diaudit.',
+          tags: ['Alur Approval', 'Log Inspeksi', 'UAT'],
         },
         {
           id: 'machinery-document-handover',
           name: 'Machinery Document Handover',
           section: 'Section Machinery',
           summary:
-            'Mendigitalkan proses serah terima dokumen teknis antar tim engineering dan machinery dengan keterlacakan status yang jelas.',
+            'Mendigitalkan proses serah terima dokumen teknis antara tim engineering dan machinery supaya status setiap dokumen selalu jelas dan terlacak.',
           tags: ['Alur Dokumen', 'Traceability', 'Kontrol Akses'],
         },
         {
@@ -133,46 +133,46 @@ export const experienceTranslations: Record<
           name: 'SD Form – Device Bring In & Bring Out',
           section: 'Section System Development',
           summary:
-            'Mengimplementasikan formulir digital internal untuk pengajuan dan otorisasi perangkat yang masuk dan keluar area perusahaan.',
-          tags: ['Formulir Internal', 'Validasi Data', 'Audit Trail'],
+            'Menghadirkan formulir digital internal untuk pengajuan dan persetujuan keluar-masuk perangkat di area perusahaan secara rapi.',
+          tags: ['Form Internal', 'Validasi Data', 'Audit Trail'],
         },
         {
           id: 'sd-form-mutation',
           name: 'SD Form – Mutation Form',
           section: 'Section HR',
           summary:
-            'Membangun alur digital mutasi karyawan untuk menyederhanakan persetujuan bertahap HR, validasi integritas data, dan pelaporan.',
-          tags: ['Alur Kerja HR', 'Persetujuan Bertahap', 'SQL'],
+            'Merancang alur digital mutasi karyawan agar proses approval bertahap di tim HR berjalan lebih cepat, akurat, dan mudah direkap.',
+          tags: ['Workflow HR', 'Approval Bertahap', 'SQL'],
         },
         {
           id: 'qc-qp-maintenance',
           name: 'Maintenance & Optimization: E-Doc Control, Suggestion System & Quality Audit',
           section: 'Section QC & QP',
           summary:
-            'Memelihara sistem mutu inti serta melakukan optimasi query SQL, perbaikan bug, dan peningkatan stabilitas pada E-Doc Control, Suggestion System, dan Quality Audit.',
-          tags: ['Optimasi Query', 'Perbaikan Bug', 'Pemeliharaan Sistem'],
+            'Merawat sistem mutu harian sekaligus mengoptimalkan query SQL, membereskan bug, dan meningkatkan kestabilan E-Doc Control, Suggestion System, dan Quality Audit.',
+          tags: ['Optimasi Query', 'Bug Fixing', 'Maintenance Sistem'],
         },
         {
           id: 'warehouse-stock-qa-uat',
           name: 'Warehouse Stock IN/OUT QA & UAT',
           section: 'Warehouse / QA',
           summary:
-            'Melaksanakan Quality Assurance terstruktur, verifikasi skenario uji, dan User Acceptance Testing (UAT) pada alur inventori Warehouse Stock IN/OUT sebelum rilis.',
-          tags: ['Pengujian QA', 'UAT', 'Dokumentasi Teknis'],
+            'Menjalankan pengujian QA terstruktur, pengecekan skenario uji, dan User Acceptance Testing (UAT) pada sistem stok masuk-keluar gudang sebelum tayang.',
+          tags: ['QA Testing', 'UAT', 'Dokumentasi Teknis'],
         },
       ],
     },
     education: {
-      label: 'LATAR BELAKANG AKADEMIK',
+      label: 'PENDIDIKAN',
       degree: 'S1 Teknik Informatika',
       institution: 'Universitas Bani Saleh',
       period: '2022 – 2026',
       gpaLabel: 'IPK Kumulatif',
       gpaValue: '3.76 / 4.00',
       highlights: [
-        'Berfokus pada rekayasa web full-stack, arsitektur basis data relasional, jaringan komputer, dan sistem cerdas terapan.',
-        'Membangun prototipe akademik yang mengintegrasikan presensi Computer Vision (YOLO) real-time ke aplikasi web/database serta sensor jarak IoT ultrasonik.',
-        'Menyelesaikan sertifikasi industri di bidang pemrograman Java (Oracle Academy) dan rekayasa jaringan (Cisco CCNAv7 & VSGA).',
+        'Fokus pada pengembangan web full-stack, perancangan database relasional, jaringan komputer, dan sistem cerdas terapan.',
+        'Membangun proyek akademik absensi otomatis berbasis Computer Vision (YOLO) yang terhubung ke web/database serta prototipe sensor jarak IoT ultrasonik.',
+        'Meraih sertifikasi resmi industri di pemrograman Java (Oracle Academy) dan jaringan komputer (Cisco CCNAv7 & VSGA).',
       ],
     },
   },

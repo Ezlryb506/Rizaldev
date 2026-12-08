@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { startTransition, useDeferredValue, ViewTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -27,6 +27,7 @@ import type {
 type CategoryFilter = 'all' | ProjectCategoryKey;
 
 const CATEGORY_ORDER: readonly ProjectCategoryKey[] = [
+  'enterprise',
   'computer-vision',
   'business-web',
   'web-app',
@@ -64,6 +65,7 @@ export default function ProjectsPage() {
   }, [projects]);
 
   const [search, setSearch] = React.useState('');
+  const deferredSearch = useDeferredValue(search);
   const [categoryKey, setCategoryKey] = React.useState<CategoryFilter>('all');
   const [selectedTechs, setSelectedTechs] = React.useState<string[]>([]);
   const [categoryOpen, setCategoryOpen] = React.useState(false);
@@ -114,23 +116,43 @@ export default function ProjectsPage() {
     };
   }, [categoryOpen, techOpen]);
 
-  const toggleTech = (tech: string) => {
-    setSelectedTechs((prev) =>
-      prev.includes(tech) ? prev.filter((item) => item !== tech) : [...prev, tech]
-    );
+  const handleSelectCategory = (nextCategory: CategoryFilter) => {
+    setCategoryOpen(false);
+    categoryBtnRef.current?.focus();
+    if (nextCategory === categoryKey) return;
+    startTransition(() => {
+      setCategoryKey(nextCategory);
+    });
+  };
+
+  const toggleTech = (tech: string, withTransition = false) => {
+    const update = () => {
+      setSelectedTechs((prev) =>
+        prev.includes(tech) ? prev.filter((item) => item !== tech) : [...prev, tech]
+      );
+    };
+    if (withTransition) {
+      startTransition(update);
+    } else {
+      update();
+    }
   };
 
   const clearFilters = () => {
+    setCategoryOpen(false);
+    setTechOpen(false);
     setSearch('');
-    setCategoryKey('all');
-    setSelectedTechs([]);
+    startTransition(() => {
+      setCategoryKey('all');
+      setSelectedTechs([]);
+    });
   };
 
   const hasActiveFilters =
     search.trim().length > 0 || categoryKey !== 'all' || selectedTechs.length > 0;
 
   const filtered = React.useMemo(() => {
-    const term = search.trim().toLowerCase();
+    const term = deferredSearch.trim().toLowerCase();
     return projects.filter((project) => {
       if (categoryKey !== 'all' && project.categoryKey !== categoryKey) {
         return false;
@@ -157,7 +179,7 @@ export default function ProjectsPage() {
 
       return haystack.includes(term);
     });
-  }, [projects, categoryKey, selectedTechs, search, pt.categories]);
+  }, [projects, categoryKey, selectedTechs, deferredSearch, pt.categories]);
 
   const pageHeading =
     language === 'id' ? 'Arsip Proyek' : 'Project Archive';
@@ -173,7 +195,7 @@ export default function ProjectsPage() {
       : `${selectedTechs.length} selected`;
 
   return (
-    <div className="portfolio-container py-10 sm:py-14 lg:py-16">
+    <div className="portfolio-container surface-hero-backdrop py-10 sm:py-14 lg:py-16">
       <div className="container">
         {/* Page Header */}
         <header className="max-w-3xl">
@@ -181,9 +203,13 @@ export default function ProjectsPage() {
             <span className="section-eyebrow">{pt.eyebrow}</span>
             <Link
               href="/"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1 font-mono text-xs text-[var(--text-secondary)] no-underline transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+              transitionTypes={['nav-back']}
+              className="tactile-link group inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1 font-mono text-xs text-[var(--text-secondary)] no-underline hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
             >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <ArrowLeft
+                className="icon-nudge-left h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
               <span>{pt.back.button}</span>
             </Link>
           </div>
@@ -237,7 +263,7 @@ export default function ProjectsPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={pt.filters.searchPlaceholder}
-                  className="min-h-[44px] w-full rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] py-2.5 pr-4 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:border-[var(--accent-primary)]"
+                  className="tactile-input min-h-[44px] w-full rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] py-2.5 pr-4 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:border-[var(--accent-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--text-muted)]"
                 />
               </div>
             </div>
@@ -260,7 +286,7 @@ export default function ProjectsPage() {
                   setTechOpen(false);
                   setCategoryOpen((prev) => !prev);
                 }}
-                className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] px-3.5 py-2 text-left text-sm text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+                className="tactile-control flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] px-3.5 py-2 text-left text-sm text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
               >
                 <span id="category-filter-value" className="truncate">
                   {categoryKey === 'all'
@@ -268,7 +294,7 @@ export default function ProjectsPage() {
                     : pt.categories[categoryKey]}
                 </span>
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform ${
+                  className={`h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ease-out-quart motion-reduce:transition-none ${
                     categoryOpen ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -284,12 +310,8 @@ export default function ProjectsPage() {
                     <button
                       type="button"
                       aria-pressed={categoryKey === 'all'}
-                      onClick={() => {
-                        setCategoryKey('all');
-                        setCategoryOpen(false);
-                        categoryBtnRef.current?.focus();
-                      }}
-                      className={`flex min-h-[40px] w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors ${
+                      onClick={() => handleSelectCategory('all')}
+                      className={`tactile-press flex min-h-[40px] w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-sm ${
                         categoryKey === 'all'
                           ? 'bg-[var(--accent-bg)] font-semibold text-[var(--accent-primary)]'
                           : 'text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]'
@@ -308,12 +330,8 @@ export default function ProjectsPage() {
                           key={key}
                           type="button"
                           aria-pressed={active}
-                          onClick={() => {
-                            setCategoryKey(key);
-                            setCategoryOpen(false);
-                            categoryBtnRef.current?.focus();
-                          }}
-                          className={`flex min-h-[40px] w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors ${
+                          onClick={() => handleSelectCategory(key)}
+                          className={`tactile-press flex min-h-[40px] w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-sm ${
                             active
                               ? 'bg-[var(--accent-bg)] font-semibold text-[var(--accent-primary)]'
                               : 'text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]'
@@ -349,7 +367,7 @@ export default function ProjectsPage() {
                   setCategoryOpen(false);
                   setTechOpen((prev) => !prev);
                 }}
-                className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] px-3.5 py-2 text-left text-sm text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+                className="tactile-control flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] px-3.5 py-2 text-left text-sm text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
               >
                 <span id="tech-filter-value" className="truncate">
                   {selectedTechs.length === 0
@@ -357,7 +375,7 @@ export default function ProjectsPage() {
                     : selectedLabel}
                 </span>
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform ${
+                  className={`h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ease-out-quart motion-reduce:transition-none ${
                     techOpen ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -437,55 +455,59 @@ export default function ProjectsPage() {
 
           {/* Active Filter Chips */}
           {(categoryKey !== 'all' || selectedTechs.length > 0) && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-4">
-              {categoryKey !== 'all' && (
-                <button
-                  type="button"
-                  onClick={() => setCategoryKey('all')}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-1 font-mono text-xs font-medium text-[var(--accent-primary)] transition-colors hover:border-[var(--accent-primary)]"
-                >
-                  <span>
-                    {pt.filters.categoryLabel}: {pt.categories[categoryKey]}
-                  </span>
-                  <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </button>
-              )}
+            <ViewTransition enter="vt-panel-swap" exit="vt-panel-swap" default="none">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-4">
+                {categoryKey !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => startTransition(() => setCategoryKey('all'))}
+                    className="tactile-control inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-1 font-mono text-xs font-medium text-[var(--accent-primary)] hover:border-[var(--accent-primary)]"
+                  >
+                    <span>
+                      {pt.filters.categoryLabel}: {pt.categories[categoryKey]}
+                    </span>
+                    <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </button>
+                )}
 
-              {selectedTechs.map((tech) => (
-                <button
-                  key={tech}
-                  type="button"
-                  onClick={() => toggleTech(tech)}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--border-primary)] bg-[var(--bg-tertiary)] px-3 py-1 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-                >
-                  <span>{tech}</span>
-                  <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
+                {selectedTechs.map((tech) => (
+                  <button
+                    key={tech}
+                    type="button"
+                    onClick={() => toggleTech(tech, !techOpen)}
+                    className="tactile-control inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-primary)] bg-[var(--bg-tertiary)] px-3 py-1 font-mono text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                  >
+                    <span>{tech}</span>
+                    <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </ViewTransition>
           )}
         </section>
 
         {/* Project Grid or Empty State */}
         {filtered.length === 0 ? (
-          <div className="editorial-card mt-8 flex flex-col items-center justify-center p-12 text-center">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border-primary)] bg-[var(--bg-tertiary)] text-[var(--text-muted)]"
-            >
-              <FolderGit2 className="h-6 w-6" />
-            </span>
-            <p className="mt-4 max-w-md text-base text-[var(--text-secondary)]">
-              {pt.filters.empty}
-            </p>
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="project-btn primary mt-5 min-h-[44px] px-5 py-2 text-sm"
-            >
-              {pt.filters.clear}
-            </button>
-          </div>
+          <ViewTransition enter="vt-panel-swap" exit="vt-panel-swap" default="none">
+            <div className="editorial-card mt-8 flex flex-col items-center justify-center p-12 text-center">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border-primary)] bg-[var(--bg-tertiary)] text-[var(--text-muted)]"
+              >
+                <FolderGit2 className="h-6 w-6" />
+              </span>
+              <p className="mt-4 max-w-md text-base text-[var(--text-secondary)]">
+                {pt.filters.empty}
+              </p>
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="project-btn primary mt-5 min-h-[44px] cursor-pointer px-5 py-2 text-sm"
+              >
+                {pt.filters.clear}
+              </button>
+            </div>
+          </ViewTransition>
         ) : (
           <div className="mt-8 grid items-stretch gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))]">
             {filtered.map((project) => {
@@ -500,155 +522,173 @@ export default function ProjectsPage() {
               const hasAnyPublicLink = hasLive || hasGithub || hasPhotos;
 
               return (
-                <article
+                <ViewTransition
                   key={project.key}
-                  className="editorial-card flex h-full flex-col overflow-hidden"
+                  enter="vt-list-item"
+                  exit="vt-list-item"
+                  update="vt-list-item"
+                  default="none"
                 >
-                  {/* 16:9 Media Frame */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-tertiary)]">
-                    <Image
-                      src={project.image}
-                      alt={`${project.title} — ${categoryLabel}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      loading="lazy"
-                      unoptimized={project.image.endsWith('.svg')}
-                      className="object-cover"
-                    />
-                    <span className="absolute top-3 left-3 inline-flex items-center rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)]/95 px-2.5 py-1 font-mono text-xs font-medium text-[var(--text-primary)] backdrop-blur-sm">
-                      {categoryLabel}
-                    </span>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="flex flex-1 flex-col p-6">
-                    <header className="flex flex-wrap items-start justify-between gap-3">
-                      <h2 className="font-display text-xl font-bold leading-snug text-[var(--text-primary)]">
-                        {project.title}
-                      </h2>
-                      <span className="status-pill shrink-0">
-                        <span
-                          aria-hidden="true"
-                          className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]"
-                        />
-                        {localizedStatus}
+                  <article className="editorial-card-interactive group flex h-full flex-col overflow-hidden">
+                    {/* 16:9 Media Frame */}
+                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-tertiary)]">
+                      <Image
+                        src={project.image}
+                        alt={`${project.title} — ${categoryLabel}`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        loading="lazy"
+                        unoptimized={project.image.endsWith('.svg')}
+                        className="media-zoom object-cover"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/[0.04] dark:ring-white/[0.06]"
+                      />
+                      <span className="absolute top-3 left-3 inline-flex items-center rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)]/95 px-2.5 py-1 font-mono text-xs font-medium text-[var(--text-primary)] backdrop-blur-sm">
+                        {categoryLabel}
                       </span>
-                    </header>
+                    </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {project.description}
-                    </p>
+                    {/* Card Body */}
+                    <div className="flex flex-1 flex-col p-6">
+                      <header className="flex flex-wrap items-start justify-between gap-3">
+                        <h2 className="font-display text-xl font-bold leading-snug text-[var(--text-primary)]">
+                          {project.title}
+                        </h2>
+                        <span className="status-pill shrink-0">
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]"
+                          />
+                          {localizedStatus}
+                        </span>
+                      </header>
 
-                    <div className="mt-5">
-                      <h3 className="font-mono text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-                        {pt.features}
-                      </h3>
-                      <ul className="mt-2.5 space-y-2">
-                        {project.features.map((feature, featureIndex) => (
+                      <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {project.description}
+                      </p>
+
+                      <div className="mt-5">
+                        <h3 className="font-mono text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+                          {pt.features}
+                        </h3>
+                        <ul className="mt-2.5 space-y-2">
+                          {project.features.map((feature, featureIndex) => (
+                            <li
+                              key={featureIndex}
+                              className="flex items-start gap-2.5 text-sm leading-snug text-[var(--text-secondary)]"
+                            >
+                              <Check
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                                aria-hidden="true"
+                              />
+                              <span>{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <ul
+                        aria-label={pt.filters.technologyLabel}
+                        className="mt-5 mb-6 flex flex-wrap gap-1.5"
+                      >
+                        {project.technologies.map((tech) => (
                           <li
-                            key={featureIndex}
-                            className="flex items-start gap-2.5 text-sm leading-snug text-[var(--text-secondary)]"
+                            key={tech}
+                            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
                           >
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
-                              aria-hidden="true"
-                            />
-                            <span>{feature}</span>
+                            {tech}
                           </li>
                         ))}
                       </ul>
+
+                      {/* Footer Actions */}
+                      <footer className="mt-auto flex flex-wrap items-center gap-2.5 border-t border-[var(--border-subtle)] pt-5">
+                        {hasLive && (
+                          <a
+                            href={project.liveUrl!}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${pt.actions.viewLive}: ${project.title}`}
+                            className="project-btn primary min-h-[44px] px-4 py-2 text-sm no-underline"
+                          >
+                            <ExternalLink
+                              className="icon-nudge-up-right h-4 w-4 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{pt.actions.viewLive}</span>
+                          </a>
+                        )}
+
+                        {hasGithub && (
+                          <a
+                            href={project.githubUrl!}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${pt.actions.code}: ${project.title}`}
+                            className="project-btn secondary min-h-[44px] px-4 py-2 text-sm no-underline"
+                          >
+                            <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            <span>{pt.actions.code}</span>
+                          </a>
+                        )}
+
+                        {hasPhotos && (
+                          <a
+                            href={project.photosUrl!}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${pt.actions.viewPhotos}: ${project.title}`}
+                            className="project-btn secondary min-h-[44px] px-4 py-2 text-sm no-underline"
+                          >
+                            <Images className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            <span>{pt.actions.viewPhotos}</span>
+                          </a>
+                        )}
+
+                        {!hasAnyPublicLink && (
+                          <span className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3.5 py-2 font-mono text-xs text-[var(--text-muted)]">
+                            <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span>{pt.tooltips.privateOrOffline}</span>
+                          </span>
+                        )}
+
+                        {hasAnyPublicLink && !hasLive && (
+                          <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3 py-2 font-mono text-xs text-[var(--text-muted)]">
+                            <span>{pt.tooltips.notDeployed}</span>
+                          </span>
+                        )}
+                      </footer>
                     </div>
-
-                    <ul
-                      aria-label={pt.filters.technologyLabel}
-                      className="mt-5 mb-6 flex flex-wrap gap-1.5"
-                    >
-                      {project.technologies.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Footer Actions */}
-                    <footer className="mt-auto flex flex-wrap items-center gap-2.5 border-t border-[var(--border-subtle)] pt-5">
-                      {hasLive && (
-                        <a
-                          href={project.liveUrl!}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${pt.actions.viewLive}: ${project.title}`}
-                          className="project-btn primary min-h-[44px] px-4 py-2 text-sm no-underline"
-                        >
-                          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                          <span>{pt.actions.viewLive}</span>
-                        </a>
-                      )}
-
-                      {hasGithub && (
-                        <a
-                          href={project.githubUrl!}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${pt.actions.code}: ${project.title}`}
-                          className="project-btn secondary min-h-[44px] px-4 py-2 text-sm no-underline"
-                        >
-                          <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
-                          <span>{pt.actions.code}</span>
-                        </a>
-                      )}
-
-                      {hasPhotos && (
-                        <a
-                          href={project.photosUrl!}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${pt.actions.viewPhotos}: ${project.title}`}
-                          className="project-btn secondary min-h-[44px] px-4 py-2 text-sm no-underline"
-                        >
-                          <Images className="h-4 w-4 shrink-0" aria-hidden="true" />
-                          <span>{pt.actions.viewPhotos}</span>
-                        </a>
-                      )}
-
-                      {!hasAnyPublicLink && (
-                        <span className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3.5 py-2 font-mono text-xs text-[var(--text-muted)]">
-                          <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span>{pt.tooltips.privateOrOffline}</span>
-                        </span>
-                      )}
-
-                      {hasAnyPublicLink && !hasLive && (
-                        <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3 py-2 font-mono text-xs text-[var(--text-muted)]">
-                          <span>{pt.tooltips.notDeployed}</span>
-                        </span>
-                      )}
-                    </footer>
-                  </div>
-                </article>
+                  </article>
+                </ViewTransition>
               );
             })}
           </div>
         )}
 
         {/* Back to Home Banner */}
-        <div className="editorial-card mt-12 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
-              {pt.back.title}
-            </h2>
+        <ViewTransition default="none" update="auto">
+          <div className="editorial-card mt-12 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
+            <div>
+              <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+                {pt.back.title}
+              </h2>
+            </div>
+            <Link
+              href="/"
+              transitionTypes={['nav-back']}
+              className="project-btn primary min-h-[44px] shrink-0 px-5 py-2.5 text-sm no-underline"
+            >
+              <ArrowLeft
+                className="icon-nudge-left h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{pt.back.button}</span>
+            </Link>
           </div>
-          <Link
-            href="/"
-            className="project-btn primary min-h-[44px] shrink-0 px-5 py-2.5 text-sm no-underline"
-          >
-            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{pt.back.button}</span>
-          </Link>
-        </div>
+        </ViewTransition>
       </div>
 
       {/* Structured Data */}

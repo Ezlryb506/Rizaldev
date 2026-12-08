@@ -1,22 +1,26 @@
 import type { Metadata } from 'next';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import ServicesPageClient from '@/components/ServicesPageClient';
 import { servicesTranslations } from '@/data/translations/services';
 import type { SupportedLanguage } from '@/data/translations/types';
-
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Services & Technical Consulting',
+  title: 'Layanan Pengembangan Web & Konsultasi Teknis',
   description:
-    'Custom Next.js/React web applications, internal business systems (PHP/CodeIgniter 3), API & database integration, and spec-driven AI development workflows by Arizal Winangun.',
+    'Jasa pembuatan website Next.js/React, sistem internal PHP/CodeIgniter 3, integrasi API & database, serta workflow AI coding oleh Arizal Winangun.',
   alternates: {
     canonical: '/services',
+    languages: {
+      en: '/services?lang=en',
+      id: '/services?lang=id',
+      'x-default': '/services',
+    },
   },
   openGraph: {
-    title: 'Services & Technical Consulting | Arizal Winangun',
+    title: 'Layanan Pengembangan Web & Konsultasi Teknis | Arizal Winangun',
     description:
-      'Full-stack web development, database optimization, technical QA/SEO audits, and Antigravity AI coding workflows.',
+      'Pengembangan aplikasi web full-stack, optimasi database, audit teknis & SEO, serta otomasi coding AI dengan Antigravity.',
     url: `${SITE_URL}/services`,
     type: 'website',
     images: [
@@ -24,24 +28,27 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Services & Technical Consulting — Arizal Winangun',
+        alt: 'Layanan & Konsultasi Teknis — Arizal Winangun',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Services & Technical Consulting | Arizal Winangun',
+    title: 'Layanan Pengembangan Web & Konsultasi Teknis | Arizal Winangun',
     description:
-      'Custom web applications, internal enterprise forms, SQL optimization, and AI-assisted delivery.',
+      'Aplikasi web kustom, sistem internal perusahaan, optimasi SQL, dan delivery berbasis AI.',
     images: ['/opengraph-image'],
   },
 };
 
 export default async function ServicesPage() {
+  const headerStore = await headers();
+  const headerLang = headerStore.get('x-lang');
   const cookieStore = await cookies();
   const cookieLang = cookieStore.get('lang')?.value;
+  const resolved = headerLang || cookieLang;
   const lang: SupportedLanguage =
-    cookieLang === 'id' || cookieLang === 'en' ? cookieLang : 'en';
+    resolved === 'id' || resolved === 'en' ? resolved : 'en';
   const t = servicesTranslations[lang];
 
   const serviceList = Object.values(t.list);
@@ -54,7 +61,10 @@ export default async function ServicesPage() {
       position: index + 1,
       name: service.title,
       description: service.description,
-      areaServed: { '@type': 'Country', name: 'ID' },
+      areaServed: [
+        { '@type': 'Country', name: 'ID' },
+        { '@type': 'Place', name: 'Worldwide' },
+      ],
       availableLanguage: ['id', 'en'],
       provider: {
         '@type': 'Person',
@@ -64,6 +74,15 @@ export default async function ServicesPage() {
       keywords: service.features.join(', '),
       url: `${SITE_URL}/services`,
     })),
+  };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
+    ],
   };
 
   const faqLd = {
@@ -84,6 +103,10 @@ export default async function ServicesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <script
         type="application/ld+json"

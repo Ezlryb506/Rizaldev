@@ -25,6 +25,9 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* ==========================================================================
@@ -36,13 +39,39 @@
 
   /* Surface & Text Hierarchy (Light Mode) */
   --bg-primary: #F7F7F4;
+  --bg-band: #EFEFE9;
+  --bg-band-translucent: rgba(235, 236, 229, 0.72);
   --bg-secondary: #FFFFFF;
-  --bg-tertiary: #EFEFE9;
+  --bg-tertiary: #E7E8E1;
+  --bg-recessed: #F3F4EE;
   --text-primary: #111418;
   --text-secondary: #3F4650;
   --text-muted: #57606A;
-  --border-primary: #D0D5DD;
-  --border-subtle: #E4E7EC;
+  --border-primary: #CFD5DE;
+  --border-subtle: #E2E6EB;
+
+  /* Architectural Background Layering & Depth Tokens (Light Mode) */
+  --grid-line-color: rgba(17, 20, 24, 0.045);
+  --grid-dot-color: rgba(17, 20, 24, 0.11);
+  --hero-wash: rgba(11, 110, 79, 0.075);
+  --hero-wash-secondary: rgba(17, 20, 24, 0.028);
+  --band-edge-tint: rgba(17, 20, 24, 0.022);
+  --surface-shadow:
+    0 1px 2px rgba(17, 20, 24, 0.04),
+    0 4px 12px -4px rgba(17, 20, 24, 0.055);
+  --surface-shadow-hover:
+    0 2px 4px rgba(17, 20, 24, 0.05),
+    0 12px 26px -12px rgba(17, 20, 24, 0.14);
+  --surface-shadow-elevated:
+    0 1px 2px rgba(17, 20, 24, 0.05),
+    0 14px 34px -16px rgba(17, 20, 24, 0.14);
+  --surface-recessed-shadow: inset 0 1px 2px rgba(17, 20, 24, 0.04);
+
+  /* Pointer-Reactive Cursor Field Tokens (Light Mode) */
+  --cursor-glow: rgba(11, 110, 79, 0.075);
+  --cursor-grid-highlight: rgba(11, 110, 79, 0.14);
+  --cursor-reticle-border: rgba(17, 20, 24, 0.28);
+  --card-sheen: rgba(11, 110, 79, 0.075);
 
   /* Default Accent: Emerald (Light Mode) */
   --accent-primary: #0B6E4F;
@@ -51,6 +80,19 @@
   --accent-foreground: #FFFFFF;
   --accent-bg: rgba(11, 110, 79, 0.08);
   --accent-border: rgba(11, 110, 79, 0.28);
+
+  /* Motion Choreography & Tactile Timing Tokens (140ms - 320ms) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-instant: 140ms;
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-medium: 260ms;
+  --duration-slow: 320ms;
 
   /* Spacing & Radii */
   --space-xs: 8px;
@@ -96,13 +138,39 @@
 
   /* Surface & Text Hierarchy (Dark Mode) */
   --bg-primary: #0B0E11;
-  --bg-secondary: #12161B;
-  --bg-tertiary: #1A2028;
+  --bg-band: #0F141A;
+  --bg-band-translucent: rgba(15, 20, 26, 0.76);
+  --bg-secondary: #141A22;
+  --bg-tertiary: #1D2530;
+  --bg-recessed: #0D1116;
   --text-primary: #F3F5F7;
   --text-secondary: #C6CDD5;
   --text-muted: #94A0AD;
-  --border-primary: #2B333E;
+  --border-primary: #2D3642;
   --border-subtle: rgba(255, 255, 255, 0.10);
+
+  /* Architectural Background Layering & Depth Tokens (Dark Mode) */
+  --grid-line-color: rgba(243, 245, 247, 0.042);
+  --grid-dot-color: rgba(243, 245, 247, 0.11);
+  --hero-wash: rgba(52, 211, 153, 0.11);
+  --hero-wash-secondary: rgba(255, 255, 255, 0.03);
+  --band-edge-tint: rgba(255, 255, 255, 0.018);
+  --surface-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 2px 8px -2px rgba(0, 0, 0, 0.42);
+  --surface-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.095),
+    0 14px 32px -14px rgba(0, 0, 0, 0.68);
+  --surface-shadow-elevated:
+    inset 0 1px 0 rgba(255, 255, 255, 0.085),
+    0 18px 42px -18px rgba(0, 0, 0, 0.72);
+  --surface-recessed-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.36);
+
+  /* Pointer-Reactive Cursor Field Tokens (Dark Mode) */
+  --cursor-glow: rgba(52, 211, 153, 0.10);
+  --cursor-grid-highlight: rgba(52, 211, 153, 0.18);
+  --cursor-reticle-border: rgba(243, 245, 247, 0.28);
+  --card-sheen: rgba(52, 211, 153, 0.10);
 
   /* Default Accent: Emerald (Dark Mode) */
   --accent-primary: #34D399;
@@ -143,6 +211,10 @@ body.accent-green {
   --accent-foreground: #FFFFFF;
   --accent-bg: rgba(11, 110, 79, 0.08);
   --accent-border: rgba(11, 110, 79, 0.28);
+  --hero-wash: rgba(11, 110, 79, 0.075);
+  --cursor-glow: rgba(11, 110, 79, 0.075);
+  --cursor-grid-highlight: rgba(11, 110, 79, 0.14);
+  --card-sheen: rgba(11, 110, 79, 0.075);
   --primary: 161 82% 24%;
   --primary-foreground: 0 0% 100%;
   --ring: 161 82% 24%;
@@ -156,6 +228,10 @@ body.accent-green {
   --accent-foreground: #052E1E;
   --accent-bg: rgba(52, 211, 153, 0.12);
   --accent-border: rgba(52, 211, 153, 0.30);
+  --hero-wash: rgba(52, 211, 153, 0.11);
+  --cursor-glow: rgba(52, 211, 153, 0.10);
+  --cursor-grid-highlight: rgba(52, 211, 153, 0.18);
+  --card-sheen: rgba(52, 211, 153, 0.10);
   --primary: 158 64% 52%;
   --primary-foreground: 157 70% 10%;
   --ring: 158 64% 52%;
@@ -169,6 +245,10 @@ body.accent-blue {
   --accent-foreground: #FFFFFF;
   --accent-bg: rgba(29, 78, 216, 0.08);
   --accent-border: rgba(29, 78, 216, 0.28);
+  --hero-wash: rgba(29, 78, 216, 0.075);
+  --cursor-glow: rgba(29, 78, 216, 0.075);
+  --cursor-grid-highlight: rgba(29, 78, 216, 0.14);
+  --card-sheen: rgba(29, 78, 216, 0.075);
   --primary: 224 76% 48%;
   --primary-foreground: 0 0% 100%;
   --ring: 224 76% 48%;
@@ -182,6 +262,10 @@ body.accent-blue {
   --accent-foreground: #09192F;
   --accent-bg: rgba(96, 165, 250, 0.12);
   --accent-border: rgba(96, 165, 250, 0.30);
+  --hero-wash: rgba(96, 165, 250, 0.115);
+  --cursor-glow: rgba(96, 165, 250, 0.105);
+  --cursor-grid-highlight: rgba(96, 165, 250, 0.18);
+  --card-sheen: rgba(96, 165, 250, 0.105);
   --primary: 213 94% 68%;
   --primary-foreground: 215 68% 11%;
   --ring: 213 94% 68%;
@@ -205,6 +289,11 @@ body.accent-blue {
   body {
     font-family: var(--font-sans);
     background-color: var(--bg-primary);
+    background-image:
+      linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-attachment: fixed;
     color: var(--text-primary);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -235,10 +324,15 @@ body.accent-blue {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
+
+  ::selection {
+    background-color: var(--accent-bg);
+    color: var(--accent-primary);
+  }
 }
 
 /* ==========================================================================
-   Accessibility Utilities: Visually Hidden, Skip Link, Forced Colors
+   Accessibility Utilities: Visually Hidden, Skip Link
    ========================================================================== */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute;
@@ -271,7 +365,7 @@ body.accent-blue {
 }
 
 /* ==========================================================================
-   Layout Container & Below-the-Fold Performance Utility
+   Layout Container & Page Shell
    ========================================================================== */
 .container {
   max-width: 1200px;
@@ -286,11 +380,557 @@ body.accent-blue {
 
 .portfolio-container {
   min-height: 100vh;
-  background-color: var(--bg-primary);
+  background-color: transparent;
+}
+
+.grid-pulses-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* ==========================================================================
-   One-Shot Scroll Entry Reveal (always visible by default, reduced-motion safe)
+   Architectural Background Layering System (Zero AI-Slop, WCAG-Safe)
+   Layer 0: Canvas (--bg-primary) + masked blueprint grid / dot texture
+   Layer 1: Alternating section bands (--bg-band) + subtle ambient wash
+   Layer 2: Elevated cards (--bg-secondary) with light shadow / dark specular
+   Layer 3: Recessed wells (--bg-recessed) inside elevated cards
+   ========================================================================== */
+.surface-hero-backdrop {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.surface-hero-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--grid-dot-color) 1px, transparent 0),
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 76% at 50% 18%, #000 32%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 76% at 50% 18%, #000 32%, transparent 100%);
+}
+
+.surface-hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 78% 58% at 50% -10%, var(--hero-wash), transparent 72%),
+    radial-gradient(ellipse 46% 48% at 88% 22%, var(--hero-wash-secondary), transparent 70%);
+}
+
+.section-surface-band {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg-band-translucent);
+  background-image: linear-gradient(
+    180deg,
+    var(--band-edge-tint) 0%,
+    transparent 64px,
+    transparent calc(100% - 64px),
+    var(--band-edge-tint) 100%
+  );
+}
+
+.section-surface-dots {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.section-surface-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, var(--grid-dot-color) 1px, transparent 0);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 48% at 50% 0%, #000 10%, transparent 88%);
+  mask-image: radial-gradient(ellipse 72% 48% at 50% 0%, #000 10%, transparent 88%);
+}
+
+.section-surface-wash {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.section-surface-wash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(ellipse 68% 55% at 50% 0%, var(--hero-wash), transparent 72%);
+}
+
+.surface-well {
+  background-color: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--surface-recessed-shadow);
+}
+
+/* ==========================================================================
+   Pointer-Reactive Architectural Cursor Field (Fine-Pointer Desktop Only)
+   1) Drafting-lamp spotlight + blueprint grid reveal around cursor
+   2) Non-blocking CAD precision reticle ring (native OS cursor stays visible)
+   3) Card surface proximity specular sheen
+   ========================================================================== */
+.cursor-spotlight-layer,
+.cursor-dot,
+.cursor-reticle {
+  display: none;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  .cursor-spotlight-layer {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-medium) var(--ease-out-quart);
+    background-image: radial-gradient(
+      300px circle at var(--cursor-x, -999px) var(--cursor-y, -999px),
+      var(--cursor-glow),
+      transparent 72%
+    );
+  }
+
+  .cursor-spotlight-layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--cursor-grid-highlight) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--cursor-grid-highlight) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(
+      170px circle at var(--cursor-x, -999px) var(--cursor-y, -999px),
+      #000 0%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      170px circle at var(--cursor-x, -999px) var(--cursor-y, -999px),
+      #000 0%,
+      transparent 100%
+    );
+  }
+
+  .cursor-spotlight-layer[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .cursor-spotlight-layer[data-over-card="true"] {
+    opacity: 0;
+  }
+
+  .cursor-dot {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 95;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    margin-left: -3px;
+    border-radius: 999px;
+    background-color: var(--accent-primary);
+    box-shadow: 0 0 0 1.5px var(--bg-primary);
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition:
+      opacity var(--duration-instant) ease,
+      width var(--duration-fast) var(--ease-out-quart),
+      height var(--duration-fast) var(--ease-out-quart),
+      margin var(--duration-fast) var(--ease-out-quart),
+      border-radius var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .cursor-dot[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .cursor-dot[data-interactive="true"] {
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    margin-left: -2.5px;
+  }
+
+  .cursor-dot[data-text-input="true"] {
+    width: 2px;
+    height: 18px;
+    margin-top: -9px;
+    margin-left: -1px;
+    border-radius: 1px;
+    box-shadow: none;
+  }
+
+  .cursor-reticle {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity var(--duration-base) var(--ease-out-quart);
+  }
+
+  .cursor-reticle[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .cursor-reticle-ring {
+    position: relative;
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin-top: -13px;
+    margin-left: -13px;
+    border-radius: 999px;
+    border: 1px solid var(--cursor-reticle-border);
+    background-color: transparent;
+    transform: scale(1) rotate(0deg);
+    transition:
+      transform var(--duration-base) var(--ease-out-expo),
+      border-color var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
+
+  .cursor-reticle[data-interactive="true"] .cursor-reticle-ring {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-bg);
+    transform: scale(1.42) rotate(45deg);
+  }
+
+  .cursor-reticle[data-text-input="true"] {
+    opacity: 0;
+  }
+
+  .cursor-reticle[data-pressed="true"] .cursor-reticle-ring {
+    transform: scale(0.84) rotate(0deg);
+  }
+
+  .cursor-reticle[data-interactive="true"][data-pressed="true"] .cursor-reticle-ring {
+    transform: scale(1.12) rotate(45deg);
+  }
+
+  .cursor-reticle-tick {
+    position: absolute;
+    background-color: var(--accent-primary);
+    opacity: 0.72;
+    border-radius: 1px;
+  }
+
+  .cursor-reticle-tick-n,
+  .cursor-reticle-tick-s {
+    left: 50%;
+    width: 1px;
+    height: 4px;
+    margin-left: -0.5px;
+  }
+
+  .cursor-reticle-tick-n {
+    top: -3px;
+  }
+
+  .cursor-reticle-tick-s {
+    bottom: -3px;
+  }
+
+  .cursor-reticle-tick-e,
+  .cursor-reticle-tick-w {
+    top: 50%;
+    width: 4px;
+    height: 1px;
+    margin-top: -0.5px;
+  }
+
+  .cursor-reticle-tick-e {
+    right: -3px;
+  }
+
+  .cursor-reticle-tick-w {
+    left: -3px;
+  }
+
+  .editorial-card-interactive,
+  .editorial-card-elevated {
+    position: relative;
+  }
+
+  .editorial-card-interactive::after,
+  .editorial-card-elevated::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background-image: radial-gradient(
+      260px circle at var(--card-x, 50%) var(--card-y, 50%),
+      var(--card-sheen),
+      transparent 72%
+    );
+    transition: opacity var(--duration-base) var(--ease-out-quart);
+  }
+
+  .editorial-card-interactive[data-pointer-glow="true"]::after,
+  .editorial-card-elevated[data-pointer-glow="true"]::after {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Dynamic Interactive Motion Primitives (Linear / Stripe / Apple-Grade Craft)
+   1) Horizontal Scroll-Snap Carousel Track
+   2) Bento Focus Dimming (Tech Stack)
+   3) Connected AI Pipeline Beam (Workflow 01 -> 06)
+   4) Credential Specular Foil Sheen (Certifications)
+   ========================================================================== */
+.carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 8px;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+.bento-focus-item {
+  transition:
+    opacity var(--duration-base) var(--ease-out-quart),
+    border-color var(--duration-fast) ease,
+    transform var(--duration-base) var(--ease-out-quart),
+    box-shadow var(--duration-base) var(--ease-out-quart);
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .bento-focus-grid:hover .bento-focus-item:not(:hover) {
+    opacity: 0.72;
+  }
+
+  .bento-focus-item:hover {
+    opacity: 1;
+  }
+}
+
+@keyframes pipelineBeamSweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(420%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.workflow-pipeline-track {
+  position: relative;
+  overflow: hidden;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--border-subtle);
+}
+
+.workflow-pipeline-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-primary) 50%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+  animation: pipelineBeamSweep 3.8s var(--ease-in-out) infinite;
+}
+
+.credential-foil-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.credential-foil-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 62%
+  );
+  transform: translate3d(-65%, 0, 0);
+  opacity: 0;
+  transition:
+    transform 620ms var(--ease-out-expo),
+    opacity 240ms ease;
+}
+
+.dark .credential-foil-card::before {
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.085) 50%,
+    transparent 62%
+  );
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .credential-foil-card:hover::before {
+    opacity: 1;
+    transform: translate3d(65%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-reticle-ring {
+    transition:
+      border-color var(--duration-instant) ease,
+      background-color var(--duration-instant) ease;
+  }
+
+  .cursor-reticle[data-interactive="true"] .cursor-reticle-ring,
+  .cursor-reticle[data-pressed="true"] .cursor-reticle-ring,
+  .cursor-reticle[data-interactive="true"][data-pressed="true"] .cursor-reticle-ring {
+    transform: none;
+  }
+
+  .workflow-pipeline-beam {
+    animation: none;
+    display: none;
+  }
+
+  .credential-foil-card::before {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Compositor-Only Keyframe Choreography Helpers
+   (fill-mode: backwards avoids flashing before delay while keeping :hover/:active free)
+   ========================================================================== */
+@keyframes choreoEnter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, var(--choreo-y, 10px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes choreoFade {
+  from {
+    opacity: 0.01;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iconSwapEnter {
+  from {
+    opacity: 0.01;
+    transform: scale(0.88) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mobileDrawerItemEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .choreo-enter {
+    animation: choreoEnter var(--choreo-duration, var(--duration-slow)) var(--ease-out-expo) var(--choreo-delay, 0ms) backwards;
+  }
+
+  .choreo-fade {
+    animation: choreoFade var(--choreo-duration, var(--duration-base)) var(--ease-out-quart) var(--choreo-delay, 0ms) backwards;
+  }
+
+  .panel-enter {
+    animation: panelEnter var(--duration-base) var(--ease-out-quart) backwards;
+  }
+
+  .motion-icon-swap {
+    animation: iconSwapEnter var(--duration-fast) var(--ease-out-quart) backwards;
+  }
+}
+
+/* ==========================================================================
+   One-Shot Below-the-Fold Scroll Reveal (SSR visible, zero CLS, GPU-only)
    ========================================================================== */
 .reveal-block {
   opacity: 1;
@@ -298,82 +938,379 @@ body.accent-blue {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes revealEnter {
-    from {
-      opacity: 0.25;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .reveal-block[data-reveal="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
   }
 
-  .reveal-block.is-revealed {
-    animation: revealEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .reveal-block[data-reveal="pending"][data-reveal-variant="subtle"] {
+    transform: translate3d(0, 8px, 0);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal-block,
-  .reveal-block.is-revealed {
+  .reveal-block[data-reveal="pending"][data-reveal-variant="fade"] {
+    transform: none;
+  }
+
+  .reveal-block[data-reveal="pending"]:focus-within {
     opacity: 1;
     transform: none;
-    animation: none;
+  }
+
+  .reveal-block[data-reveal="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity var(--duration-slow) var(--ease-out-expo),
+      transform var(--duration-slow) var(--ease-out-expo);
+  }
+
+  .reveal-block[data-reveal="visible"][data-reveal-variant="subtle"] {
+    transition:
+      opacity var(--duration-medium) var(--ease-out-quart),
+      transform var(--duration-medium) var(--ease-out-quart);
+  }
+
+  .reveal-block[data-reveal="visible"][data-reveal-variant="fade"] {
+    transition: opacity var(--duration-base) var(--ease-out-quart);
   }
 }
 
 /* ==========================================================================
-   Discrete Drawer / Menu Transitions (@starting-style + allow-discrete)
+   React 19.3 <ViewTransition> Native Choreography (Next.js 16.5 App Router)
+   ========================================================================== */
+@keyframes vtFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vtFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vtSlideOutLeft {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+}
+
+@keyframes vtSlideInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vtSlideOutRight {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+}
+
+@keyframes vtSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vtPanelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Keep transitions non-blocking & prevent root snapshot from freezing live chrome */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Persistent sticky header isolation (with backdrop-filter flash prevention) */
+.vt-site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Prevent vertical stretch distortion when old/new containers differ in height */
+::view-transition-group(.vt-nav-forward),
+::view-transition-group(.vt-nav-back),
+::view-transition-group(.vt-page-fade),
+::view-transition-group(.vt-panel-swap) {
+  animation: none;
+}
+
+::view-transition-old(.vt-nav-forward),
+::view-transition-new(.vt-nav-forward),
+::view-transition-old(.vt-nav-back),
+::view-transition-new(.vt-nav-back),
+::view-transition-old(.vt-page-fade),
+::view-transition-new(.vt-page-fade),
+::view-transition-old(.vt-panel-swap),
+::view-transition-new(.vt-panel-swap) {
+  height: auto;
+  object-fit: none;
+  object-position: top left;
+}
+
+/* Directional Route Transitions (nav-forward / nav-back) */
+::view-transition-old(.vt-nav-forward) {
+  animation: vtSlideOutLeft var(--duration-instant) var(--ease-out-quart) both;
+}
+
+::view-transition-new(.vt-nav-forward) {
+  animation: vtSlideInRight var(--duration-medium) var(--ease-out-expo) 40ms both;
+}
+
+::view-transition-old(.vt-nav-back) {
+  animation: vtSlideOutRight var(--duration-instant) var(--ease-out-quart) both;
+}
+
+::view-transition-new(.vt-nav-back) {
+  animation: vtSlideInLeft var(--duration-medium) var(--ease-out-expo) 40ms both;
+}
+
+/* Lateral Route Crossfade (nav-route) */
+::view-transition-old(.vt-page-fade) {
+  animation: vtFadeOut var(--duration-instant) var(--ease-out-quart) both;
+}
+
+::view-transition-new(.vt-page-fade) {
+  animation: vtFadeIn var(--duration-base) var(--ease-out-quart) 30ms both;
+}
+
+/* In-Page Tab / Filter Panel Swap */
+::view-transition-old(.vt-panel-swap) {
+  animation: vtFadeOut var(--duration-instant) var(--ease-out-quart) both;
+}
+
+::view-transition-new(.vt-panel-swap) {
+  animation: vtPanelEnter var(--duration-base) var(--ease-out-quart) 30ms both;
+}
+
+/* Shared-Element Sliding Indicator (segmented tabs / active underline) */
+::view-transition-group(.vt-tab-indicator) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-out-quart);
+}
+
+::view-transition-old(.vt-tab-indicator),
+::view-transition-new(.vt-tab-indicator) {
+  animation: none;
+  height: 100%;
+}
+
+/* Keyed List Identity Reorder / Filter Morph */
+::view-transition-group(.vt-list-item) {
+  animation-duration: var(--duration-medium);
+  animation-timing-function: var(--ease-out-quart);
+}
+
+::view-transition-old(.vt-list-item) {
+  animation: vtFadeOut var(--duration-instant) var(--ease-out-quart) both;
+}
+
+::view-transition-new(.vt-list-item) {
+  animation: vtFadeIn var(--duration-base) var(--ease-out-quart) both;
+}
+
+/* ==========================================================================
+   Discrete Drawer & Popover Panel Transitions (@starting-style + allow-discrete)
    ========================================================================== */
 .mobile-drawer {
   display: none;
   opacity: 0;
-  transform: translateY(-8px);
+  transform: translate3d(0, -8px, 0);
 }
 
 .mobile-drawer.is-open {
   display: block;
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+}
+
+.discrete-panel {
+  transform-origin: top left;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .mobile-drawer {
     transition:
-      display 0.2s ease-out,
-      opacity 0.2s ease-out,
-      transform 0.2s ease-out;
+      display var(--duration-base) var(--ease-drawer),
+      opacity var(--duration-base) var(--ease-out-quart),
+      transform var(--duration-base) var(--ease-drawer);
     transition-behavior: allow-discrete;
   }
+
+  .mobile-drawer.is-open .mobile-drawer-item {
+    animation: mobileDrawerItemEnter var(--duration-base) var(--ease-out-quart) backwards;
+  }
+
+  .mobile-drawer.is-open .mobile-drawer-item:nth-child(1) { animation-delay: 0ms; }
+  .mobile-drawer.is-open .mobile-drawer-item:nth-child(2) { animation-delay: 28ms; }
+  .mobile-drawer.is-open .mobile-drawer-item:nth-child(3) { animation-delay: 52ms; }
+  .mobile-drawer.is-open .mobile-drawer-item:nth-child(4) { animation-delay: 72ms; }
+  .mobile-drawer.is-open .mobile-drawer-item:nth-child(5) { animation-delay: 88ms; }
+  .mobile-drawer.is-open .mobile-drawer-item:nth-child(6) { animation-delay: 100ms; }
+  .mobile-drawer.is-open .mobile-drawer-item:nth-child(7) { animation-delay: 110ms; }
 
   .discrete-panel {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
     transition:
-      display 0.18s ease-out,
-      opacity 0.18s ease-out,
-      transform 0.18s ease-out;
+      display var(--duration-fast) var(--ease-out-quart),
+      opacity var(--duration-fast) var(--ease-out-quart),
+      transform var(--duration-fast) var(--ease-out-quart);
     transition-behavior: allow-discrete;
   }
-}
 
-@starting-style {
-  .mobile-drawer.is-open {
-    opacity: 0;
-    transform: translateY(-8px);
+  @starting-style {
+    .mobile-drawer.is-open {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0);
+    }
+
+    .discrete-panel {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0) scale(0.96);
+    }
   }
 }
 
 /* ==========================================================================
-   Header Navigation & Scrollspy (IntersectionObserver aria-current)
+   Tactile Controls, Interactive Cards & Micro-Motion Utilities
+   ========================================================================== */
+.tactile-press,
+.tactile-control {
+  transition:
+    transform var(--duration-instant) var(--ease-out-quart),
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) var(--ease-out-quart);
+}
+
+.tactile-press:active:not(:disabled),
+.tactile-control:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tactile-link {
+  transition:
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    transform var(--duration-instant) var(--ease-out-quart);
+}
+
+.tactile-link:active {
+  transform: scale(0.98);
+}
+
+.tactile-input {
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) var(--ease-out-quart);
+}
+
+.tactile-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.icon-nudge-right,
+.icon-nudge-left,
+.icon-nudge-up-right {
+  transition: transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.media-zoom {
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+/* ==========================================================================
+   Header Navigation & Scrollspy (Compositor-Only Active Indicator)
    ========================================================================== */
 .primary-nav-link {
   position: relative;
   color: var(--text-secondary);
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    transform var(--duration-instant) var(--ease-out-quart);
 }
 
-.primary-nav-link:hover {
-  color: var(--text-primary);
+.primary-nav-link:active {
+  transform: scale(0.97);
+}
+
+.primary-nav-link::after,
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--accent-primary);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition:
+    transform var(--duration-base) var(--ease-out-quart),
+    opacity var(--duration-fast) ease;
 }
 
 .primary-nav-link:is([aria-current="true"], .is-active),
@@ -384,18 +1321,12 @@ body.accent-blue {
 
 .primary-nav-link:is([aria-current="true"], .is-active)::after,
 .nav-link[aria-current="true"]::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 4px;
-  height: 2px;
-  border-radius: 999px;
-  background-color: var(--accent-primary);
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 /* ==========================================================================
-   Shared Editorial Section Primitives & Transitional Component Styles
+   Shared Editorial Section Primitives & Button System
    ========================================================================== */
 .section-eyebrow {
   display: inline-flex;
@@ -417,11 +1348,32 @@ body.accent-blue {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  transition: border-color 0.15s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--surface-shadow);
+  transition:
+    border-color var(--duration-fast) ease,
+    transform var(--duration-base) var(--ease-out-quart),
+    box-shadow var(--duration-base) var(--ease-out-quart);
 }
 
-.editorial-card:hover {
-  border-color: var(--border-primary);
+.editorial-card-elevated {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--surface-shadow-elevated);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) var(--ease-out-quart);
+}
+
+.editorial-card-interactive {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--surface-shadow);
+  transition:
+    border-color var(--duration-fast) ease,
+    transform var(--duration-base) var(--ease-out-quart),
+    box-shadow var(--duration-base) var(--ease-out-quart);
 }
 
 .status-pill {
@@ -436,9 +1388,12 @@ body.accent-blue {
   background-color: var(--accent-bg);
   color: var(--accent-primary);
   border: 1px solid var(--accent-border);
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
-/* Transitional compatibility styles for M3/M4 sections (clean, zero AI slop) */
 .section-header {
   text-align: center;
   margin-bottom: var(--space-xl);
@@ -468,7 +1423,15 @@ body.accent-blue {
   gap: 8px;
   font-weight: 600;
   border-radius: var(--radius-md);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    transform var(--duration-instant) var(--ease-out-quart),
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) var(--ease-out-quart);
+}
+.project-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 .project-btn.primary {
   background-color: var(--accent-primary);
@@ -478,18 +1441,10 @@ body.accent-blue {
 .project-btn.primary :is(span, svg) {
   color: inherit;
 }
-.project-btn.primary:hover:not(:disabled) {
-  background-color: var(--accent-hover);
-}
 .project-btn.secondary {
   background-color: var(--bg-secondary);
   color: var(--text-primary);
   border: 1px solid var(--border-primary);
-}
-.project-btn.secondary:hover:not(:disabled) {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  background-color: var(--accent-bg);
 }
 
 .hero-cta {
@@ -504,13 +1459,16 @@ body.accent-blue {
   color: var(--accent-foreground);
   font-weight: 600;
   border: 1px solid transparent;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition:
+    transform var(--duration-instant) var(--ease-out-quart),
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) var(--ease-out-quart);
 }
 .hero-cta :is(span, svg) {
   color: inherit;
 }
-.hero-cta:hover {
-  background-color: var(--accent-hover);
+.hero-cta:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-secondary {
@@ -525,18 +1483,22 @@ body.accent-blue {
   color: var(--text-primary);
   font-weight: 600;
   border: 1px solid var(--border-primary);
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition:
+    transform var(--duration-instant) var(--ease-out-quart),
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) var(--ease-out-quart);
 }
-.btn-secondary:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  background-color: var(--accent-bg);
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .services-hero {
   background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--surface-shadow-elevated);
   padding: var(--space-xl);
 }
 .services-hero .hero-title {
@@ -579,6 +1541,145 @@ body.accent-blue {
 }
 
 /* ==========================================================================
+   Pointer-Gated Hover Interactions (prevent false hovers on touch devices)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .primary-nav-link:hover {
+    color: var(--text-primary);
+  }
+
+  .primary-nav-link:not([aria-current="true"], .is-active):hover::after {
+    opacity: 0.35;
+    transform: scaleX(0.65);
+  }
+
+  .editorial-card:hover {
+    border-color: var(--border-primary);
+  }
+
+  .editorial-card-elevated:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--surface-shadow-hover);
+  }
+
+  .editorial-card-interactive:hover {
+    border-color: var(--border-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--surface-shadow-hover);
+  }
+
+  .project-btn.primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+
+  .project-btn.secondary:hover:not(:disabled) {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background-color: var(--accent-bg);
+  }
+
+  .hero-cta:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background-color: var(--accent-bg);
+  }
+
+  .group:hover .icon-nudge-right,
+  .hero-cta:hover .icon-nudge-right,
+  .btn-secondary:hover .icon-nudge-right,
+  .project-btn:hover .icon-nudge-right {
+    transform: translate3d(3px, 0, 0);
+  }
+
+  .group:hover .icon-nudge-left,
+  .project-btn:hover .icon-nudge-left {
+    transform: translate3d(-3px, 0, 0);
+  }
+
+  .group:hover .icon-nudge-up-right,
+  .project-btn:hover .icon-nudge-up-right {
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  .group:hover .media-zoom {
+    transform: scale(1.03);
+  }
+}
+
+/* ==========================================================================
+   Strict Reduced Motion Accessibility (disable movement, keep instant/fade clarity)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  .reveal-block,
+  .reveal-block[data-reveal="pending"],
+  .reveal-block[data-reveal="visible"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .choreo-enter,
+  .choreo-fade,
+  .panel-enter,
+  .motion-icon-swap,
+  .mobile-drawer.is-open .mobile-drawer-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .tactile-press:active:not(:disabled),
+  .tactile-control:active:not(:disabled),
+  .tactile-link:active,
+  .primary-nav-link:active,
+  .project-btn:active:not(:disabled),
+  .hero-cta:active:not(:disabled),
+  .btn-secondary:active:not(:disabled) {
+    transform: none;
+  }
+
+  .editorial-card-interactive:hover,
+  .group:hover .icon-nudge-right,
+  .hero-cta:hover .icon-nudge-right,
+  .btn-secondary:hover .icon-nudge-right,
+  .project-btn:hover .icon-nudge-right,
+  .group:hover .icon-nudge-left,
+  .project-btn:hover .icon-nudge-left,
+  .group:hover .icon-nudge-up-right,
+  .project-btn:hover .icon-nudge-up-right,
+  .group:hover .media-zoom {
+    transform: none;
+  }
+
+  .primary-nav-link::after,
+  .nav-link::after {
+    transform: scaleX(1);
+    transition: opacity var(--duration-instant) ease;
+  }
+
+  .mobile-drawer,
+  .discrete-panel {
+    transform: none !important;
+    transition:
+      display var(--duration-instant) ease,
+      opacity var(--duration-instant) ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ==========================================================================
    Forced Colors Mode (Windows High Contrast Accessibility)
    ========================================================================== */
 @media (forced-colors: active) {
@@ -598,6 +1699,9 @@ body.accent-blue {
   }
 
   .editorial-card,
+  .editorial-card-elevated,
+  .editorial-card-interactive,
+  .surface-well,
   .status-pill,
   .section-eyebrow,
   .project-btn,
@@ -606,6 +1710,19 @@ body.accent-blue {
   .services-hero,
   .keyword-chip {
     border: 1px solid CanvasText;
+  }
+
+  .surface-hero-backdrop::before,
+  .surface-hero-backdrop::after,
+  .section-surface-dots::before,
+  .section-surface-wash::before,
+  .grid-pulses-canvas,
+  .cursor-spotlight-layer,
+  .cursor-dot,
+  .cursor-reticle,
+  .editorial-card-interactive::after,
+  .editorial-card-elevated::after {
+    display: none;
   }
 
   .hero-cta,

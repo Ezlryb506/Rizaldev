@@ -69,6 +69,8 @@ const ADVANTAGE_ICONS: Record<
   maintainability: Wrench,
 };
 
+const SERVICE_STAGGER_MS = [0, 40, 75, 100, 120, 135] as const;
+
 const ServicesSection = () => {
   const { language } = useLanguage();
   const t = servicesTranslations[language] || servicesTranslations.en;
@@ -83,7 +85,7 @@ const ServicesSection = () => {
   return (
     <section
       id="services"
-      className="below-fold-section border-t border-[var(--border-subtle)] py-16 md:py-24"
+      className="below-fold-section section-surface-band border-t border-[var(--border-subtle)] py-16 md:py-24"
     >
       <div className="container">
         <Reveal>
@@ -101,12 +103,17 @@ const ServicesSection = () => {
             const Icon = SERVICE_ICONS[key];
 
             return (
-              <Reveal key={key} delayMs={index * 40} className="h-full">
-                <article className="editorial-card flex h-full flex-col p-6">
+              <Reveal
+                key={key}
+                delayMs={SERVICE_STAGGER_MS[index] ?? 135}
+                variant="subtle"
+                className="h-full"
+              >
+                <article className="editorial-card-interactive group flex h-full flex-col p-6">
                   <div className="flex items-start gap-3.5">
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent-primary)]"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent-primary)] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-[var(--accent-primary)]"
                     >
                       <Icon className="h-5 w-5" />
                     </span>
@@ -153,7 +160,7 @@ const ServicesSection = () => {
         </div>
 
         {/* Engineering Principles / Advantages */}
-        <Reveal delayMs={60}>
+        <Reveal delayMs={50} variant="subtle">
           <div className="mt-14">
             <h3 className="text-center font-display text-xl font-bold text-[var(--text-primary)] md:text-2xl">
               {t.advantages.title}
@@ -167,11 +174,11 @@ const ServicesSection = () => {
                 return (
                   <article
                     key={key}
-                    className="editorial-card flex items-start gap-4 p-5"
+                    className="editorial-card-interactive group flex items-start gap-4 p-5"
                   >
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent-primary)]"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent-primary)] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-[var(--accent-primary)]"
                     >
                       <Icon className="h-5 w-5" />
                     </span>
@@ -191,7 +198,7 @@ const ServicesSection = () => {
         </Reveal>
 
         {/* Action Links to /services and #contact */}
-        <Reveal delayMs={80}>
+        <Reveal delayMs={70} variant="subtle">
           <div className="editorial-card mt-10 flex flex-col items-start justify-between gap-5 p-6 md:flex-row md:items-center md:p-8">
             <div>
               <h3 className="font-display text-lg font-bold text-[var(--text-primary)] md:text-xl">
@@ -205,17 +212,24 @@ const ServicesSection = () => {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/services"
+                transitionTypes={['nav-forward']}
                 className="project-btn secondary min-h-[44px] px-4 py-2.5 text-sm no-underline"
               >
                 <span>{detailsLinkLabel}</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ArrowRight
+                  className="icon-nudge-right h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
               </Link>
               <Link
                 href="/#contact"
                 className="project-btn primary min-h-[44px] px-5 py-2.5 text-sm no-underline"
               >
                 <span>{contactCtaLabel}</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ArrowRight
+                  className="icon-nudge-right h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </div>

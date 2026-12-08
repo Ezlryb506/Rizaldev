@@ -48,6 +48,7 @@ const ContactSection = () => {
   const { language } = useLanguage();
   const t = contactTranslations[language] || contactTranslations.en;
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>({ type: 'idle' });
+  const [hasSubmittedOnce, setHasSubmittedOnce] = useState(false);
 
   const formSchema = useMemo(
     () =>
@@ -95,6 +96,7 @@ const ContactSection = () => {
   const waBaseUrl = `https://wa.me/${phoneDigits}`;
 
   const onSubmit = async (values: FormValues) => {
+    setHasSubmittedOnce(true);
     setSubmitStatus({ type: 'idle' });
 
     try {
@@ -149,12 +151,20 @@ const ContactSection = () => {
   };
 
   const inputClassName =
-    'min-h-[44px] w-full rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] px-4 py-2.5 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] md:text-sm';
+    'tactile-input min-h-[44px] w-full rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] px-4 py-2.5 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] aria-[invalid=true]:border-[#DC2626] dark:aria-[invalid=true]:border-[#F87171] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--text-muted)] md:text-sm';
+
+  const submitState = isSubmitting
+    ? 'sending'
+    : submitStatus.type === 'success'
+      ? 'success'
+      : 'idle';
+
+  const sentLabel = language === 'id' ? 'Terkirim' : 'Sent';
 
   return (
     <section
       id="contact"
-      className="below-fold-section border-t border-[var(--border-subtle)] py-16 md:py-24"
+      className="below-fold-section section-surface-wash border-t border-[var(--border-subtle)] py-16 md:py-24"
     >
       <div className="container">
         <Reveal>
@@ -167,10 +177,10 @@ const ContactSection = () => {
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.3fr] lg:items-start">
           {/* Left Column: Direct Channels & Location */}
-          <Reveal delayMs={40}>
+          <Reveal delayMs={45} variant="subtle">
             <div className="flex flex-col gap-5">
               {/* WhatsApp Card */}
-              <article className="editorial-card border-[var(--accent-border)] p-6">
+              <article className="editorial-card-interactive ring-1 ring-[var(--accent-border)] p-6">
                 <div className="flex items-start gap-4">
                   <span
                     aria-hidden="true"
@@ -188,7 +198,7 @@ const ContactSection = () => {
                     <button
                       type="button"
                       onClick={handleWhatsAppContact}
-                      className="project-btn primary mt-4 min-h-[44px] w-full px-4 py-2.5 text-sm sm:w-auto"
+                      className="project-btn primary mt-4 min-h-[44px] w-full cursor-pointer px-4 py-2.5 text-sm sm:w-auto"
                     >
                       <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{t.methods.whatsapp.action}</span>
@@ -198,7 +208,7 @@ const ContactSection = () => {
               </article>
 
               {/* Email Card */}
-              <article className="editorial-card p-6">
+              <article className="editorial-card-interactive p-6">
                 <div className="flex items-start gap-4">
                   <span
                     aria-hidden="true"
@@ -244,7 +254,7 @@ const ContactSection = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`WhatsApp ${t.details.phone}`}
-                      className="inline-flex min-h-[32px] items-center font-mono text-[var(--text-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+                      className="tactile-link inline-flex min-h-[32px] items-center font-mono text-[var(--text-primary)] no-underline hover:text-[var(--accent-primary)]"
                     >
                       {t.details.phone}
                     </a>
@@ -257,7 +267,7 @@ const ContactSection = () => {
                     <a
                       href={`mailto:${t.details.email}`}
                       aria-label={`Email ${t.details.email}`}
-                      className="inline-flex min-h-[32px] items-center break-all font-mono text-[var(--text-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+                      className="tactile-link inline-flex min-h-[32px] items-center break-all font-mono text-[var(--text-primary)] no-underline hover:text-[var(--accent-primary)]"
                     >
                       {t.details.email}
                     </a>
@@ -268,7 +278,7 @@ const ContactSection = () => {
           </Reveal>
 
           {/* Right Column: Accessible Inquiry Form */}
-          <Reveal delayMs={80}>
+          <Reveal delayMs={90} variant="subtle">
             <div className="editorial-card p-6 md:p-8">
               <div>
                 <h3
@@ -285,6 +295,11 @@ const ContactSection = () => {
               <Form {...form}>
                 <form
                   onSubmit={form.handleSubmit(onSubmit)}
+                  onChange={() => {
+                    if (submitStatus.type !== 'idle') {
+                      setSubmitStatus({ type: 'idle' });
+                    }
+                  }}
                   noValidate
                   aria-labelledby="contact-form-heading"
                   className="mt-6 space-y-5"
@@ -308,7 +323,7 @@ const ContactSection = () => {
                               className={inputClassName}
                             />
                           </FormControl>
-                          <FormMessage className="text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
+                          <FormMessage className="panel-enter text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
                         </FormItem>
                       )}
                     />
@@ -333,7 +348,7 @@ const ContactSection = () => {
                               className={inputClassName}
                             />
                           </FormControl>
-                          <FormMessage className="text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
+                          <FormMessage className="panel-enter text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
                         </FormItem>
                       )}
                     />
@@ -357,7 +372,7 @@ const ContactSection = () => {
                               className={inputClassName}
                             />
                           </FormControl>
-                          <FormMessage className="text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
+                          <FormMessage className="panel-enter text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
                         </FormItem>
                       )}
                     />
@@ -379,7 +394,7 @@ const ContactSection = () => {
                               className={inputClassName}
                             />
                           </FormControl>
-                          <FormMessage className="text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
+                          <FormMessage className="panel-enter text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
                         </FormItem>
                       )}
                     />
@@ -402,7 +417,7 @@ const ContactSection = () => {
                             className={inputClassName}
                           />
                         </FormControl>
-                        <FormMessage className="text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
+                        <FormMessage className="panel-enter text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
                       </FormItem>
                     )}
                   />
@@ -421,63 +436,94 @@ const ContactSection = () => {
                             required
                             rows={5}
                             placeholder={t.form.placeholders.message}
-                            className="min-h-[140px] w-full resize-y rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] md:text-sm"
+                            className="tactile-input min-h-[140px] w-full resize-y rounded-md border border-[var(--border-primary)] bg-[var(--bg-primary)] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] aria-[invalid=true]:border-[#DC2626] dark:aria-[invalid=true]:border-[#F87171] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--text-muted)] md:text-sm"
                           />
                         </FormControl>
-                        <FormMessage className="text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
+                        <FormMessage className="panel-enter text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]" />
                       </FormItem>
                     )}
                   />
 
                   {/* Accessible live status feedback */}
-                  {submitStatus.type !== 'idle' && (
-                    <div
-                      role="status"
-                      aria-live="polite"
-                      className={`flex items-start gap-3 rounded-lg border p-4 text-sm ${
-                        submitStatus.type === 'success'
-                          ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--text-primary)]'
-                          : 'border-[#DC2626]/40 bg-[#DC2626]/10 text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {submitStatus.type === 'success' ? (
-                        <CheckCircle2
-                          className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-primary)]"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <AlertCircle
-                          className="mt-0.5 h-5 w-5 shrink-0 text-[#B91C1C] dark:text-[#FCA5A5]"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <div>
-                        <p className="font-semibold">{submitStatus.title}</p>
-                        <p className="mt-0.5 text-[var(--text-secondary)]">
-                          {submitStatus.description}
-                        </p>
+                  <div role="status" aria-live="polite" aria-atomic="true">
+                    {submitStatus.type !== 'idle' && (
+                      <div
+                        key={submitStatus.type}
+                        className={`panel-enter flex items-start gap-3 rounded-lg border p-4 text-sm ${
+                          submitStatus.type === 'success'
+                            ? 'border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--text-primary)]'
+                            : 'border-[#DC2626]/40 bg-[#DC2626]/10 text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {submitStatus.type === 'success' ? (
+                          <CheckCircle2
+                            className="motion-icon-swap mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-primary)]"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <AlertCircle
+                            className="motion-icon-swap mt-0.5 h-5 w-5 shrink-0 text-[#B91C1C] dark:text-[#FCA5A5]"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <div>
+                          <p className="font-semibold">{submitStatus.title}</p>
+                          <p className="mt-0.5 text-[var(--text-secondary)]">
+                            {submitStatus.description}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
 
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="project-btn primary min-h-[44px] px-5 py-2.5 text-sm"
+                      data-submit-state={submitState}
+                      className="project-btn primary min-h-[44px] min-w-[156px] cursor-pointer px-5 py-2.5 text-sm"
                     >
-                      {isSubmitting ? (
+                      {submitState === 'sending' ? (
                         <>
-                          <Loader2
-                            className="h-4 w-4 animate-spin"
+                          <span
+                            key="icon-sending"
+                            className="motion-icon-swap inline-flex items-center justify-center"
+                          >
+                            <Loader2
+                              className="h-4 w-4 animate-spin motion-reduce:animate-none"
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span key="label-sending" className="choreo-fade">
+                            {t.form.actions.sending}
+                          </span>
+                        </>
+                      ) : submitState === 'success' ? (
+                        <>
+                          <CheckCircle2
+                            key="icon-success"
+                            className="motion-icon-swap h-4 w-4"
                             aria-hidden="true"
                           />
-                          <span>{t.form.actions.sending}</span>
+                          <span key="label-success" className="choreo-fade">
+                            {sentLabel}
+                          </span>
                         </>
                       ) : (
                         <>
-                          <Send className="h-4 w-4" aria-hidden="true" />
-                          <span>{t.form.actions.send}</span>
+                          <Send
+                            key="icon-idle"
+                            className={`icon-nudge-up-right h-4 w-4 ${
+                              hasSubmittedOnce ? 'motion-icon-swap' : ''
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span
+                            key="label-idle"
+                            className={hasSubmittedOnce ? 'choreo-fade' : undefined}
+                          >
+                            {t.form.actions.send}
+                          </span>
                         </>
                       )}
                     </Button>
@@ -490,7 +536,7 @@ const ContactSection = () => {
                       type="button"
                       variant="outline"
                       onClick={handleWhatsAppContact}
-                      className="project-btn secondary min-h-[44px] px-4 py-2.5 text-sm"
+                      className="project-btn secondary min-h-[44px] cursor-pointer px-4 py-2.5 text-sm"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       <span>{t.form.actions.whatsapp}</span>

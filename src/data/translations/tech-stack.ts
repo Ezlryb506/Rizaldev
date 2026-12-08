@@ -191,77 +191,77 @@ export const techStackTranslations: Record<
     },
   },
   id: {
-    eyebrow: 'TEKNOLOGI & ALUR KERJA AI',
+    eyebrow: 'TEKNOLOGI & WORKFLOW AI',
     workflow: {
-      title: 'Alur Kerja Rekayasa Berbantuan AI (6 Tahap)',
+      title: 'Cara Kerja Berbasis AI (6 Tahap)',
       description:
-        'Proses terstruktur dari spesifikasi hingga produksi yang memadukan kejelasan PRD, pengawasan arsitektur manusia, dan otomasi coding agentic Antigravity.',
+        'Alur kerja rapi dari spesifikasi hingga rilis produksi—menggabungkan kejelasan PRD, kontrol arsitektur engineer, dan kecepatan otomasi Antigravity.',
       list: [
         {
           key: 'specification',
           icon: 'Target',
-          title: '1. Analisis Kebutuhan & Spesifikasi PRD',
+          title: '1. Analisis Kebutuhan & PRD',
           description:
-            'Menerjemahkan kebutuhan operasional menjadi PRD yang jelas, kriteria penerimaan, skenario batas, dan kontrak data sebelum menulis kode.',
+            'Memetakan target bisnis ke dokumen PRD yang jelas, kriteria selesai, edge case, dan struktur data sebelum mulai coding.',
         },
         {
           key: 'architecture',
           icon: 'Layout',
-          title: '2. Arsitektur Sistem & Basis Data',
+          title: '2. Arsitektur Sistem & Database',
           description:
-            'Merancang skema relasional, batas API, izin akses berbasis peran, serta struktur UI aksesibel yang mudah dipelihara.',
+            'Menyusun skema relasional, kontrak API, pembagian hak akses, serta struktur UI yang cepat dan mudah dikembangkan.',
         },
         {
           key: 'implementation',
           icon: 'Code2',
-          title: '3. Implementasi Agentic dengan Antigravity',
+          title: '3. Implementasi dengan Antigravity',
           description:
-            'Memanfaatkan Antigravity, Cursor, Windsurf, dan Copilot untuk membangun modul bertipe kuat, migrasi data, dan komponen UI sesuai spesifikasi.',
+            'Memakai Antigravity, Cursor, Windsurf, dan Copilot untuk membangun modul TypeScript, migrasi data, dan komponen UI sesuai spesifikasi.',
         },
         {
           key: 'review',
           icon: 'Wrench',
-          title: '4. Tinjauan Kode & Refactoring Manusia',
+          title: '4. Code Review & Refactoring',
           description:
-            'Mengaudit setiap perubahan untuk keamanan, efisiensi query SQL, penanganan kasus tepi, semantik aksesibilitas, dan kerapian struktur kode.',
+            'Memeriksa langsung setiap perubahan kode untuk keamanan, kecepatan query SQL, penanganan error, aksesibilitas, dan kerapian struktur.',
         },
         {
           key: 'verification',
           icon: 'SearchCheck',
-          title: '5. Verifikasi Otomatis, QA & UAT',
+          title: '5. Automated Check, QA & UAT',
           description:
-            'Memastikan TypeScript strict, linting, build produksi, performa web, serta skenario UAT pengguna berjalan tuntas sebelum rilis.',
+            'Memastikan TypeScript strict, lint, build produksi, Core Web Vitals, dan skenario UAT pengguna lolos tuntas sebelum rilis.',
         },
         {
           key: 'handover',
           icon: 'BookOpen',
-          title: '6. Deployment & Serah Terima Dokumentasi',
+          title: '6. Deployment & Serah Terima',
           description:
-            'Meluncurkan aplikasi ke produksi melalui CI/CD bersama dokumentasi teknis dan panduan operasional agar mudah dirawat tim.',
+            'Merilis aplikasi lewat CI/CD lengkap dengan dokumentasi teknis dan panduan operasional agar mudah dirawat tim Anda.',
         },
       ],
     },
     techStack: {
-      title: 'Keahlian, Stack & Otomasi AI',
+      title: 'Stack Teknologi & Otomasi AI',
       description:
-        'Kerangka kerja web full-stack, bahasa pemrograman inti, basis data relasional, praktik rekayasa enterprise, jaringan, serta otomasi coding AI.',
+        'Framework web full-stack, bahasa pemrograman inti, database relasional, praktik engineering perusahaan, jaringan, hingga AI coding automation.',
       actions: {
-        viewWorkflow: 'Alur Kerja AI (6 Tahap)',
+        viewWorkflow: 'Workflow AI (6 Tahap)',
         viewTechStack: 'Stack Teknis',
       },
       categories: {
-        frontend: 'Frontend & Antarmuka Web',
+        frontend: 'Frontend & Web UI',
         backend: 'Backend & Integrasi',
         languages: 'Bahasa Pemrograman',
-        database: 'Basis Data & Optimasi',
-        ai: 'Otomasi Coding AI',
-        engineering: 'Rekayasa & Pengiriman',
-        infrastructure: 'Jaringan, Perangkat Keras & Office',
+        database: 'Database & Optimasi',
+        ai: 'AI Coding Automation',
+        engineering: 'Engineering & Delivery',
+        infrastructure: 'Jaringan, Hardware & Office',
       },
       highlight: {
-        title: 'Otomasi Coding AI Berbasis Spesifikasi dengan Antigravity',
+        title: 'AI Coding Automation Berbasis Spesifikasi dengan Antigravity',
         description:
-          'Saya memadukan penyusunan PRD terstruktur, desain basis data relasional, dan pengujian UAT menyeluruh bersama alat coding agentic modern—termasuk Antigravity, Cursor, Windsurf, dan alur kerja LLM—agar fitur kompleks tersampaikan dengan rapi, terverifikasi, dan mudah dipelihara.',
+          'Saya menggabungkan PRD yang terukur, desain database relasional, dan pengujian UAT dengan alat coding AI modern seperti Antigravity, Cursor, Windsurf, dan workflow LLM—sehingga fitur kompleks selesai lebih cepat tanpa mengorbankan kualitas kode.',
       },
     },
   },

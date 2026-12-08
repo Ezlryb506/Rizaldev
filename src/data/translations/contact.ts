@@ -68,46 +68,46 @@ export const contactTranslations: Record<
   },
   id: {
     eyebrow: 'KONTAK & KOLABORASI',
-    title: 'Diskusikan Peluang Kerja atau Proyek Anda',
+    title: 'Mari Diskusikan Proyek atau Peluang Kerja',
     description:
-      'Terbuka untuk peluang karier Full-Stack / Systems Engineering maupun proyek pengembangan web freelance dan otomasi alur kerja AI. Hubungi melalui formulir, email, atau WhatsApp.',
+      'Sedang mencari Full-Stack Developer untuk tim Anda atau butuh bantuan membangun aplikasi web? Hubungi saya lewat formulir di bawah, email, atau WhatsApp.',
     methods: {
       whatsapp: {
-        title: 'Konsultasi WhatsApp',
-        description: 'Komunikasi langsung untuk diskusi cepat & penjadwalan',
+        title: 'Chat WhatsApp',
+        description: 'Respons cepat untuk diskusi awal & atur jadwal',
         action: 'Chat via WhatsApp',
       },
       email: {
-        title: 'Diskusi Email',
-        description: 'Ideal untuk detail spesifikasi, tawaran kerja, atau proposal',
+        title: 'Kirim Email',
+        description: 'Cocok untuk kirim detail spesifikasi, job desc, atau proposal',
         action: 'Tulis Email',
       },
     },
     details: {
-      location: 'Berbasis di Indonesia, Tersedia di Seluruh Dunia',
+      location: 'Berbasis di Indonesia · Siap Kerja Remote Global',
       phone: '+62 888 0963 5936',
       email: 'arijalwinangun@gmail.com',
     },
     form: {
       title: 'Kirim Pesan Langsung',
       description:
-        'Bagikan kebutuhan proyek, informasi posisi kerja, atau target waktu Anda—saya akan merespons dalam 24 jam.',
+        'Ceritakan singkat kebutuhan proyek, lowongan, atau target waktu Anda—saya usahakan membalas dalam 24 jam.',
       fields: {
         name: 'Nama Lengkap *',
         email: 'Alamat Email *',
         company: 'Perusahaan / Organisasi',
         budget: 'Estimasi Anggaran (Opsional)',
         timeline: 'Target Waktu',
-        message: 'Detail Proyek atau Peran *',
+        message: 'Ceritakan Kebutuhan Anda *',
       },
       placeholders: {
         name: 'Nama lengkap Anda',
         email: 'nama@perusahaan.com',
         company: 'Nama perusahaan atau tim',
-        budget: 'Mis. Kustom / Didiskusikan bersama',
-        timeline: 'Mis. 2–4 minggu, Rekrutmen full-time, Fleksibel',
+        budget: 'Mis. Kustom / Bisa didiskusikan',
+        timeline: 'Mis. 2–4 minggu, Full-time, Fleksibel',
         message:
-          'Jelaskan secara singkat masalah yang ingin diselesaikan, kebutuhan sistem, atau cakupan peran...',
+          'Ceritakan singkat masalah yang ingin diatasi, fitur yang dibutuhkan, atau detail posisi yang ditawarkan...',
       },
       actions: {
         send: 'Kirim Pesan',
@@ -117,14 +117,14 @@ export const contactTranslations: Record<
         sendViaGmail: 'Kirim via Gmail',
       },
       success: {
-        title: 'Pesan berhasil dikirim',
+        title: 'Pesan terkirim',
         description:
-          'Terima kasih telah menghubungi saya. Saya akan meninjau pesan Anda dan membalas dalam 24 jam.',
+          'Terima kasih sudah menghubungi. Pesan Anda sudah masuk dan akan saya balas maksimal dalam 24 jam.',
       },
       errors: {
-        failedTitle: 'Gagal mengirim pesan',
-        failedDescription: 'Silakan coba beberapa saat lagi atau hubungi langsung via WhatsApp/Email.',
-        unexpectedTitle: 'Terjadi kesalahan tak terduga',
+        failedTitle: 'Pesan belum berhasil dikirim',
+        failedDescription: 'Silakan coba sebentar lagi atau hubungi langsung lewat WhatsApp/Email.',
+        unexpectedTitle: 'Terjadi kendala tak terduga',
       },
     },
   },
