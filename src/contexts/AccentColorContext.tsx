@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useCallback, useSyncExternalStore } from 'react';
 
 export type SupportedAccent = 'emerald' | 'cobalt';
 
@@ -11,12 +11,39 @@ type AccentColorContextValue = {
 };
 
 const STORAGE_KEY = 'portfolio-accent';
+const ACCENT_EVENT = 'portfolio-accent-change';
 const LEGACY_ACCENT_MAP: Record<string, SupportedAccent> = {
   emerald: 'emerald',
   cobalt: 'cobalt',
   green: 'emerald',
   blue: 'cobalt',
 };
+
+function readStoredAccent(): SupportedAccent {
+  try {
+    const savedAccent = localStorage.getItem(STORAGE_KEY);
+    if (savedAccent && savedAccent in LEGACY_ACCENT_MAP) {
+      return LEGACY_ACCENT_MAP[savedAccent];
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'emerald';
+}
+
+function subscribeAccent(callback: () => void): () => void {
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === STORAGE_KEY) {
+      callback();
+    }
+  };
+  window.addEventListener('storage', handleStorage);
+  window.addEventListener(ACCENT_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', handleStorage);
+    window.removeEventListener(ACCENT_EVENT, callback);
+  };
+}
 
 const AccentColorContext = createContext<AccentColorContextValue | undefined>(undefined);
 
@@ -29,14 +56,17 @@ export const useAccentColor = () => {
 };
 
 export const AccentColorProvider = ({ children }: { children: React.ReactNode }) => {
-  const [accentColor, setAccentColorState] = useState<SupportedAccent>('emerald');
+  const accentColor = useSyncExternalStore(
+    subscribeAccent,
+    readStoredAccent,
+    () => 'emerald' as SupportedAccent
+  );
 
   useEffect(() => {
     try {
       const savedAccent = localStorage.getItem(STORAGE_KEY);
       if (savedAccent && savedAccent in LEGACY_ACCENT_MAP) {
         const mapped = LEGACY_ACCENT_MAP[savedAccent];
-        setAccentColorState(mapped);
         if (savedAccent !== mapped) {
           localStorage.setItem(STORAGE_KEY, mapped);
         }
@@ -57,24 +87,22 @@ export const AccentColorProvider = ({ children }: { children: React.ReactNode })
   }, [accentColor]);
 
   const setAccentColor = useCallback((accent: SupportedAccent) => {
-    setAccentColorState(accent);
     try {
       localStorage.setItem(STORAGE_KEY, accent);
     } catch {
       // Ignore storage access errors
     }
+    window.dispatchEvent(new Event(ACCENT_EVENT));
   }, []);
 
   const toggleAccentColor = useCallback(() => {
-    setAccentColorState((prev) => {
-      const next: SupportedAccent = prev === 'emerald' ? 'cobalt' : 'emerald';
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore storage access errors
-      }
-      return next;
-    });
+    const next: SupportedAccent = readStoredAccent() === 'emerald' ? 'cobalt' : 'emerald';
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Ignore storage access errors
+    }
+    window.dispatchEvent(new Event(ACCENT_EVENT));
   }, []);
 
   const value: AccentColorContextValue = {

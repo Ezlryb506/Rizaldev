@@ -33,28 +33,25 @@ const Header = () => {
   const pathname = usePathname();
   const t = coreTranslations[language] || coreTranslations.en;
 
-  const [mounted, setMounted] = React.useState(false);
+  const mounted = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState<string | null>(
     pathname === '/' ? 'hero' : null
   );
+  const [prevPathname, setPrevPathname] = React.useState(pathname);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setMobileOpen(false);
+    setActiveSection(pathname === '/' ? 'hero' : null);
+  }
 
   const headerRef = React.useRef<HTMLElement | null>(null);
   const mobileToggleRef = React.useRef<HTMLButtonElement | null>(null);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Close mobile drawer when route changes
-  React.useEffect(() => {
-    setMobileOpen(false);
-    if (pathname !== '/') {
-      setActiveSection(null);
-    } else {
-      setActiveSection('hero');
-    }
-  }, [pathname]);
 
   // Escape key & outside-click dismissal for mobile drawer
   React.useEffect(() => {
